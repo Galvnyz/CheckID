@@ -20,10 +20,26 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Mint GitHub App token for downstream repos
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          # Accepts either the App's Client ID or its numeric App ID.
+          client-id: ${{ vars.DISPATCH_APP_ID }}
+          private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: |
+            M365-Assess
+            M365-Remediate
+            StrykerScan
+            EZ-CMMC
+          # repository_dispatch requires Contents: write on the target repo.
+          permission-contents: write
+
       - name: Dispatch to M365-Assess
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{ secrets.CROSS_REPO_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           repository: Galvnyz/M365-Assess
           event-type: checkid-released
           client-payload: '{"version": "${{ steps.info.outputs.version }}", "tag": "${{ steps.info.outputs.tag }}", "channel": "stable"}'
@@ -31,7 +47,7 @@ jobs:
       - name: Dispatch to M365-Remediate
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{ secrets.CROSS_REPO_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           repository: Galvnyz/M365-Remediate
           event-type: checkid-released
           client-payload: '{"version": "${{ steps.info.outputs.version }}", "tag": "${{ steps.info.outputs.tag }}", "channel": "stable"}'
@@ -39,7 +55,7 @@ jobs:
       - name: Dispatch to StrykerScan
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{ secrets.CROSS_REPO_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           repository: Galvnyz/StrykerScan
           event-type: checkid-released
           client-payload: '{"version": "${{ steps.info.outputs.version }}", "tag": "${{ steps.info.outputs.tag }}", "channel": "stable"}'
@@ -47,7 +63,7 @@ jobs:
       - name: Dispatch to EZ-CMMC
         uses: peter-evans/repository-dispatch@v3
         with:
-          token: ${{ secrets.CROSS_REPO_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           repository: Galvnyz/EZ-CMMC
           event-type: checkid-released
           client-payload: '{"version": "${{ steps.info.outputs.version }}", "tag": "${{ steps.info.outputs.tag }}", "channel": "stable"}'
