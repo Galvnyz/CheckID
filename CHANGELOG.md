@@ -5,6 +5,13 @@ All notable changes to the CheckID module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **STIG mappings rebased on the DISA Microsoft Entra ID STIG V1R2** ([Galvnyz/M365-Assess#1098](https://github.com/Galvnyz/M365-Assess/issues/1098)). The previous `V-2603xx` IDs are not in the current DISA library. Ten checks now map to six of the ten Entra ID STIG rules: MFA `V-270233` (CAT I), lockout `V-270208`, consent banner via Terms of Use `V-270209`, privilege request notification `V-270255`, PIM `V-270335` and banned passwords `V-270475`. Checks mapped only to the retired IDs lose their `stig` entry. Not mapped: session lock (`V-270200`), 35-day inactive accounts (`V-270204`), audit off-loading (`V-270227`), and the 180-day password lifetime (`V-270239`), which conflicts with the CIS never-expire recommendation that `ENTRA-PASSWORD-001` checks.
+- **`stig` framework groups by CAT.** New `groupBy: control-lookup` strategy with a `controlGroups` map (controlId to group key), for frameworks whose IDs are opaque. `stig.json` declares CAT I/II/III, scopes `totalControls` to the 10 Entra ID rules, and its description notes that DISA publishes no STIG for Exchange Online, SharePoint Online or Teams, while the Office 365 ProPlus STIG covers desktop apps configured on endpoints. STIG rule titles added to `framework-titles.json`.
+
 ## [3.6.0] - 2026-12-16
 
 ### Added
