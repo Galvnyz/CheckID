@@ -8933,6 +8933,7 @@
       "scfAdditional": [],
       "impactSeverity": "Medium",
       "impactRationale": "Failure to configure systems to provide only essential capabilities by specifically prohibiting or restricting the use of ports, protocols, and/or services exposes the tenant to: Inability to maintain individual accountability, Improper assignment of privileged functions.",
+      "cisM365V7ControlId": "5.1.2.2",
       "cisaScubaControlId": "MS.AAD.5.1v1",
       "remediation": {
         "powershell": {
@@ -9073,6 +9074,7 @@
       "scfAdditional": [],
       "impactSeverity": "Medium",
       "impactRationale": "Failure to enforce a limit for consecutive invalid login attempts by a user during an organization-defined time period and automatically locks the account when the maximum number of unsuccessful attempts is exceeded exposes the tenant to: Inability to maintain individual.",
+      "cisM365V7ControlId": "5.2.3.8",
       "remediation": {
         "powershell": {
           "command": "Update-MgBetaDirectorySetting for Password Rule Settings with LockoutThreshold"

@@ -176,6 +176,15 @@ def load_cis_m365_crosswalk(repo_root: Path) -> dict:
     return data.get("controls", {})
 
 
+def load_cis_m365_v7_crosswalk(repo_root: Path) -> tuple[dict, dict]:
+    """(controls, v6ToV7) from data/cis-m365-v7-crosswalk.json, or ({}, {}) if absent."""
+    path = repo_root / "data" / "cis-m365-v7-crosswalk.json"
+    if not path.exists():
+        return {}, {}
+    data = _strict_load_json(path)
+    return data.get("controls", {}), data.get("v6ToV7", {})
+
+
 def load_scuba_nist_mapping(repo_root: Path) -> dict:
     """{base_scuba_id: [nist_ids]} or {} if absent.
 
@@ -876,6 +885,9 @@ def main():
     cis_crosswalk = load_cis_m365_crosswalk(REPO_ROOT)
     if cis_crosswalk:
         print(f"Loaded CIS M365 crosswalk ({len(cis_crosswalk)} controls)")
+    cis_v7_crosswalk, cis_v6_to_v7 = load_cis_m365_v7_crosswalk(REPO_ROOT)
+    if cis_v7_crosswalk:
+        print(f"Loaded CIS M365 v7 crosswalk ({len(cis_v7_crosswalk)} controls)")
     scuba_nist = load_scuba_nist_mapping(REPO_ROOT)
     if scuba_nist:
         print(f"Loaded SCuBA NIST mapping ({len(scuba_nist)} policies)")
@@ -965,6 +977,29 @@ def main():
             # licensing-clean regardless of whether the consumer has run
             # tools/import-cis-prose.py. See LICENSES/CIS-CONSUMER-SIDE.md.
             frameworks["cis-m365-v6"] = cis_entry
+
+        # CIS M365 v7.0.0 (#1096): explicit mapping wins, otherwise carry the
+        # v6 recommendation forward through the v6 -> v7 map. A v6 control that
+        # v7 removed gets no v7 entry.
+        cis_v7_id = cm.get("cisM365V7ControlId", "") or cis_v6_to_v7.get(cis_id, "")
+        if cis_v7_id:
+            v7_meta = cis_v7_crosswalk.get(cis_v7_id)
+            if v7_meta is None:
+                raise SystemExit(f"ERROR: {check_id} maps to CIS M365 v7 {cis_v7_id}, "
+                                 "which is not in data/cis-m365-v7-crosswalk.json")
+            v7_entry = OrderedDict([("controlId", cis_v7_id)])
+            v7_title = resolve_title(cis_v7_id, "cis-m365-v7", titles)
+            if v7_title:
+                v7_entry["title"] = v7_title
+            if v7_meta.get("profiles"):
+                v7_entry["profiles"] = v7_meta["profiles"]
+            for key in ("sectionNumber", "assessmentStatus", "defaultValue"):
+                if key in v7_meta:
+                    v7_entry[key] = v7_meta[key]
+            for key in ("cisSafeguardsByVersion", "references"):
+                if v7_meta.get(key):
+                    v7_entry[key] = v7_meta[key]
+            frameworks["cis-m365-v7"] = v7_entry
 
         # Enrich NIST 800-53 from M365-specific authoritative sources.
         # Priority: SCuBA (CISA, FedRAMP High) > CIS transitive path > SCF.

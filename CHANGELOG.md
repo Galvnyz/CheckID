@@ -5,6 +5,16 @@ All notable changes to the CheckID module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **CIS Microsoft 365 Foundations v7.0.0 framework (`cis-m365-v7`)** (from [Galvnyz/M365-Assess#1096](https://github.com/Galvnyz/M365-Assess/issues/1096)). New `data/frameworks/cis-m365-v7.json` (160 recommendations, same E3/E5 L1/L2 profile scoring as v6) and `data/cis-m365-v7-crosswalk.json`, built by the new `scripts/Build-CisM365V7Crosswalk.py` from the licensed v7 spreadsheet. The crosswalk holds factual fields only (number, title, section, profiles, assessment status, safeguards, default value, reference URLs) plus the v6 -> v7 recommendation map: 138 v6.0.1 recommendations carry into v7 (all but one keep their number; 5.1.3.2 became 5.1.3.1), 2 were removed (5.1.3.1 guest dynamic group, 7.3.2 OneDrive sync on unmanaged devices), and 22 are new. `Build-Registry.py` now adds a `cis-m365-v7` mapping to every check whose v6 recommendation survived, and to checks that pin `cisM365V7ControlId` in `data/scf-check-mapping.json` (`ENTRA-APPREG-001` -> 5.1.2.2, `ENTRA-PASSWORD-003` -> 5.2.3.8). 167 checks now map to 139 of the 160 v7 recommendations.
+
+### Changed
+
+- `cis-m365-v6` is marked superseded in its catalog description and moves to the end of the display order; it stays available for engagements still benchmarked against v6.0.1.
+
 ## [3.5.0] - 2026-12-16
 
 **Theme:** Framework catalogs as the source of truth. CISA SCuBA moves to the ScubaGear v2.0.0 baselines with a re-audited mapping, framework files carry their own grouping taxonomy so downstream syncs stop regressing it, and the Microsoft first-party AppId list becomes canonical reference data. Minor release: new optional framework fields and a new data file; no exported-function or registry-field change.
