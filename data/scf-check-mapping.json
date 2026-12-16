@@ -12526,6 +12526,892 @@
           "title": "Microsoft Learn — How to create or delete users in Microsoft Entra ID"
         }
       ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-001",
+      "name": "Password (client secret) addition blocked for applications",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.6",
+      "scfAdditional": [
+        "CRY-01",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Applications can keep adding client secrets, which are easy to copy and reuse from outside the tenant if leaked.",
+      "cisM365V7ControlId": "5.1.5.3",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'passwordAddition'; State = 'enabled' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[passwordAddition] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "Client secrets are bearer credentials that are easy to leak in code, pipelines and configuration files. Blocking new secrets tenant-wide pushes app owners to certificates or federated credentials.",
+      "impact": "Applications can keep adding client secrets, which are easy to copy and reuse from outside the tenant if leaked.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-002",
+      "name": "Application password lifetime limited to 180 days or less",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.13",
+      "scfAdditional": [
+        "IAC-10.6",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Client secrets can be created with long or unlimited lifetimes, so a leaked secret can stay valid for years.",
+      "cisM365V7ControlId": "5.1.5.4",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'passwordLifetime'; State = 'enabled'; MaxLifetime = 'P180D' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[passwordLifetime] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "A maximum secret lifetime limits how long a leaked client secret stays usable and forces regular rotation.",
+      "impact": "Client secrets can be created with long or unlimited lifetimes, so a leaked secret can stay valid for years.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-003",
+      "name": "New application passwords must be system-generated",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.6",
+      "scfAdditional": [
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "App owners can set their own client secret values, which may be weak or reused.",
+      "cisM365V7ControlId": "5.1.5.5",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'customPasswordAddition'; State = 'enabled' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[customPasswordAddition] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "Custom client secrets chosen by people tend to be weaker and reused across systems. Requiring system-generated secrets guarantees their strength.",
+      "impact": "App owners can set their own client secret values, which may be weak or reused.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-004",
+      "name": "Application certificate lifetime limited to 180 days or less",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.13",
+      "scfAdditional": [
+        "CRY-01",
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Application certificates can be uploaded with long lifetimes, so a copied private key stays usable for years.",
+      "cisM365V7ControlId": "5.1.5.6",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ KeyCredentials = @(@{ RestrictionType = 'asymmetricKeyLifetime'; State = 'enabled'; MaxLifetime = 'P180D' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.keyCredentials[asymmetricKeyLifetime] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "A maximum certificate lifetime keeps application key material rotating and limits exposure if a private key is copied.",
+      "impact": "Application certificates can be uploaded with long lifetimes, so a copied private key stays usable for years.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-004",
+      "name": "Two authentication methods required to reset a password",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "An attacker who controls a single registered method can reset the user's password.",
+      "cisM365V7ControlId": "5.2.4.2",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Authentication methods > Number of methods required to reset = 2",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Authentication methods",
+            "Number of methods required to reset = 2"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "Requiring two methods for a reset means one compromised method (for example a SIM-swapped phone) is not enough to take over an account.",
+      "impact": "An attacker who controls a single registered method can reset the user's password.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-005",
+      "name": "Users must register and periodically re-confirm SSPR methods",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Out-of-date recovery methods can block legitimate resets or let someone who now owns an old number or mailbox reset the password.",
+      "cisM365V7ControlId": "5.2.4.3",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Registration > Require users to register when signing in = Yes; Number of days before users are asked to re-confirm = 180 or less",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Registration",
+            "Require users to register when signing in = Yes; Number of days before users are asked to re-confirm = 180 or less"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "Registration at sign-in and periodic re-confirmation keep recovery methods current, so stale phone numbers or mailboxes cannot be used for a reset.",
+      "impact": "Out-of-date recovery methods can block legitimate resets or let someone who now owns an old number or mailbox reset the password.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-006",
+      "name": "Users notified when their password is reset",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "A user whose password was reset by someone else may not notice until the account has been misused.",
+      "cisM365V7ControlId": "5.2.4.4",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify users on password resets = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Notifications",
+            "Notify users on password resets = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "A reset notification tells the user straight away when their password changes, so an unauthorised reset is noticed quickly.",
+      "impact": "A user whose password was reset by someone else may not notice until the account has been misused.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-007",
+      "name": "All admins notified when another admin resets their password",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "A privileged account reset by an attacker can go unnoticed by the rest of the admin team.",
+      "cisM365V7ControlId": "5.2.4.5",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify all admins when other admins reset their password = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Notifications",
+            "Notify all admins when other admins reset their password = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "Notifying all administrators of an admin password reset gives quick visibility of possible takeover of a privileged account.",
+      "impact": "A privileged account reset by an attacker can go unnoticed by the rest of the admin team.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
+    },
+    {
+      "checkId": "CA-SIGNIN-FREQ-002",
+      "name": "Ensure periodic reauthentication (sign-in frequency) is required for all users",
+      "category": "SIGNIN-FREQ",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-25",
+      "scfAdditional": [
+        "IAC-24"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Without periodic reauthentication, a stolen session can be replayed for as long as its tokens keep refreshing.",
+      "cisM365V7ControlId": "5.2.2.13",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > All users > Session > Sign-in frequency",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "All users",
+            "Session",
+            "Sign-in frequency"
+          ]
+        },
+        "notes": "Passes when an enabled policy that includes All users sets sessionControls.signInFrequency."
+      },
+      "rationale": "A sign-in frequency on an All-users policy limits how long a stolen session or refresh token stays usable before the user must authenticate again.",
+      "impact": "Without periodic reauthentication, a stolen session can be replayed for as long as its tokens keep refreshing.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-session-lifetime",
+          "title": "Microsoft Learn — Configure adaptive session lifetime policies"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        },
+        "soc2": {
+          "controlId": "CC6.1"
+        }
+      }
+    },
+    {
+      "checkId": "CA-NAMEDLOC-003",
+      "name": "Ensure trusted named locations are defined",
+      "category": "NAMEDLOC",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "NET-01.1",
+      "scfAdditional": [
+        "IAC-06",
+        "NET-04"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Without trusted locations, location-based policies and risk signals have no baseline of known corporate networks.",
+      "cisM365V7ControlId": "5.2.2.14",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > Named locations > Mark as trusted location",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "Named locations",
+            "Mark as trusted location"
+          ]
+        },
+        "notes": "Passes when at least one named location has isTrusted = true. Prefer compliant network or country locations over spoofable IP ranges (see CA-NAMEDLOC-001)."
+      },
+      "rationale": "Trusted named locations give Conditional Access and Identity Protection a known-good network baseline, which lowers false risk detections and lets location conditions be used deliberately.",
+      "impact": "Without trusted locations, location-based policies and risk signals have no baseline of known corporate networks.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network",
+          "title": "Microsoft Learn — Network assignment in Conditional Access"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ]
+    },
+    {
+      "checkId": "CA-GEOBLOCK-001",
+      "name": "Ensure exclusionary geographic access controls are used",
+      "category": "GEOBLOCK",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "NET-01.1",
+      "scfAdditional": [
+        "IAC-06",
+        "NET-04"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Sign-ins from any country are evaluated the same way, so attacks from regions the organisation never operates in are not filtered out.",
+      "cisM365V7ControlId": "5.2.2.15",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > Conditions > Locations (countries) > Grant > Block access",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "Conditions",
+            "Locations (countries)",
+            "Grant",
+            "Block access"
+          ]
+        },
+        "notes": "Passes when an enabled block policy references a countryNamedLocation in its include or exclude locations."
+      },
+      "rationale": "Blocking sign-in from countries the organisation does not operate in removes a large share of password spray and credential stuffing attempts before MFA is even reached.",
+      "impact": "Sign-ins from any country are evaluated the same way, so attacks from regions the organisation never operates in are not filtered out.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-by-location",
+          "title": "Microsoft Learn — Block access by location"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ]
+    },
+    {
+      "checkId": "CA-TOKENPROT-001",
+      "name": "Ensure Token Protection is enforced for sign-in sessions",
+      "category": "TOKENPROT",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.6",
+      "scfAdditional": [
+        "CRY-01",
+        "IAC-25"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Session tokens stolen from a device (for example by infostealer malware) can be replayed from an attacker's machine.",
+      "cisM365V7ControlId": "5.2.2.16",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > Session > Require token protection for sign-in sessions",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "Session",
+            "Require token protection for sign-in sessions"
+          ]
+        },
+        "notes": "Reads sessionControls.secureSignInSession from the beta Conditional Access endpoint; the v1.0 schema does not expose it yet."
+      },
+      "rationale": "Token Protection binds sign-in session tokens to the device they were issued to, so a token copied off a device cannot be replayed elsewhere.",
+      "impact": "Session tokens stolen from a device (for example by infostealer malware) can be replayed from an attacker's machine.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection",
+          "title": "Microsoft Learn — Token protection in Conditional Access"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ]
+    },
+    {
+      "checkId": "CA-AUTHTRANSFER-001",
+      "name": "Ensure authentication transfer is blocked",
+      "category": "AUTHTRANSFER",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-03",
+      "scfAdditional": [],
+      "impactSeverity": "Medium",
+      "impactRationale": "A session on one device can be transferred to another device without a fresh authentication.",
+      "cisM365V7ControlId": "5.2.2.17",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > Conditions > Authentication flows > Authentication transfer > Grant > Block access",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "Conditions",
+            "Authentication flows",
+            "Authentication transfer",
+            "Grant",
+            "Block access"
+          ]
+        },
+        "notes": "Passes when an enabled block policy lists authenticationTransfer in conditions.authenticationFlows.transferMethods."
+      },
+      "rationale": "Authentication transfer moves a signed-in session from a computer to a phone by QR code. Blocking it stops an attacker from using one compromised session to sign in on a second device.",
+      "impact": "A session on one device can be transferred to another device without a fresh authentication.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows",
+          "title": "Microsoft Learn — Authentication flows in Conditional Access"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-GROUP-007",
+      "name": "Ensure user access to groups features in My Groups is restricted",
+      "category": "GROUP",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "END-03.2",
+      "scfAdditional": [
+        "IAC-21.5",
+        "CHG-04"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Users can browse groups and their members and manage group settings through My Groups.",
+      "cisM365V7ControlId": "5.1.3.2",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Groups > General > Restrict user ability to access groups features in My Groups = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Groups",
+            "General",
+            "Restrict user ability to access groups features in My Groups = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this setting, so the check is manual."
+      },
+      "rationale": "Restricting My Groups stops ordinary users from browsing and managing groups through the self-service portal, which narrows group sprawl and discovery of group membership.",
+      "impact": "Users can browse groups and their members and manage group settings through My Groups.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+          "title": "Microsoft Learn — Set up self-service group management"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-GROUP-008",
+      "name": "Ensure owners cannot manage group membership requests in My Groups",
+      "category": "GROUP",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "END-03.2",
+      "scfAdditional": [
+        "IAC-21.5",
+        "CHG-04"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Group owners can approve membership requests themselves, granting whatever access the group carries.",
+      "cisM365V7ControlId": "5.1.3.3",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Groups > General > Owners can manage group membership requests in My Groups = No",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Groups",
+            "General",
+            "Owners can manage group membership requests in My Groups = No"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this setting, so the check is manual."
+      },
+      "rationale": "Keeping membership approvals with administrators means access granted through group membership follows the organisation's access process rather than each owner's judgement.",
+      "impact": "Group owners can approve membership requests themselves, granting whatever access the group carries.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+          "title": "Microsoft Learn — Set up self-service group management"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-GROUP-009",
+      "name": "Ensure users cannot create Microsoft 365 groups",
+      "category": "GROUP",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "END-03.2",
+      "scfAdditional": [
+        "IAC-21.5",
+        "CHG-04"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Any user can create Microsoft 365 groups, each with a team, site and mailbox outside governance.",
+      "cisM365V7ControlId": "5.1.3.4",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgBetaDirectorySetting (Group.Unified template) with EnableGroupCreation = false and GroupCreationAllowedGroupId = <allowed group id>"
+        },
+        "portal": {
+          "path": "Microsoft Entra admin center > Groups > General > Users can create Microsoft 365 groups in Azure portals, API or PowerShell = No",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Groups",
+            "General",
+            "Users can create Microsoft 365 groups in Azure portals, API or PowerShell = No"
+          ]
+        },
+        "notes": "Reads EnableGroupCreation from the Group.Unified directory setting; an absent setting means everyone can create groups."
+      },
+      "rationale": "Restricting Microsoft 365 group creation to an approved group keeps Teams, SharePoint sites and mailboxes from being created without governance such as naming, expiry and sensitivity labels.",
+      "impact": "Any user can create Microsoft 365 groups, each with a team, site and mailbox outside governance.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups",
+          "title": "Microsoft Learn — Manage who can create Microsoft 365 groups"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-PASSWORD-006",
+      "name": "Ensure smart lockout duration is at least 60 seconds",
+      "category": "PASSWORD",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-22",
+      "scfAdditional": [],
+      "impactSeverity": "Low",
+      "impactRationale": "A very short lockout lets an attacker keep guessing passwords with little delay.",
+      "cisM365V7ControlId": "5.2.3.9",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Protection > Authentication methods > Password protection > Lockout duration in seconds >= 60",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Protection",
+            "Authentication methods",
+            "Password protection",
+            "Lockout duration in seconds",
+            "= 60"
+          ]
+        },
+        "notes": "Reads LockoutDurationInSeconds from the Password Rule Settings directory setting; an absent value means the 60-second default."
+      },
+      "rationale": "A lockout of at least a minute slows online password guessing enough to make spray and brute-force attacks impractical.",
+      "impact": "A very short lockout lets an attacker keep guessing passwords with little delay.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout",
+          "title": "Microsoft Learn — Protect user accounts from attacks with smart lockout"
+        }
+      ],
+      "frameworkOverrides": {
+        "soc2": {
+          "controlId": "CC6.1"
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-01"
+        }
+      }
+    },
+    {
+      "checkId": "ENTRA-AUTHMETHOD-009",
+      "name": "Ensure Microsoft Authenticator on companion applications is disabled",
+      "category": "AUTHMETHOD",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-02.4",
+      "scfAdditional": [
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "MFA requests can be approved from companion apps that have weaker approval protections than Authenticator.",
+      "cisM365V7ControlId": "5.2.3.10",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Protection > Authentication methods > Microsoft Authenticator > Configure > Microsoft Authenticator on companion applications = Disabled",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Protection",
+            "Authentication methods",
+            "Microsoft Authenticator",
+            "Configure",
+            "Microsoft Authenticator on companion applications = Disabled"
+          ]
+        },
+        "notes": "Reads featureSettings.companionAppAllowedState; only an explicit disabled state passes."
+      },
+      "rationale": "Companion app approval lets other apps such as Outlook approve Authenticator requests. Disabling it keeps MFA approval in the Authenticator app with its own protections.",
+      "impact": "MFA requests can be approved from companion apps that have weaker approval protections than Authenticator.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/microsoftauthenticatorfeaturesettings",
+          "title": "Microsoft Graph — microsoftAuthenticatorFeatureSettings resource type"
+        }
+      ]
+    },
+    {
+      "checkId": "EXO-OWA-002",
+      "name": "Ensure adding personal email accounts and calendars is disabled",
+      "category": "OWA",
+      "collector": "ExchangeOnline",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-03",
+      "scfAdditional": [
+        "NET-03.5",
+        "NET-17"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Users can add Gmail, Outlook.com and other personal accounts or calendars beside their work mailbox.",
+      "cisM365V7ControlId": "6.3.2",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Set-OwaMailboxPolicy -Identity OwaMailboxPolicy-Default -PersonalAccountsEnabled $false -PersonalAccountCalendarsEnabled $false"
+        },
+        "notes": "Both PersonalAccountsEnabled and PersonalAccountCalendarsEnabled default to true; both must be false to pass."
+      },
+      "rationale": "Personal mailboxes and calendars added to Outlook sit next to corporate data, which makes it easy to move corporate content into unmanaged accounts.",
+      "impact": "Users can add Gmail, Outlook.com and other personal accounts or calendars beside their work mailbox.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/exchange/set-owamailboxpolicy",
+          "title": "Microsoft Learn — Set-OwaMailboxPolicy"
+        }
+      ]
+    },
+    {
+      "checkId": "DEFENDER-AIR-001",
+      "name": "Ensure automated investigation and response (AIR) remediation is enabled",
+      "category": "AIR",
+      "collector": "Defender",
+      "hasAutomatedCheck": false,
+      "licensing": "E5",
+      "scfPrimary": "MON-01.4",
+      "scfAdditional": [
+        "IRO-02"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Threats found by automated investigation wait for manual approval, giving attackers more time.",
+      "cisM365V7ControlId": "2.4.5",
+      "cisM365Profiles": [
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Defender portal > Settings > Endpoints > Device groups > Automation level = Full - remediate threats automatically",
+          "steps": [
+            "Defender portal",
+            "Settings",
+            "Endpoints",
+            "Device groups",
+            "Automation level = Full - remediate threats automatically"
+          ]
+        },
+        "notes": "The automation level has no Microsoft Graph read API, so the check is manual for tenants with Defender for Office 365 Plan 2."
+      },
+      "rationale": "Automated remediation contains threats found by automated investigations in minutes instead of waiting for an analyst to approve each action.",
+      "impact": "Threats found by automated investigation wait for manual approval, giving attackers more time.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/defender-xdr/m365d-autoir",
+          "title": "Microsoft Learn — Automated investigation and response in Microsoft Defender XDR"
+        }
+      ]
     }
   ]
 }
