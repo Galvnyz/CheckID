@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "3.4.1",
-  "dataVersion": "2026-06-13",
+  "schemaVersion": "3.5.0",
+  "dataVersion": "2026-12-16",
   "generatedFrom": "data/scf-check-mapping.json + SecFrame/SCF/scf.db + data/scf-framework-map.json + data/az-assess-source-checks.json",
   "checks": [
     {
@@ -1423,14 +1423,14 @@
           "controlId": "3.1.1;3.5.1;3.5.2;3.5.3;3.5.4;3.5.8;3.5.9;3.7.5"
         },
         "nist-800-53": {
-          "controlId": "IA-2(1);IA-2(2);IA-5;IA-2(8);IA-02;IA-02(01);IA-02(02);IA-02(08);IA-05;IA-05(01)",
+          "controlId": "IA-2(1);IA-5;IA-2(8);IA-02;IA-02(01);IA-02(02);IA-02(08);IA-05;IA-05(01)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant"
+          "title": "Multi-factor Authentication to Privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant"
         },
         "nist-csf": {
           "controlId": "PR.AA-01;PR.AA-03;PR.AA-04;PR.AA-05",
@@ -1685,14 +1685,14 @@
           "controlId": "3.1.1;3.5.1;3.5.2;3.5.3;3.5.4;3.5.8;3.5.9;3.7.5"
         },
         "nist-800-53": {
-          "controlId": "CM-7;IA-5;AC-19;IA-2(1);IA-2(2);IA-02;IA-02(01);IA-02(02);IA-02(08);IA-02(13);IA-05;IA-05(01)",
+          "controlId": "IA-2(1);IA-2(2);IA-5;IA-2(8);IA-2(13);AC-19;IA-02;IA-02(01);IA-02(02);IA-02(08);IA-02(13);IA-05;IA-05(01)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Least Functionality; Authenticator Management; Access Control for Mobile Devices; Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts"
+          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant; Out-of-band Authentication; Access Control for Mobile Devices"
         },
         "nist-csf": {
           "controlId": "PR.AA-01;PR.AA-03;PR.AA-04;PR.AA-05",
@@ -2166,8 +2166,8 @@
           "controlId": "3.1.1;3.1.2"
         },
         "nist-800-53": {
-          "controlId": "AC-3;AC-5;AC-6;MP-2;AC-02;AC-03;AC-05;AC-06;IA-08;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Access Enforcement; Separation of Duties; Least Privilege; Media Access; Information Input Validation",
+          "controlId": "AC-2;AC-3;IA-8;AC-5;AC-6;MP-2;AC-02;AC-03;AC-05;AC-06;IA-08;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Account Management; Access Enforcement; Identification and Authentication (Non-organizational Users); Separation of Duties; Least Privilege; Media Access; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -2407,8 +2407,8 @@
           "controlId": "3.1.1;3.1.2"
         },
         "nist-800-53": {
-          "controlId": "AC-3;AC-5;AC-6;MP-2;AC-02;AC-03;AC-05;AC-06;IA-08;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Access Enforcement; Separation of Duties; Least Privilege; Media Access; Information Input Validation",
+          "controlId": "AC-2;AC-3;IA-8;AC-5;AC-6;MP-2;AC-02;AC-03;AC-05;AC-06;IA-08;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Account Management; Access Enforcement; Identification and Authentication (Non-organizational Users); Separation of Duties; Least Privilege; Media Access; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -4495,14 +4495,14 @@
           "controlId": "3.5.3;3.5.8;3.5.9;3.7.5"
         },
         "nist-800-53": {
-          "controlId": "IA-2(1);IA-2(2);IA-5;IA-2(8);IA-02(01);IA-02(02);IA-02(06);IA-05;IA-05(01)",
+          "controlId": "IA-2(1);IA-02(01);IA-02(02);IA-02(06);IA-05;IA-05(01)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant"
+          "title": "Multi-factor Authentication to Privileged Accounts"
         },
         "pci-dss": {
           "controlId": "8.2.3;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.4;8.4.1;8.4.2;8.4.3;8.5.1;8.6.3"
@@ -4737,14 +4737,14 @@
           "controlId": "3.5.3;3.5.8;3.5.9;3.7.5"
         },
         "nist-800-53": {
-          "controlId": "IA-2(1);IA-2(2);IA-5;IA-2(8);IA-2(13);IA-02(01);IA-02(02);IA-02(06);IA-05;IA-05(01)",
+          "controlId": "IA-2(1);IA-2(2);IA-02(01);IA-02(02);IA-02(06);IA-05;IA-05(01)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant; Out-of-band Authentication"
+          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts"
         },
         "pci-dss": {
           "controlId": "8.2.3;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.4;8.4.1;8.4.2;8.4.3;8.5.1;8.6.3"
@@ -4985,8 +4985,8 @@
           "controlId": "3.1.10;3.5.3;3.5.8;3.5.9;3.7.5"
         },
         "nist-800-53": {
-          "controlId": "AC-20;IA-3;IA-2(1);IA-2(2);AC-02(05);AC-11;IA-02(01);IA-02(02);IA-05;IA-05(01)",
-          "title": "Use of External Systems; Device Identification and Authentication; Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Device Lock",
+          "controlId": "IA-2(1);IA-2(2);AC-02(05);AC-11;IA-02(01);IA-02(02);IA-05;IA-05(01)",
+          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Device Lock",
           "profiles": [
             "Low",
             "Moderate",
@@ -6169,13 +6169,14 @@
           "controlId": "3.1.1;3.5.1;3.5.2;3.5.3;3.5.4;3.5.8;3.5.9;3.7.5"
         },
         "nist-800-53": {
-          "controlId": "IA-02;IA-02(01);IA-02(02);IA-02(08);IA-05;IA-05(01)",
+          "controlId": "IA-2(1);IA-5;IA-2(8);IA-02;IA-02(01);IA-02(02);IA-02(08);IA-05;IA-05(01)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "Multi-factor Authentication to Privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant"
         },
         "nist-csf": {
           "controlId": "PR.AA-01;PR.AA-03;PR.AA-04;PR.AA-05",
@@ -6854,12 +6855,11 @@
           "controlId": "3.1.1;3.1.2;3.1.3"
         },
         "nist-800-53": {
-          "controlId": "AC-5;AC-02(07);AC-06(07)",
+          "controlId": "AC-02(07);AC-06(07)",
           "profiles": [
             "Moderate",
             "High"
-          ],
-          "title": "Separation of Duties"
+          ]
         },
         "nist-csf": {
           "controlId": "PR.AA-05",
@@ -12485,8 +12485,8 @@
           "controlId": "3.1.2"
         },
         "nist-800-53": {
-          "controlId": "SC-8;SC-7;AC-02;AC-03;AC-05;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-08;SI-10",
-          "title": "Transmission Confidentiality and Integrity; Boundary Protection; Information Input Validation",
+          "controlId": "AC-2;SC-7;AC-02;AC-03;AC-05;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-08;SI-10",
+          "title": "Account Management; Boundary Protection; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -13381,8 +13381,8 @@
           "controlId": "3.1.2;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-2;AC-2(1);IA-4;IA-5;AC-1;AC-02;AC-03;AC-05;AC-06;AC-06(01);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Account Management; Automated System Account Management; Identifier Management; Authenticator Management; Policy and Procedures; Information Input Validation",
+          "controlId": "AC-2;IA-4;IA-5;AC-1;AC-2(1);AC-02;AC-03;AC-05;AC-06;AC-06(01);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Account Management; Identifier Management; Authenticator Management; Policy and Procedures; Automated System Account Management; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -13840,8 +13840,8 @@
           "controlId": "3.1.2;3.5.6"
         },
         "nist-800-53": {
-          "controlId": "AC-2;AC-02;AC-02(03);AC-03;AC-05;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Account Management; Information Input Validation",
+          "controlId": "AC-02;AC-02(03);AC-03;AC-05;IA-12(04);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -15308,14 +15308,14 @@
           "controlId": "3.1.1;3.1.2;3.5.1;3.5.2;3.5.6"
         },
         "nist-800-53": {
-          "controlId": "AC-6(5);AC-2;AC-2(3);AC-02;AC-02(01);AC-02(03)",
+          "controlId": "AC-2;AC-2(3);AC-02;AC-02(01);AC-02(03)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Privileged Accounts; Account Management; Disable Accounts"
+          "title": "Account Management; Disable Accounts"
         },
         "pci-dss": {
           "controlId": "8.2.4;8.2.6;8.3.10;8.6;8.6.1"
@@ -15535,14 +15535,14 @@
           "controlId": "3.1.1;3.1.2;3.5.1;3.5.2;3.5.6"
         },
         "nist-800-53": {
-          "controlId": "AC-6(5);AC-2;AC-2(3);AC-02;AC-02(01);AC-02(03)",
+          "controlId": "AC-2;AC-2(3);AC-02;AC-02(01);AC-02(03)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Privileged Accounts; Account Management; Disable Accounts"
+          "title": "Account Management; Disable Accounts"
         },
         "pci-dss": {
           "controlId": "8.2.4;8.2.6;8.3.10;8.6;8.6.1"
@@ -16032,8 +16032,8 @@
           "controlId": "3.1.2"
         },
         "nist-800-53": {
-          "controlId": "CM-7;AC-6(2);AC-6(5);AC-02;AC-02(02);CP-01;CP-02;CP-10;IR-04(03);PM-08",
-          "title": "Least Functionality; Non-privileged Access for Nonsecurity Functions; Privileged Accounts; System Recovery and Reconstitution",
+          "controlId": "AC-6(2);AC-6(5);AC-02;AC-02(02);CP-01;CP-02;CP-10;IR-04(03);PM-08",
+          "title": "Non-privileged Access for Nonsecurity Functions; Privileged Accounts; System Recovery and Reconstitution",
           "profiles": [
             "Low",
             "Moderate",
@@ -18786,8 +18786,8 @@
           "controlId": "3.1.1"
         },
         "nist-800-53": {
-          "controlId": "AC-6(10);IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-02;AC-03;AC-05;AC-06;SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Prohibit Non-privileged Users from Executing Privileged Functions; Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management; Information Input Validation",
+          "controlId": "AC-3;IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-02;AC-03;AC-05;AC-06;SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Access Enforcement; Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -19305,8 +19305,8 @@
           "controlId": "3.1.1"
         },
         "nist-800-53": {
-          "controlId": "AC-02;AC-03;AC-05;AC-06;SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Information Input Validation",
+          "controlId": "AC-3;AC-02;AC-03;AC-05;AC-06;SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Access Enforcement; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -19837,8 +19837,8 @@
           "controlId": "3.1.1"
         },
         "nist-800-53": {
-          "controlId": "AC-2;AC-5;AC-6;AC-6(1);AC-6(7);AU-9(4);AC-02;AC-03;AC-05;AC-06;SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Account Management; Separation of Duties; Least Privilege; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users; Information Input Validation",
+          "controlId": "SC-15;AC-3;AC-2;AC-5;AC-6;AC-6(1);AC-6(7);AU-9(4);AC-02;AC-03;AC-05;AC-06;SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Collaborative Computing Devices and Applications; Access Enforcement; Account Management; Separation of Duties; Least Privilege; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -21082,8 +21082,8 @@
           "controlId": "3.1.1;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "IA-2(1);IA-2(2);IA-5;IA-2(8);AC-02;AC-03;AC-05;AC-06;SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant; Information Input Validation",
+          "controlId": "IA-2(1);IA-2(2);AC-02;AC-03;AC-05;AC-06;SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -21855,14 +21855,14 @@
           "controlId": "3.1.1;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-3;AC-5;AC-6;MP-2;AC-03;AC-06;SA-08(14)",
+          "controlId": "AC-6;AC-3;AC-5;MP-2;AC-03;AC-06;SA-08(14)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Access Enforcement; Separation of Duties; Least Privilege; Media Access"
+          "title": "Least Privilege; Access Enforcement; Separation of Duties; Media Access"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10",
@@ -22110,13 +22110,14 @@
           "controlId": "3.1.1;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-03;AC-06;SA-08(14)",
+          "controlId": "AC-6;AC-03;AC-06;SA-08(14)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "Least Privilege"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10",
@@ -34595,13 +34596,13 @@
           "controlId": "3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-6(9);IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-06;AC-06(01);SA-08(14)",
+          "controlId": "AC-6(1);IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-06;AC-06(01);SA-08(14)",
           "profiles": [
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Log Use of Privileged Functions; Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management"
+          "title": "Authorize Access to Security Functions; Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10",
@@ -34856,13 +34857,13 @@
           "controlId": "3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-6(9);IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-06;AC-06(01);SA-08(14)",
+          "controlId": "IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-06;AC-06(01);SA-08(14)",
           "profiles": [
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Log Use of Privileged Functions; Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management"
+          "title": "Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10",
@@ -37094,8 +37095,8 @@
           "controlId": "3.1.2;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-2;AC-6(2);AC-6(5);AC-02;AC-03;AC-05;AC-06;AC-06(05);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Account Management; Non-privileged Access for Nonsecurity Functions; Privileged Accounts; Information Input Validation",
+          "controlId": "AC-6(5);AC-6(2);AC-02;AC-03;AC-05;AC-06;AC-06(05);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Privileged Accounts; Non-privileged Access for Nonsecurity Functions; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -37365,8 +37366,8 @@
           "controlId": "3.1.2;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-2;AC-6(2);AC-6(5);AC-02;AC-03;AC-05;AC-06;AC-06(05);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Account Management; Non-privileged Access for Nonsecurity Functions; Privileged Accounts; Information Input Validation",
+          "controlId": "AC-6(5);AC-6(2);AC-02;AC-03;AC-05;AC-06;AC-06(05);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Privileged Accounts; Non-privileged Access for Nonsecurity Functions; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -38986,13 +38987,13 @@
           "controlId": "3.1.3;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "CM-6;CM-7;AC-04;AC-06;AC-06(05);SA-08(14)",
+          "controlId": "AC-4;AC-6(5);CM-6;CM-7;AC-04;AC-06;AC-06(05);SA-08(14)",
           "profiles": [
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Configuration Settings; Least Functionality"
+          "title": "Information Flow Enforcement; Privileged Accounts; Configuration Settings; Least Functionality"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10",
@@ -39207,13 +39208,13 @@
           "controlId": "3.1.3;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "CM-6;CM-7;AC-04;AC-06;AC-06(05);SA-08(14)",
+          "controlId": "AC-4;AC-6(5);CM-6;CM-7;AC-04;AC-06;AC-06(05);SA-08(14)",
           "profiles": [
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Configuration Settings; Least Functionality"
+          "title": "Information Flow Enforcement; Privileged Accounts; Configuration Settings; Least Functionality"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10",
@@ -40923,8 +40924,8 @@
           "controlId": "3.1.2;3.1.5"
         },
         "nist-800-53": {
-          "controlId": "AC-02;AC-03;AC-05;AC-06;AC-06(05);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Information Input Validation",
+          "controlId": "AC-6(5);AC-02;AC-03;AC-05;AC-06;AC-06(05);IA-12(04);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Privileged Accounts; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -41495,13 +41496,13 @@
           "controlId": "3.1.5;3.1.7"
         },
         "nist-800-53": {
-          "controlId": "AC-3;IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-06;AC-06(10);SA-08(14)",
+          "controlId": "AC-6(10);IA-4;IA-5;AC-1;AC-2;AC-2(1);AC-06;AC-06(10);SA-08(14)",
           "profiles": [
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Access Enforcement; Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management"
+          "title": "Prohibit Non-privileged Users from Executing Privileged Functions; Identifier Management; Authenticator Management; Policy and Procedures; Account Management; Automated System Account Management"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10",
@@ -42018,8 +42019,8 @@
           "controlId": "3.1.1;3.1.5;3.1.7"
         },
         "nist-800-53": {
-          "controlId": "AC-3;AC-5;AC-6;MP-2;AC-02;AC-03;AC-05;AC-06;AC-06(10);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Access Enforcement; Separation of Duties; Least Privilege; Media Access; Information Input Validation",
+          "controlId": "AC-3;AC-6(10);AC-5;AC-6;MP-2;AC-02;AC-03;AC-05;AC-06;AC-06(10);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Access Enforcement; Prohibit Non-privileged Users from Executing Privileged Functions; Separation of Duties; Least Privilege; Media Access; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -42282,8 +42283,8 @@
           "controlId": "3.1.1;3.1.5;3.1.7"
         },
         "nist-800-53": {
-          "controlId": "AC-2;AC-5;AC-6;AC-6(1);AC-6(7);AU-9(4);AC-02;AC-03;AC-05;AC-06;AC-06(10);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
-          "title": "Account Management; Separation of Duties; Least Privilege; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users; Information Input Validation",
+          "controlId": "AC-3;AC-6(10);AC-2;AC-5;AC-6;AC-6(1);AC-6(7);AU-9(4);AC-02;AC-03;AC-05;AC-06;AC-06(10);SA-08(14);SI-03;SI-04;SI-05;SI-07;SI-10",
+          "title": "Access Enforcement; Prohibit Non-privileged Users from Executing Privileged Functions; Account Management; Separation of Duties; Least Privilege; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -42512,14 +42513,13 @@
           "controlId": "3.1.5;3.1.7;3.4.6;3.4.8"
         },
         "nist-800-53": {
-          "controlId": "IA-5(1);AC-06;AC-06(10);CM-07;CM-07(04);CM-07(05);SA-08(14);SC-18(04)",
+          "controlId": "AC-06;AC-06(10);CM-07;CM-07(04);CM-07(05);SA-08(14);SC-18(04)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ],
-          "title": "Password-based Authentication"
+          ]
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10;PR.PS-05",
@@ -43644,8 +43644,8 @@
           "controlId": "3.1.10;3.1.11"
         },
         "nist-800-53": {
-          "controlId": "AC-6(1);AC-2(5);AC-11;AC-11(1);AC-12;AC-02(05)",
-          "title": "Authorize Access to Security Functions; Inactivity Logout; Device Lock; Pattern-hiding Displays; Session Termination",
+          "controlId": "AC-2(5);AC-11;AC-11(1);AC-12;AC-02(05)",
+          "title": "Inactivity Logout; Device Lock; Pattern-hiding Displays; Session Termination",
           "profiles": [
             "Moderate",
             "High"
@@ -47337,8 +47337,8 @@
           "controlId": "3.1.20;3.5.1;3.5.2"
         },
         "nist-800-53": {
-          "controlId": "IA-2(1);IA-5;IA-2(8);IA-2(2);AC-20;IA-03;IA-03(01);IA-03(04)",
-          "title": "Multi-factor Authentication to Privileged Accounts; Authenticator Management; Access to Accounts — Replay Resistant; Multi-factor Authentication to Non-privileged Accounts; Use of External Systems",
+          "controlId": "AC-20;IA-3;IA-2(1);IA-2(2);IA-03;IA-03(01);IA-03(04)",
+          "title": "Use of External Systems; Device Identification and Authentication; Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts",
           "profiles": [
             "Low",
             "Moderate",
@@ -72934,13 +72934,13 @@
           "controlId": "3.4.6"
         },
         "nist-800-53": {
-          "controlId": "CM-6;CM-7;CM-07",
+          "controlId": "CM-7;CM-6;CM-07",
           "profiles": [
             "Low",
             "Moderate",
             "High"
           ],
-          "title": "Configuration Settings; Least Functionality"
+          "title": "Least Functionality; Configuration Settings"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -73208,14 +73208,14 @@
           "controlId": "3.4.6;3.5.8;3.5.9"
         },
         "nist-800-53": {
-          "controlId": "CM-7;IA-2(1);IA-2(2);CM-07;IA-05;IA-05(01);IA-05(05)",
+          "controlId": "CM-7;IA-5;IA-2(1);IA-2(2);CM-07;IA-05;IA-05(01);IA-05(05)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Least Functionality; Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts"
+          "title": "Least Functionality; Authenticator Management; Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -73507,13 +73507,14 @@
           "controlId": "3.4.6;3.5.3;3.7.5"
         },
         "nist-800-53": {
-          "controlId": "CM-07;IA-02(01);IA-02(02)",
+          "controlId": "CM-7;CM-07;IA-02(01);IA-02(02)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "Least Functionality"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -73528,12 +73529,12 @@
         "iso-27002": {
           "controlId": "8.12;8.3;8.9"
         },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.3.4v1"
+        },
         "eidsca": {
           "controlId": "EIDSCA.AG01",
           "source": "manual-override"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.3.4v1"
         }
       },
       "impactRating": {
@@ -73749,14 +73750,14 @@
           "controlId": "3.4.6;3.5.8;3.5.9"
         },
         "nist-800-53": {
-          "controlId": "IA-2(1);IA-2(2);CM-07;IA-05;IA-05(01);IA-05(05)",
+          "controlId": "CM-7;IA-5;IA-2(1);IA-2(2);CM-07;IA-05;IA-05(01);IA-05(05)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts"
+          "title": "Least Functionality; Authenticator Management; Multi-factor Authentication to Privileged Accounts; Multi-factor Authentication to Non-privileged Accounts"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -76397,13 +76398,14 @@
           "controlId": "3.13.1;3.4.6"
         },
         "nist-800-53": {
-          "controlId": "CM-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)",
+          "controlId": "CM-7;SC-7(10);CM-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "Least Functionality; Prevent Exfiltration"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -76662,12 +76664,13 @@
           "controlId": "3.4.6"
         },
         "nist-800-53": {
-          "controlId": "CM-07;SI-08",
+          "controlId": "CM-7;SI-8;CM-07;SI-08",
           "profiles": [
             "Low",
             "Moderate",
             "High"
-          ]
+          ],
+          "title": "Least Functionality; Spam Protection"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -77444,13 +77447,13 @@
           "controlId": "3.4.6"
         },
         "nist-800-53": {
-          "controlId": "PL-8;SA-8;CM-07",
+          "controlId": "CM-7;PL-8;SA-8;CM-07",
           "profiles": [
             "Low",
             "Moderate",
             "High"
           ],
-          "title": "Security and Privacy Architectures; Security and Privacy Engineering Principles"
+          "title": "Least Functionality; Security and Privacy Architectures; Security and Privacy Engineering Principles"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -77719,14 +77722,14 @@
           "controlId": "3.1.1;3.1.5;3.4.6"
         },
         "nist-800-53": {
-          "controlId": "AC-3;AC-5;AC-6;MP-2;AC-2;AC-6(1);AC-6(7);AU-9(4);AC-03;AC-06;CM-07;SA-08(14)",
+          "controlId": "CM-7;AC-6;AC-3;AC-5;MP-2;AC-2;AC-6(1);AC-6(7);AU-9(4);AC-03;AC-06;CM-07;SA-08(14)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Access Enforcement; Separation of Duties; Least Privilege; Media Access; Account Management; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users"
+          "title": "Least Functionality; Least Privilege; Access Enforcement; Separation of Duties; Media Access; Account Management; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10;PR.PS-05",
@@ -78262,14 +78265,14 @@
           "controlId": "3.1.1;3.1.5;3.4.6"
         },
         "nist-800-53": {
-          "controlId": "AC-2;AC-5;AC-6;AC-6(1);AC-6(7);AU-9(4);AC-03;AC-06;CM-07;SA-08(14)",
+          "controlId": "CM-7;AC-6;AC-2;AC-5;AC-6(1);AC-6(7);AU-9(4);AC-03;AC-06;CM-07;SA-08(14)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Account Management; Separation of Duties; Least Privilege; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users"
+          "title": "Least Functionality; Least Privilege; Account Management; Separation of Duties; Authorize Access to Security Functions; Review of User Privileges; Access by Subset of Privileged Users"
         },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-10;PR.PS-05",
@@ -79352,14 +79355,14 @@
           "controlId": "3.13.1;3.4.6"
         },
         "nist-800-53": {
-          "controlId": "PL-8;SA-8;CM-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)",
+          "controlId": "CM-7;SC-7(10);PL-8;SA-8;CM-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Security and Privacy Architectures; Security and Privacy Engineering Principles"
+          "title": "Least Functionality; Prevent Exfiltration; Security and Privacy Architectures; Security and Privacy Engineering Principles"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -80221,14 +80224,14 @@
           "controlId": "3.11.3;3.14.1;3.14.2;3.14.4;3.4.6"
         },
         "nist-800-53": {
-          "controlId": "CM-6;CM-7;CM-07;SI-02;SI-02(04);SI-03",
+          "controlId": "CM-7;SI-3;CM-6;CM-07;SI-02;SI-02(04);SI-03",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Configuration Settings; Least Functionality"
+          "title": "Least Functionality; Malicious Code Protection; Configuration Settings"
         },
         "nist-csf": {
           "controlId": "DE.CM-09;ID.RA-01;ID.RA-08;PR.PS-02;PR.PS-05",
@@ -81287,14 +81290,14 @@
           "controlId": "3.4.6;3.5.8;3.5.9"
         },
         "nist-800-53": {
-          "controlId": "CM-6;CM-7;CM-07;IA-05;IA-05(01);IA-05(05)",
+          "controlId": "CM-7;IA-5;CM-6;CM-07;IA-05;IA-05(01);IA-05(05)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Configuration Settings; Least Functionality"
+          "title": "Least Functionality; Authenticator Management; Configuration Settings"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -81839,13 +81842,13 @@
           "controlId": "3.4.6"
         },
         "nist-800-53": {
-          "controlId": "CM-4;CM-07",
+          "controlId": "AC-6(10);CM-5;CM-07",
           "profiles": [
             "Low",
             "Moderate",
             "High"
           ],
-          "title": "Impact Analyses"
+          "title": "Prohibit Non-privileged Users from Executing Privileged Functions; Access Restrictions for Change"
         },
         "nist-csf": {
           "controlId": "PR.PS-05",
@@ -84424,8 +84427,8 @@
           "controlId": "3.4.9"
         },
         "nist-800-53": {
-          "controlId": "CM-7(5);CM-10;CM-11;CM-11(02)",
-          "title": "Authorized Software — Allow-by-exception; Software Usage Restrictions; User-installed Software",
+          "controlId": "CM-11;CM-7(5);CM-10;CM-11(02)",
+          "title": "User-installed Software; Authorized Software — Allow-by-exception; Software Usage Restrictions",
           "profiles": [
             "Low",
             "Moderate",
@@ -85149,14 +85152,14 @@
           "controlId": "3.1.5;3.1.7;3.4.4"
         },
         "nist-800-53": {
-          "controlId": "AC-6(10);CM-5;CM-7(5);CM-10;AC-06;AC-06(10);CM-04;SA-08(14)",
+          "controlId": "CM-4;CM-7(5);CM-10;AC-06;AC-06(10);CM-04;SA-08(14)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Prohibit Non-privileged Users from Executing Privileged Functions; Access Restrictions for Change; Authorized Software — Allow-by-exception; Software Usage Restrictions"
+          "title": "Impact Analyses; Authorized Software — Allow-by-exception; Software Usage Restrictions"
         },
         "nist-csf": {
           "controlId": "ID.RA-07;PR.AA-05;PR.DS-10",
@@ -86406,8 +86409,8 @@
           "controlId": "3.14.6;3.3.3;NFO - AU-1;NFO - SI-4(5)"
         },
         "nist-800-53": {
-          "controlId": "AC-2;SC-7;AU-01;PM-31;SI-04;SI-04(05);SI-08",
-          "title": "Account Management; Boundary Protection; Continuous Monitoring Strategy",
+          "controlId": "SI-8;SC-7;AU-01;PM-31;SI-04;SI-04(05);SI-08",
+          "title": "Spam Protection; Boundary Protection; Continuous Monitoring Strategy",
           "profiles": [
             "Low",
             "Moderate",
@@ -96030,8 +96033,8 @@
           "controlId": "3.14.3;3.14.6;3.3.1;3.3.2;3.3.3;3.3.5;3.3.6;3.3.8;3.3.9;3.4.1;3.4.2;NFO - AU-1;NFO - CM-2(1)"
         },
         "nist-800-53": {
-          "controlId": "AU-2;AU-7;AU-12;AU-01;AU-02;AU-03;AU-06;CM-02;CM-06;IR-04(04);PL-10;PM-31;SA-08;SA-15(05);SI-04",
-          "title": "Event Logging; Audit Record Reduction and Report Generation; Audit Record Generation; Baseline Selection; Continuous Monitoring Strategy",
+          "controlId": "AU-12;AU-2;AU-7;AU-01;AU-02;AU-03;AU-06;CM-02;CM-06;IR-04(04);PL-10;PM-31;SA-08;SA-15(05);SI-04",
+          "title": "Audit Record Generation; Event Logging; Audit Record Reduction and Report Generation; Baseline Selection; Continuous Monitoring Strategy",
           "profiles": [
             "Low",
             "Moderate",
@@ -96299,13 +96302,14 @@
           "controlId": "3.3.1;3.3.3;3.3.5;3.3.6;3.3.8;3.3.9;3.6.1;3.6.2"
         },
         "nist-800-53": {
-          "controlId": "AU-02;AU-06;IR-04;IR-04(04);IR-06;SI-04",
+          "controlId": "SI-4(5);AU-02;AU-06;IR-04;IR-04(04);IR-06;SI-04",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "System-generated Alerts"
         },
         "nist-csf": {
           "controlId": "DE.AE;DE.AE-02;DE.AE-03;DE.AE-04;DE.AE-06;DE.AE-08;GV.SC-08;RC.RP-06;RS;RS.AN;RS.AN-06;RS.CO;RS.CO-02;RS.CO-03;RS.MA;RS.MA-01;RS.MA-02;RS.MA-04;RS.MI;RS.MI-01;RS.MI-02",
@@ -96518,13 +96522,14 @@
           "controlId": "3.3.1;3.3.3;3.3.5;3.3.6;3.3.8;3.3.9"
         },
         "nist-800-53": {
-          "controlId": "AU-02;AU-06;IR-04(04);IR-05;SI-04",
+          "controlId": "AC-6(9);AU-02;AU-06;IR-04(04);IR-05;SI-04",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "Log Use of Privileged Functions"
         },
         "nist-csf": {
           "controlId": "DE.AE-03;DE.AE-06;RC.RP-06;RS;RS.AN-06;RS.CO",
@@ -97421,8 +97426,8 @@
           "controlId": "3.3.6"
         },
         "nist-800-53": {
-          "controlId": "AU-2;AU-7;AU-12;AU-07;AU-07(01)",
-          "title": "Event Logging; Audit Record Reduction and Report Generation; Audit Record Generation",
+          "controlId": "AU-12;AU-2;AU-7;AU-07;AU-07(01)",
+          "title": "Audit Record Generation; Event Logging; Audit Record Reduction and Report Generation",
           "profiles": [
             "Low",
             "Moderate",
@@ -97923,8 +97928,8 @@
           "controlId": "3.3.6"
         },
         "nist-800-53": {
-          "controlId": "AU-2;AU-7;AU-12;AU-07;AU-07(01)",
-          "title": "Event Logging; Audit Record Reduction and Report Generation; Audit Record Generation",
+          "controlId": "AU-12;AU-2;AU-7;AU-07;AU-07(01)",
+          "title": "Audit Record Generation; Event Logging; Audit Record Reduction and Report Generation",
           "profiles": [
             "Low",
             "Moderate",
@@ -101953,8 +101958,8 @@
           "controlId": "3.1.1;3.13.1"
         },
         "nist-800-53": {
-          "controlId": "CM-6;CM-7;AC-02;AC-03;AC-05;AC-06;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-03;SI-04;SI-04(18);SI-05;SI-07;SI-10",
-          "title": "Configuration Settings; Least Functionality; Information Input Validation",
+          "controlId": "AC-3;SC-7(10);CM-6;CM-7;AC-02;AC-03;AC-05;AC-06;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-03;SI-04;SI-04(18);SI-05;SI-07;SI-10",
+          "title": "Access Enforcement; Prevent Exfiltration; Configuration Settings; Least Functionality; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -102628,14 +102633,14 @@
           "controlId": "3.13.1"
         },
         "nist-800-53": {
-          "controlId": "AU-11;CM-12;SI-12;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)",
+          "controlId": "SC-7(10);AU-11;CM-12;SI-12;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Audit Record Retention; Information Location; Information Management and Retention"
+          "title": "Prevent Exfiltration; Audit Record Retention; Information Location; Information Management and Retention"
         },
         "pci-dss": {
           "controlId": "1.3.2;1.3.3;1.4;1.4.1;1.4.2;11.5.1;A3.2.6"
@@ -103126,13 +103131,14 @@
           "controlId": "3.1.3;3.13.1"
         },
         "nist-800-53": {
-          "controlId": "AC-04;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18);SI-08",
+          "controlId": "SI-8;SC-7(10);AC-4;AC-04;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18);SI-08",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "Spam Protection; Prevent Exfiltration; Information Flow Enforcement"
         },
         "pci-dss": {
           "controlId": "1.1;1.3;1.3.1;1.3.2;1.3.3;1.4;1.4.1;1.4.2;1.4.3;11.5.1;5.4;5.4.1;A3.2.6"
@@ -103372,8 +103378,8 @@
           "controlId": "3.1.1;3.13.1"
         },
         "nist-800-53": {
-          "controlId": "CM-12;PM-5(1);RA-2;AC-02;AC-03;AC-05;AC-06;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-03;SI-04;SI-04(18);SI-05;SI-07;SI-10",
-          "title": "Information Location; Inventory of Personally Identifiable Information; Security Categorization; Information Input Validation",
+          "controlId": "AC-21;SC-7(10);CM-12;PM-5(1);RA-2;AC-02;AC-03;AC-05;AC-06;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-03;SI-04;SI-04(18);SI-05;SI-07;SI-10",
+          "title": "Information Sharing; Prevent Exfiltration; Information Location; Inventory of Personally Identifiable Information; Security Categorization; Information Input Validation",
           "profiles": [
             "Low",
             "Moderate",
@@ -104321,13 +104327,14 @@
           "controlId": "3.13.1;3.8.7"
         },
         "nist-800-53": {
-          "controlId": "MP-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SC-08(02);SI-04(18)",
+          "controlId": "SC-7(10);MP-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SC-08(02);SI-04(18)",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
-          ]
+          ],
+          "title": "Prevent Exfiltration"
         },
         "pci-dss": {
           "controlId": "1.3.2;1.3.3;1.4;1.4.1;1.4.2;11.5.1;A3.2.6"
@@ -104543,12 +104550,12 @@
           "controlId": "3.1.3"
         },
         "nist-800-53": {
-          "controlId": "SI-3;SI-8;AC-04;SI-08",
+          "controlId": "AC-4;SI-3;SI-8;AC-04;SI-08",
           "profiles": [
             "Moderate",
             "High"
           ],
-          "title": "Malicious Code Protection; Spam Protection"
+          "title": "Information Flow Enforcement; Malicious Code Protection; Spam Protection"
         },
         "pci-dss": {
           "controlId": "1.1;1.3;1.3.1;1.3.2;1.4.2;1.4.3;5.4;5.4.1"
@@ -104803,12 +104810,12 @@
           "controlId": "3.1.3"
         },
         "nist-800-53": {
-          "controlId": "SI-3;SI-8;AC-04;SI-08",
+          "controlId": "AC-4;SI-3;SI-8;AC-04;SI-08",
           "profiles": [
             "Moderate",
             "High"
           ],
-          "title": "Malicious Code Protection; Spam Protection"
+          "title": "Information Flow Enforcement; Malicious Code Protection; Spam Protection"
         },
         "pci-dss": {
           "controlId": "1.1;1.3;1.3.1;1.3.2;1.4.2;1.4.3;5.4;5.4.1"
@@ -114594,8 +114601,8 @@
           "controlId": "3.13.15"
         },
         "nist-800-53": {
-          "controlId": "SC-23",
-          "title": "Session Authenticity",
+          "controlId": "CM-7;SC-23",
+          "title": "Least Functionality; Session Authenticity",
           "profiles": [
             "Moderate",
             "High"
@@ -114604,13 +114611,13 @@
         "pci-dss": {
           "controlId": "1.4.1"
         },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.1.1v1"
+        },
         "soc2": {
           "controlId": "CC6.6",
           "title": "Restriction of Access to System Boundaries",
           "source": "manual-override"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.1.1v1"
         }
       },
       "impactRating": {
@@ -116500,8 +116507,8 @@
           "controlId": "3.1.5;3.1.7;3.4.5;3.4.9"
         },
         "nist-800-53": {
-          "controlId": "CM-7(5);CM-10;AC-06;AC-06(10);CM-05;CM-11;CM-11(02);SA-08(14)",
-          "title": "Authorized Software — Allow-by-exception; Software Usage Restrictions; User-installed Software",
+          "controlId": "AC-6(10);CM-5;CM-7(5);CM-10;AC-06;AC-06(10);CM-05;CM-11;CM-11(02);SA-08(14)",
+          "title": "Prohibit Non-privileged Users from Executing Privileged Functions; Access Restrictions for Change; Authorized Software — Allow-by-exception; Software Usage Restrictions; User-installed Software",
           "profiles": [
             "Low",
             "Moderate",
@@ -117563,8 +117570,8 @@
           "controlId": "3.14.1;3.14.2;3.14.4;3.3.3;3.4.1;3.4.2"
         },
         "nist-800-53": {
-          "controlId": "CM-6;SI-3;SI-8;CM-02;CM-06;PL-10;SA-08;SA-15(05);SI-02;SI-03;SI-08",
-          "title": "Configuration Settings; Malicious Code Protection; Spam Protection; Baseline Selection",
+          "controlId": "SI-3;CM-02;CM-06;PL-10;SA-08;SA-15(05);SI-02;SI-03;SI-08",
+          "title": "Malicious Code Protection; Baseline Selection",
           "profiles": [
             "Low",
             "Moderate",
@@ -117899,8 +117906,8 @@
           "controlId": "3.14.1;3.14.2;3.14.4;3.3.3;3.4.1;3.4.2"
         },
         "nist-800-53": {
-          "controlId": "CM-6;SI-3;SI-8;CM-02;CM-06;PL-10;SA-08;SA-15(05);SI-02;SI-03;SI-08",
-          "title": "Configuration Settings; Malicious Code Protection; Spam Protection; Baseline Selection",
+          "controlId": "SI-3;SI-8;CM-02;CM-06;PL-10;SA-08;SA-15(05);SI-02;SI-03;SI-08",
+          "title": "Malicious Code Protection; Spam Protection; Baseline Selection",
           "profiles": [
             "Low",
             "Moderate",
@@ -118239,8 +118246,8 @@
           "controlId": "3.14.1;3.14.2;3.14.4;3.3.3;3.4.1;3.4.2"
         },
         "nist-800-53": {
-          "controlId": "CM-6;SI-3;SI-8;CM-02;CM-06;PL-10;SA-08;SA-15(05);SI-02;SI-03;SI-08",
-          "title": "Configuration Settings; Malicious Code Protection; Spam Protection; Baseline Selection",
+          "controlId": "SI-3;SI-8;CM-02;CM-06;PL-10;SA-08;SA-15(05);SI-02;SI-03;SI-08",
+          "title": "Malicious Code Protection; Spam Protection; Baseline Selection",
           "profiles": [
             "Low",
             "Moderate",
@@ -126193,12 +126200,12 @@
           "controlId": "T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1204;T1204.001;T1204.002;T1204.003;T1221;T1566;T1566.001;T1566.002;T1566.003;T1598;T1598.001;T1598.002;T1598.003"
         },
         "nist-800-53": {
-          "controlId": "SI-3;SI-8;SI-08",
+          "controlId": "SI-8;SI-3;SI-08",
           "profiles": [
             "Moderate",
             "High"
           ],
-          "title": "Malicious Code Protection; Spam Protection"
+          "title": "Spam Protection; Malicious Code Protection"
         },
         "pci-dss": {
           "controlId": "5.4;5.4.1"
@@ -129309,13 +129316,13 @@
           "controlId": "3.13.8;NFO - SI-1"
         },
         "nist-800-53": {
-          "controlId": "SI-8;SC-7;SC-08;SC-08(01);SC-16(01);SC-28(01)",
+          "controlId": "SC-8;SC-7;SC-08;SC-08(01);SC-16(01);SC-28(01)",
           "profiles": [
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Spam Protection; Boundary Protection"
+          "title": "Transmission Confidentiality and Integrity; Boundary Protection"
         },
         "nist-csf": {
           "controlId": "PR.DS-02",

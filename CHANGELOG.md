@@ -5,17 +5,24 @@ All notable changes to the CheckID module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.5.0] - 2026-12-16
+
+**Theme:** Framework catalogs as the source of truth. CISA SCuBA moves to the ScubaGear v2.0.0 baselines with a re-audited mapping, framework files carry their own grouping taxonomy so downstream syncs stop regressing it, and the Microsoft first-party AppId list becomes canonical reference data. Minor release: new optional framework fields and a new data file; no exported-function or registry-field change.
+
+### Added
+
+- **Framework grouping taxonomy owned upstream** ([#411](https://github.com/Galvnyz/CheckID/pull/411), closes the stopgap in [Galvnyz/M365-Assess#914](https://github.com/Galvnyz/M365-Assess/issues/914)). `data/frameworks/*.json` now carry `groupBy`, `groupLabel`, `groups`/`sections`, `taxonomyDecision` and `taxonomyReason`, which M365-Assess had added by hand and every sync overwrote. Native grouping axes added for ISO/IEC 27017, NIST 800-171, and the remaining frameworks without one; PCI-DSS appendices completed; 31 previously orphaned CIS M365 v6 checks relabelled under sections 4 (Intune) and 9 (Fabric / Power BI).
+- **`data/microsoft-first-party-appids.json`** ([#412](https://github.com/Galvnyz/CheckID/pull/412), closes [#361](https://github.com/Galvnyz/CheckID/issues/361)): 280 Microsoft first-party AppIds and 4 owner tenants, with a JSON schema and Pester coverage, so consumers stop keeping drifting copies.
 
 ### Changed
 
-- **CISA SCuBA catalog moved to the ScubaGear v2.0.0 baselines** (from [Galvnyz/M365-Assess#1092](https://github.com/Galvnyz/M365-Assess/issues/1092)). ScubaGear v2.0.0 replaced the Defender baseline with Security Suite (`MS.SECURITYSUITE.*`), dropped the Intune baseline, and renumbered or retired several AAD and EXO policies. `data/frameworks/cisa-scuba.json` now lists the seven v2.0.0 products (AAD, EXO, Security Suite, SharePoint, Teams, Power BI, Power Platform) with `totalControls` 112, down from 134.
+- **CISA SCuBA catalog moved to the ScubaGear v2.0 baselines** (from [Galvnyz/M365-Assess#1092](https://github.com/Galvnyz/M365-Assess/issues/1092)). ScubaGear v2.0.0 replaced the Defender baseline with Security Suite (`MS.SECURITYSUITE.*`), dropped the Intune baseline, and renumbered or retired several AAD and EXO policies. `data/frameworks/cisa-scuba.json` now lists the seven v2.0.0 products (AAD, EXO, Security Suite, SharePoint, Teams, Power BI, Power Platform) with `totalControls` 112, down from 134. The catalog follows ScubaGear's main branch after the v2.0.0 tag, which has 109 policies; main adds `MS.AAD.2.4v1` and `MS.SECURITYSUITE.9.1v1`/`9.2v1` and moves `MS.AAD.2.3` to `v2`, and four of the mapped IDs are among those. `scoring.products.<Product>` now carries `policyCount` and the full `policies` list, so consumers can report unmapped policies and stale IDs; `tests/cisa-scuba-catalog.Tests.ps1` checks the list against `totalControls` and the registry.
 - **`cisaScubaControlId` re-audited against the v2.0.0 policy text.** 52 checks mapped to 47 SCuBA IDs before; 84 checks now map to 76 of the 112 v2.0.0 policies, and every mapped ID exists in v2.0.0. Changes by product:
   - **SharePoint, Teams, Power BI** (0 → 27 policies, refs [Galvnyz/M365-Assess#955](https://github.com/Galvnyz/M365-Assess/issues/955)): existing `SPO-*`, `TEAMS-*` and `POWERBI-*` checks mapped. Power BI maps 8 of 8.
   - **Security Suite**: `MS.DEFENDER.*` re-homed and extended to the connection filter, anti-spam, outbound spam, alert policy, audit and DLP checks (15 policies).
   - **Fixed mis-mappings**: the DNS checks were rotated (SPF → DKIM ID, DKIM → DMARC ID, DMARC → SPF ID); the guest invite pair (`ENTRA-GUEST-002`/`-004`) was swapped; the consent and app-registration checks were shifted by one policy; the device-compliance and phishing-resistant CA checks pointed at the neighbouring AAD 3.x policy; `ENTRA-CLOUDADMIN-001` pointed at 7.4 (permanent assignments) instead of 7.3 (cloud-only accounts).
   - **Removed** where no v2.0.0 policy matches: the three `MS.INTUNE.*` mappings, access-review checks (`ENTRA-PIM-002`/`-003`), `ENTRA-BREAKGLASS-001`, `CA-EXCLUSION-001`, `CA-SIGNIN-FREQ-001`, `CA-INTUNE-001`, `CA-MFA-ADMIN-001`, `ENTRA-STALEADMIN-001`, `ENTRA-ROLEGROUP-001`, `ENTRA-APPS-002`, `ENTRA-PIM-005`.
-  - `data/registry.json` was edited in place for the `cisa-scuba` field only (pass-through from the source mapping, same approach as the v3.4.1 collector rename). The NIST 800-53 enrichment that `Build-Registry.py` derives from SCuBA IDs via `scuba-nist-mapping.json` needs a full rebuild with `scf.db` before the next release.
+  - **Full registry rebuild** with `Build-Registry.py` against SCF `scf.db` 2026.1. Apart from `schemaVersion`/`dataVersion`, the only change from the in-place edit is the NIST 800-53 enrichment that is derived from SCuBA IDs via `scuba-nist-mapping.json`: 69 checks' `nist-800-53` mappings follow their new SCuBA policies (62 control IDs added, 37 removed). Every other field rebuilds byte-identical, which confirms the in-place `cisa-scuba` edit.
 
 ## [3.4.1] - 2026-06-13
 
