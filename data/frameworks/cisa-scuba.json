@@ -1,11 +1,11 @@
 {
   "frameworkId": "cisa-scuba",
   "label": "CISA Secure Cloud Business Applications (SCuBA)",
-  "version": "Baselines",
-  "description": "CISA Secure Cloud Business Applications (SCuBA) project — configuration baselines and assessment tooling for cloud services used by US federal civilian agencies, including Microsoft 365.",
+  "version": "ScubaGear v2.0.0",
+  "description": "CISA Secure Cloud Business Applications (SCuBA) project — configuration baselines and assessment tooling for cloud services used by US federal civilian agencies, including Microsoft 365. Catalog tracks the ScubaGear v2.0.0 M365 baselines: 112 policies across seven products. v2.0.0 replaced the Defender baseline with Security Suite (MS.SECURITYSUITE) and has no Intune baseline.",
   "homepageUrl": "https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project",
   "css": "fw-scuba",
-  "totalControls": 134,
+  "totalControls": 112,
   "registryKey": "cisa-scuba",
   "csvColumn": "CisaScuba",
   "displayOrder": 9,
@@ -18,14 +18,17 @@
       "EXO": {
         "label": "Exchange Online"
       },
-      "Defender": {
-        "label": "Microsoft Defender"
+      "SecuritySuite": {
+        "label": "Security Suite (Defender for Office 365, Purview)"
       },
       "SharePoint": {
         "label": "SharePoint & OneDrive"
       },
       "Teams": {
         "label": "Microsoft Teams"
+      },
+      "PowerBI": {
+        "label": "Power BI"
       },
       "PowerPlatform": {
         "label": "Power Platform"
@@ -48,10 +51,10 @@
   "groups": {
     "MS.AAD": "Azure AD / Entra ID",
     "MS.EXO": "Exchange Online",
-    "MS.DEFENDER": "Microsoft Defender",
-    "MS.INTUNE": "Intune",
-    "MS.POWERPLATFORM": "Power Platform",
+    "MS.SECURITYSUITE": "Security Suite",
     "MS.SHAREPOINT": "SharePoint",
-    "MS.TEAMS": "Teams"
+    "MS.TEAMS": "Teams",
+    "MS.POWERBI": "Power BI",
+    "MS.POWERPLATFORM": "Power Platform"
   }
 }

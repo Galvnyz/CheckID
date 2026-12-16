@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **CISA SCuBA catalog moved to the ScubaGear v2.0.0 baselines** (from [Galvnyz/M365-Assess#1092](https://github.com/Galvnyz/M365-Assess/issues/1092)). ScubaGear v2.0.0 replaced the Defender baseline with Security Suite (`MS.SECURITYSUITE.*`), dropped the Intune baseline, and renumbered or retired several AAD and EXO policies. `data/frameworks/cisa-scuba.json` now lists the seven v2.0.0 products (AAD, EXO, Security Suite, SharePoint, Teams, Power BI, Power Platform) with `totalControls` 112, down from 134.
+- **`cisaScubaControlId` re-audited against the v2.0.0 policy text.** 52 checks mapped to 47 SCuBA IDs before; 84 checks now map to 76 of the 112 v2.0.0 policies, and every mapped ID exists in v2.0.0. Changes by product:
+  - **SharePoint, Teams, Power BI** (0 → 27 policies, refs [Galvnyz/M365-Assess#955](https://github.com/Galvnyz/M365-Assess/issues/955)): existing `SPO-*`, `TEAMS-*` and `POWERBI-*` checks mapped. Power BI maps 8 of 8.
+  - **Security Suite**: `MS.DEFENDER.*` re-homed and extended to the connection filter, anti-spam, outbound spam, alert policy, audit and DLP checks (15 policies).
+  - **Fixed mis-mappings**: the DNS checks were rotated (SPF → DKIM ID, DKIM → DMARC ID, DMARC → SPF ID); the guest invite pair (`ENTRA-GUEST-002`/`-004`) was swapped; the consent and app-registration checks were shifted by one policy; the device-compliance and phishing-resistant CA checks pointed at the neighbouring AAD 3.x policy; `ENTRA-CLOUDADMIN-001` pointed at 7.4 (permanent assignments) instead of 7.3 (cloud-only accounts).
+  - **Removed** where no v2.0.0 policy matches: the three `MS.INTUNE.*` mappings, access-review checks (`ENTRA-PIM-002`/`-003`), `ENTRA-BREAKGLASS-001`, `CA-EXCLUSION-001`, `CA-SIGNIN-FREQ-001`, `CA-INTUNE-001`, `CA-MFA-ADMIN-001`, `ENTRA-STALEADMIN-001`, `ENTRA-ROLEGROUP-001`, `ENTRA-APPS-002`, `ENTRA-PIM-005`.
+  - `data/registry.json` was edited in place for the `cisa-scuba` field only (pass-through from the source mapping, same approach as the v3.4.1 collector rename). The NIST 800-53 enrichment that `Build-Registry.py` derives from SCuBA IDs via `scuba-nist-mapping.json` needs a full rebuild with `scf.db` before the next release.
+
 ## [3.4.1] - 2026-06-13
 
 **Theme:** Maintenance & data hygiene. Corrects a false-automation claim (`ENTRA-SSPR-002`), restores CIS M365 v6 §5.2.4.1 coverage as `ENTRA-SSPR-003`, de-jargons the `StrykerReadiness` collector to `CriticalExposure` (M365-Assess [#968](https://github.com/Galvnyz/M365-Assess/issues/968)), materializes the deferred [#347](https://github.com/Galvnyz/CheckID/issues/347) CIS M365 v6 phase-1 enrichment fields, and adopts the initial ADR set ([#399](https://github.com/Galvnyz/CheckID/issues/399)). Patch release — data corrections only; no schema, registry-field, or module-API shape change (the collector value rename is downstream-coordinated and non-breaking).
