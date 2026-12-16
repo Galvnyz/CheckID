@@ -47411,6 +47411,16 @@
               "url": "https://learn.microsoft.com/en-us/graph/api/group-list-settings?view=graph-rest-1.0"
             }
           ]
+        },
+        "soc2": {
+          "controlId": "CC6.1",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures",
+          "source": "manual-override"
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-01",
+          "title": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
+          "source": "manual-override"
         }
       },
       "impactRating": {
@@ -48416,6 +48426,16 @@
               "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime"
             }
           ]
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-05",
+          "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+          "source": "manual-override"
+        },
+        "soc2": {
+          "controlId": "CC6.1",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures",
+          "source": "manual-override"
         }
       },
       "impactRating": {

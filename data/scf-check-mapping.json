@@ -12934,7 +12934,15 @@
           "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
           "title": "Microsoft Learn — What is Conditional Access?"
         }
-      ]
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        },
+        "soc2": {
+          "controlId": "CC6.1"
+        }
+      }
     },
     {
       "checkId": "CA-NAMEDLOC-003",
@@ -13281,7 +13289,15 @@
           "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout",
           "title": "Microsoft Learn — Protect user accounts from attacks with smart lockout"
         }
-      ]
+      ],
+      "frameworkOverrides": {
+        "soc2": {
+          "controlId": "CC6.1"
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-01"
+        }
+      }
     },
     {
       "checkId": "ENTRA-AUTHMETHOD-009",
