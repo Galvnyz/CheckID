@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - `cis-m365-v6` is marked superseded in its catalog description and moves to the end of the display order; it stays available for engagements still benchmarked against v6.0.1.
 
+### Fixed
+
+- **HIPAA criteria keys are bare CFR numbers** (`164.308`, not `§164.308`) in `data/frameworks/hipaa.json`, so they match the registry `controlId` values. The section-sign keys made criteria-coverage grouping match nothing in M365-Assess.
+
 ## [3.5.0] - 2026-12-16
 
 **Theme:** Framework catalogs as the source of truth. CISA SCuBA moves to the ScubaGear v2.0.0 baselines with a re-audited mapping, framework files carry their own grouping taxonomy so downstream syncs stop regressing it, and the Microsoft first-party AppId list becomes canonical reference data. Minor release: new optional framework fields and a new data file; no exported-function or registry-field change.
