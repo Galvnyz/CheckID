@@ -311,6 +311,23 @@ Describe 'Control Registry Integrity' {
             -Because "Every cis-m365-v6.controlId in registry.json must exist in the crosswalk so phase-1 enrichment populates. Stale recommendation #s from CIS v6.0 → v6.0.1 reorganization were reconciled in #352; this gate prevents regression."
     }
 
+    It '#1096 every cis-m365-v7 mapping resolves in data/cis-m365-v7-crosswalk.json and follows the v6 -> v7 map' {
+        $v7Crosswalk = Get-Content -Path "$PSScriptRoot/../data/cis-m365-v7-crosswalk.json" -Raw | ConvertFrom-Json
+        $v7Ids = @($v7Crosswalk.controls.PSObject.Properties.Name)
+        $removed = @($v7Crosswalk.removedFromV6)
+        $problems = @()
+        foreach ($check in $checks) {
+            $names = $check.frameworks.PSObject.Properties.Name
+            $v7 = if ($names -contains 'cis-m365-v7') { $check.frameworks.'cis-m365-v7'.controlId }
+            if ($v7 -and ($v7Ids -notcontains $v7)) { $problems += "$($check.checkId) -> v7 $v7 not in crosswalk" }
+            if ($names -contains 'cis-m365-v6') {
+                $v6 = $check.frameworks.'cis-m365-v6'.controlId
+                if ($removed -notcontains $v6 -and -not $v7) { $problems += "$($check.checkId) v6 $v6 has no v7 mapping" }
+            }
+        }
+        $problems | Should -BeNullOrEmpty -Because 'every v6 mapping that v7 kept must carry forward, and every v7 controlId must be a real v7.0.0 recommendation'
+    }
+
     It 'CIS profiles contain only valid values' {
         $validProfiles = @('E3-L1', 'E3-L2', 'E5-L1', 'E5-L2')
         $cisMapped = $checks | Where-Object { $_.frameworks.PSObject.Properties.Name -contains 'cis-m365-v6' }

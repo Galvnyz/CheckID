@@ -98,7 +98,8 @@ Each key is a CheckID framework identifier. Values differ by framework type:
 
 | Key | Framework | Source |
 |-----|-----------|--------|
-| `cis-m365-v6` | CIS Microsoft 365 Foundations v6.0.1 | Manual |
+| `cis-m365-v7` | CIS Microsoft 365 Foundations v7.0.0 | Manual (carried from v6 through `data/cis-m365-v7-crosswalk.json`, or `cisM365V7ControlId`) |
+| `cis-m365-v6` | CIS Microsoft 365 Foundations v6.0.1 (superseded by v7) | Manual |
 | `cisa-scuba` | CISA SCuBA M365 Baselines | Manual |
 | `stig` | DISA STIG | Manual |
 | `nist-800-53` | NIST 800-53 R5 | SCF (fw_id 45) |
