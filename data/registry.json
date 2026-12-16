@@ -1483,7 +1483,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.3.1v1"
+          "controlId": "MS.AAD.3.6v1"
         },
         "stig": {
           "controlId": "V-260339"
@@ -1743,7 +1743,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.3.5v2"
+          "controlId": "MS.AAD.3.3v2"
         },
         "eidsca": {
           "controlId": "EIDSCA.AM01;EIDSCA.AM02;EIDSCA.AM07",
@@ -2219,6 +2219,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/sharepoint-online/set-spotenant?view=sharepoint-ps"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SHAREPOINT.1.1v1"
         }
       },
       "impactRating": {
@@ -2454,6 +2457,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/sharepoint-online/set-spotenant?view=sharepoint-ps#-onedrivesharingcapability"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SHAREPOINT.1.2v1"
         }
       },
       "impactRating": {
@@ -4544,9 +4550,6 @@
             }
           ]
         },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.3.1v1"
-        },
         "stig": {
           "controlId": "V-260337"
         },
@@ -4789,7 +4792,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.3.2v2;MS.AAD.3.3v2"
+          "controlId": "MS.AAD.3.2v2"
         },
         "stig": {
           "controlId": "V-260337"
@@ -5033,9 +5036,6 @@
               "url": "https://www.glueckkanja.com/blog/security/2025/01/compliant-device-bypass-en/"
             }
           ]
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.3.8v1"
         },
         "nist-csf": {
           "controlId": "PR.AA-03;PR.AA-05",
@@ -6190,6 +6190,9 @@
         },
         "iso-27002": {
           "controlId": "5.15;5.17;5.18"
+        },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.3.6v1"
         }
       },
       "impactRating": {
@@ -6871,9 +6874,6 @@
         },
         "iso-27002": {
           "controlId": "5.15;5.18;8.2;8.3"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.7.2v1"
         }
       },
       "impactRating": {
@@ -11204,6 +11204,9 @@
             }
           ]
         },
+        "cisa-scuba": {
+          "controlId": "MS.SHAREPOINT.3.3v2"
+        },
         "nist-csf": {
           "controlId": "PR.AA-03",
           "title": "Users, services, and hardware are authenticated",
@@ -12537,7 +12540,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.EXO.3.1v1"
+          "controlId": "MS.EXO.2.2v3"
         },
         "nist-csf": {
           "controlId": "PR.DS-02",
@@ -13440,7 +13443,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.7.5v1;MS.AAD.7.7v1"
+          "controlId": "MS.AAD.7.4v1;MS.AAD.7.5v1"
         },
         "stig": {
           "controlId": "V-260336"
@@ -13855,9 +13858,6 @@
         },
         "iso-27002": {
           "controlId": "5.15;5.16;5.18"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.7.4v1"
         },
         "nist-csf": {
           "controlId": "PR.AA-01;PR.AA-05",
@@ -15360,9 +15360,6 @@
             }
           ]
         },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.7.3v1"
-        },
         "nist-csf": {
           "controlId": "PR.AA-05",
           "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
@@ -15589,9 +15586,6 @@
               "url": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
             }
           ]
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.7.3v1"
         },
         "nist-csf": {
           "controlId": "PR.AA-05",
@@ -16112,9 +16106,6 @@
               "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan#principle-of-least-privilege"
             }
           ]
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.1.1v1"
         }
       },
       "impactRating": {
@@ -18856,7 +18847,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.8.2v1"
+          "controlId": "MS.AAD.8.3v1"
         },
         "nist-csf": {
           "controlId": "PR.AA-05",
@@ -19361,6 +19352,9 @@
               "url": "https://www.bitdefender.com/blog/hotforsecurity/gifshell-attack-lets-hackers-create-reverse-shell-through-microsoft-teams-gifs/"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.2.1v2"
         },
         "nist-csf": {
           "controlId": "PR.AA-05",
@@ -19890,6 +19884,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/skype/set-csteamsmeetingpolicy?view=skype-ps"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.1.3v1;MS.TEAMS.1.4v1"
         },
         "nist-csf": {
           "controlId": "PR.AA-05",
@@ -21140,9 +21137,6 @@
               "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userstates#convert-per-user-mfa-enabled-and-enforced-users-to-disabled"
             }
           ]
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.3.1v1;MS.AAD.3.2v2"
         }
       },
       "impactRating": {
@@ -21911,6 +21905,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/sharepoint-online/set-spotenant?view=sharepoint-ps"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SHAREPOINT.2.1v1"
         }
       },
       "impactRating": {
@@ -22162,6 +22159,9 @@
               "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off#file-and-folder-links"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SHAREPOINT.2.2v1"
         }
       },
       "impactRating": {
@@ -34660,7 +34660,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.7.8v1"
+          "controlId": "MS.AAD.7.6v1"
         }
       },
       "impactRating": {
@@ -34919,9 +34919,6 @@
               "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-role-settings#require-approval-to-activate"
             }
           ]
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.7.9v1"
         }
       },
       "impactRating": {
@@ -35140,9 +35137,6 @@
         },
         "iso-27002": {
           "controlId": "5.15;5.18;8.12;8.3"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.INTUNE.1.2v1"
         }
       },
       "impactRating": {
@@ -37173,7 +37167,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.7.4v1"
+          "controlId": "MS.AAD.7.3v1"
         },
         "stig": {
           "controlId": "V-260333"
@@ -37444,7 +37438,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.7.4v1"
+          "controlId": "MS.AAD.7.3v1"
         }
       },
       "impactRating": {
@@ -39040,6 +39034,9 @@
               "url": "https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-developer"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.4.1v1"
         }
       },
       "impactRating": {
@@ -39261,6 +39258,9 @@
               "url": "https://learn.microsoft.com/en-us/power-bi/developer/embedded/embed-multi-tenancy"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.4.2v1"
         }
       },
       "impactRating": {
@@ -40945,6 +40945,9 @@
         },
         "iso-27002": {
           "controlId": "5.15;5.16;5.18;8.12;8.2;8.3"
+        },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.7.3v1"
         }
       },
       "impactRating": {
@@ -41556,7 +41559,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.8.3v1"
+          "controlId": "MS.AAD.8.2v1"
         },
         "eidsca": {
           "controlId": "EIDSCA.ST09",
@@ -42078,6 +42081,9 @@
               "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off?WT.mc_id=365AdminCSH_spo#more-external-sharing-settings"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SHAREPOINT.1.3v1"
         }
       },
       "impactRating": {
@@ -42324,6 +42330,9 @@
               "url": "https://learn.microsoft.com/en-us/sharepoint/manage-security-groups"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SHAREPOINT.1.3v1"
         }
       },
       "impactRating": {
@@ -42525,9 +42534,6 @@
         },
         "iso-27002": {
           "controlId": "5.15;5.18;8.12;8.3;8.9"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.6.1v1"
         }
       },
       "impactRating": {
@@ -43685,9 +43691,6 @@
             }
           ]
         },
-        "cisa-scuba": {
-          "controlId": "MS.AAD.7.6v1"
-        },
         "nist-csf": {
           "controlId": "PR.AA-05",
           "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
@@ -44224,7 +44227,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.2.3v1"
+          "controlId": "MS.AAD.2.3v2;MS.AAD.2.4v1"
         },
         "stig": {
           "controlId": "V-260340"
@@ -44476,7 +44479,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.2.3v1"
+          "controlId": "MS.AAD.2.3v2;MS.AAD.2.4v1"
         },
         "stig": {
           "controlId": "V-260340"
@@ -47387,7 +47390,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.3.6v1"
+          "controlId": "MS.AAD.3.7v1"
         }
       },
       "impactRating": {
@@ -47683,7 +47686,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.3.7v1"
+          "controlId": "MS.AAD.3.8v1"
         }
       },
       "impactRating": {
@@ -69374,6 +69377,9 @@
               "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#sending-limits-1"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.9.1v1"
         }
       },
       "impactRating": {
@@ -72986,6 +72992,9 @@
               "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows#device-code-flow-policies"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.3.9v1"
         }
       },
       "impactRating": {
@@ -73256,7 +73265,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.3.4v1"
+          "controlId": "MS.AAD.3.5v2"
         },
         "eidsca": {
           "controlId": "EIDSCA.AS04;EIDSCA.AV01",
@@ -73522,6 +73531,9 @@
         "eidsca": {
           "controlId": "EIDSCA.AG01",
           "source": "manual-override"
+        },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.3.4v1"
         }
       },
       "impactRating": {
@@ -73792,6 +73804,9 @@
               "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/phishing-resistant-mfa#context-and-problem"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.3.5v2"
         }
       },
       "impactRating": {
@@ -76432,6 +76447,9 @@
               "url": "https://www.bitdefender.com/blog/hotforsecurity/gifshell-attack-lets-hackers-create-reverse-shell-through-microsoft-teams-gifs/"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.2.3v2"
         }
       },
       "impactRating": {
@@ -76692,6 +76710,9 @@
               "url": "https://www.bitdefender.com/blog/hotforsecurity/gifshell-attack-lets-hackers-create-reverse-shell-through-microsoft-teams-gifs/"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.2.2v2"
         }
       },
       "impactRating": {
@@ -77470,6 +77491,9 @@
               "url": "https://learn.microsoft.com/en-us/microsoftteams/settings-policies-reference#recording--transcription"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.1.6v1"
         }
       },
       "impactRating": {
@@ -77748,6 +77772,9 @@
               "url": "https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-export-sharing"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.2.1v1"
         }
       },
       "impactRating": {
@@ -78286,6 +78313,9 @@
               "url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-azure-ad-b2b#invite-guest-users"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.3.1v1"
         }
       },
       "impactRating": {
@@ -79374,6 +79404,9 @@
               "url": "https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-export-sharing#publish-to-web"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.1.1v1"
         }
       },
       "impactRating": {
@@ -80243,6 +80276,9 @@
               "url": "https://www.r-project.org/"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.6.1v1"
         }
       },
       "impactRating": {
@@ -81303,6 +81339,9 @@
               "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-real-time-streaming"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.5.1v1"
         }
       },
       "impactRating": {
@@ -81822,7 +81861,7 @@
           "controlId": "8.12;8.3;8.9"
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.5.3v1"
+          "controlId": "MS.AAD.5.1v1"
         },
         "eidsca": {
           "controlId": "EIDSCA.AP01;EIDSCA.AP08",
@@ -84441,6 +84480,9 @@
               "url": "https://learn.microsoft.com/en-us/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams?view=o365-worldwide#disabling-third-party--custom-apps"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.5.1v2;MS.TEAMS.5.2v2;MS.TEAMS.5.3v2"
         }
       },
       "impactRating": {
@@ -85167,7 +85209,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.5.2v1"
+          "controlId": "MS.AAD.5.3v1"
         },
         "eidsca": {
           "controlId": "EIDSCA.CR01;EIDSCA.CP03",
@@ -85374,9 +85416,6 @@
         },
         "iso-27002": {
           "controlId": "5.18;5.3"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.INTUNE.1.1v1"
         }
       },
       "impactRating": {
@@ -86432,7 +86471,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.EXO.2.1v2;MS.EXO.2.2v3"
+          "controlId": "MS.EXO.4.1v1"
         }
       },
       "impactRating": {
@@ -96053,6 +96092,9 @@
               "url": "https://learn.microsoft.com/en-us/purview/audit-log-enable-disable?view=o365-worldwide&tabs=microsoft-purview-portal#verify-the-auditing-status-for-your-organization"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.5.1v1"
         }
       },
       "impactRating": {
@@ -96278,6 +96320,9 @@
         },
         "iso-27002": {
           "controlId": "5.24;5.25;5.26;5.5;6.8;8.15"
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.4.1v1"
         }
       },
       "impactRating": {
@@ -96494,6 +96539,9 @@
         },
         "iso-27002": {
           "controlId": "5.25;8.15"
+        },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.7.8v1;MS.AAD.7.9v1"
         }
       },
       "impactRating": {
@@ -96735,9 +96783,6 @@
         },
         "iso-27002": {
           "controlId": "5.24;5.25;5.26;6.8;8.15;8.16"
-        },
-        "cisa-scuba": {
-          "controlId": "MS.INTUNE.1.3v1"
         }
       },
       "impactRating": {
@@ -97435,6 +97480,9 @@
             }
           ]
         },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.5.1v1"
+        },
         "nist-csf": {
           "controlId": "DE.AE-03",
           "title": "Information is correlated from multiple sources",
@@ -97930,6 +97978,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/exchange/set-organizationconfig?view=exchange-ps#-auditdisabled"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.EXO.13.1v1"
         },
         "nist-csf": {
           "controlId": "DE.AE-03",
@@ -101958,6 +102009,9 @@
             }
           ]
         },
+        "cisa-scuba": {
+          "controlId": "MS.EXO.6.2v1"
+        },
         "nist-csf": {
           "controlId": "PR.AA-05;PR.DS-01",
           "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-at-rest are protected",
@@ -102417,7 +102471,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.DEFENDER.4.1v2;MS.DEFENDER.4.2v1"
+          "controlId": "MS.SECURITYSUITE.3.1v1"
         },
         "nist-csf": {
           "controlId": "PR.DS-01;PR.DS-02",
@@ -102636,6 +102690,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/exchange/connect-ippssession?view=exchange-ps"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.3.2v1"
         },
         "nist-csf": {
           "controlId": "PR.DS-01;PR.DS-02",
@@ -103121,6 +103178,9 @@
             }
           ]
         },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.4.1v1"
+        },
         "nist-csf": {
           "controlId": "PR.DS-02",
           "title": "The confidentiality, integrity, and availability of data-in-transit are protected",
@@ -103367,6 +103427,9 @@
               "url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-security-enable-data-sensitivity-labels#licensing-and-requirements"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.POWERBI.7.1v1"
         },
         "nist-csf": {
           "controlId": "PR.DS-01",
@@ -104275,6 +104338,9 @@
         },
         "iso-27002": {
           "controlId": "7.1;8.12;8.2;8.21"
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.3.2v1"
         }
       },
       "impactRating": {
@@ -104525,6 +104591,9 @@
               "url": "https://learn.microsoft.com/en-us/defender-office-365/how-policies-and-protections-are-combined#user-and-tenant-settings-conflict"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.8.1v1"
         },
         "nist-csf": {
           "controlId": "DE.CM-09",
@@ -104782,6 +104851,9 @@
               "url": "https://learn.microsoft.com/en-us/defender-office-365/how-policies-and-protections-are-combined#user-and-tenant-settings-conflict"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.8.2v1"
         },
         "nist-csf": {
           "controlId": "DE.CM-09",
@@ -114536,6 +114608,9 @@
           "controlId": "CC6.6",
           "title": "Restriction of Access to System Boundaries",
           "source": "manual-override"
+        },
+        "cisa-scuba": {
+          "controlId": "MS.AAD.1.1v1"
         }
       },
       "impactRating": {
@@ -115050,6 +115125,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/skype/set-csteamsmeetingpolicy?view=skype-ps"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.1.1v1"
         },
         "nist-csf": {
           "controlId": "PR.AA-05",
@@ -116482,7 +116560,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.5.4v1"
+          "controlId": "MS.AAD.5.1v1"
         }
       },
       "impactRating": {
@@ -117211,7 +117289,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.AAD.5.1v1"
+          "controlId": "MS.AAD.5.2v1"
         },
         "eidsca": {
           "controlId": "EIDSCA.CP01;EIDSCA.AP10",
@@ -117550,7 +117628,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.DEFENDER.1.3v1"
+          "controlId": "MS.SECURITYSUITE.7.1v1"
         }
       },
       "impactRating": {
@@ -117887,7 +117965,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.DEFENDER.1.2v1"
+          "controlId": "MS.SECURITYSUITE.1.1v1"
         }
       },
       "impactRating": {
@@ -118225,7 +118303,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.DEFENDER.1.3v1;MS.DEFENDER.3.1v1"
+          "controlId": "MS.SECURITYSUITE.1.3v1"
         }
       },
       "impactRating": {
@@ -118556,6 +118634,9 @@
               "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-for-spo-odfb-teams-about"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.1.4v1"
         }
       },
       "impactRating": {
@@ -118889,6 +118970,9 @@
               "url": "https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-protection-about"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.9.2v1"
         }
       },
       "impactRating": {
@@ -119215,6 +119299,9 @@
               "url": "https://learn.microsoft.com/en-us/office/compatibility/office-file-format-reference"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.1.1v1"
         }
       },
       "impactRating": {
@@ -125950,7 +126037,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.DEFENDER.2.1v1;MS.DEFENDER.2.2v1;MS.DEFENDER.2.3v1"
+          "controlId": "MS.SECURITYSUITE.2.1v1;MS.SECURITYSUITE.2.2v1"
         },
         "nist-csf": {
           "controlId": "DE.CM-09",
@@ -126141,6 +126228,9 @@
               "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-spam-protection-about#allow-and-block-lists-in-anti-spam-policies"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.SECURITYSUITE.6.2v1"
         },
         "nist-csf": {
           "controlId": "DE.CM-09",
@@ -127481,6 +127571,9 @@
             }
           ]
         },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.1.2v2"
+        },
         "nist-csf": {
           "controlId": "PR.AA-03;PR.AA-05",
           "title": "Users, services, and hardware are authenticated; Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
@@ -127706,6 +127799,9 @@
               "url": "https://learn.microsoft.com/en-us/powershell/module/skype/set-csteamsmeetingpolicy?view=skype-ps"
             }
           ]
+        },
+        "cisa-scuba": {
+          "controlId": "MS.TEAMS.1.5v1"
         },
         "nist-csf": {
           "controlId": "PR.AA-05",
@@ -129271,7 +129367,7 @@
           ]
         },
         "cisa-scuba": {
-          "controlId": "MS.EXO.4.1v1"
+          "controlId": "MS.EXO.3.1v1"
         }
       },
       "impactRating": {

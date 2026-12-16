@@ -25,7 +25,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.7.4v1",
+      "cisaScubaControlId": "MS.AAD.7.3v1",
       "stigControlId": "V-260333",
       "remediation": {
         "portal": {
@@ -81,7 +81,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.7.4v1",
+      "cisaScubaControlId": "MS.AAD.7.3v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Users > identify synced accounts holding directory roles > create cloud-only replacements > migrate role assignments > remove roles from synced accounts",
@@ -213,7 +213,6 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.1.1v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Users > New user",
@@ -541,6 +540,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.EXO.6.2v1",
       "remediation": {
         "portal": {
           "path": "Exchange admin center > Organization > Sharing > Default sharing policy",
@@ -855,7 +855,7 @@
       "cisM365Profiles": [
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.DEFENDER.1.3v1",
+      "cisaScubaControlId": "MS.SECURITYSUITE.7.1v1",
       "remediation": {
         "powershell": {
           "command": "New-SafeLinksPolicy -Name \"Safe Links\" -IsEnabled $true; New-SafeLinksRule -Name \"Safe Links\" -SafeLinksPolicy \"Safe Links\" -RecipientDomainIs (Get-AcceptedDomain).Name"
@@ -911,7 +911,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.DEFENDER.1.2v1",
+      "cisaScubaControlId": "MS.SECURITYSUITE.1.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-MalwareFilterPolicy -Identity <PolicyName> -EnableFileFilter $true"
@@ -1011,7 +1011,7 @@
       "cisM365Profiles": [
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.DEFENDER.1.3v1;MS.DEFENDER.3.1v1",
+      "cisaScubaControlId": "MS.SECURITYSUITE.1.3v1",
       "remediation": {
         "powershell": {
           "command": "New-SafeAttachmentPolicy -Name \"Safe Attachments\" -Enable $true -Action Block; New-SafeAttachmentRule -Name \"Safe Attachments\" -SafeAttachmentPolicy \"Safe Attachments\" -RecipientDomainIs (Get-AcceptedDomain).Name"
@@ -1066,6 +1066,7 @@
       "cisM365Profiles": [
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.1.4v1",
       "remediation": {
         "powershell": {
           "command": "Set-AtpPolicyForO365 -EnableATPForSPOTeamsODB $true"
@@ -1123,6 +1124,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.9.2v1",
       "remediation": {
         "notes": "No action needed -- settings enforced by preset security policy"
       },
@@ -1154,7 +1156,7 @@
       "cisM365Profiles": [
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.DEFENDER.2.1v1;MS.DEFENDER.2.2v1;MS.DEFENDER.2.3v1",
+      "cisaScubaControlId": "MS.SECURITYSUITE.2.1v1;MS.SECURITYSUITE.2.2v1",
       "remediation": {
         "notes": "No action needed -- settings enforced by preset security policy"
       },
@@ -1200,7 +1202,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.EXO.3.1v1",
+      "cisaScubaControlId": "MS.EXO.2.2v3",
       "remediation": {
         "notes": "Connect to Exchange Online and verify accepted domains"
       },
@@ -1248,7 +1250,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.EXO.4.1v1",
+      "cisaScubaControlId": "MS.EXO.3.1v1",
       "remediation": {
         "notes": "Connect to Exchange Online and verify accepted domains"
       },
@@ -1287,7 +1289,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.EXO.2.1v2;MS.EXO.2.2v3",
+      "cisaScubaControlId": "MS.EXO.4.1v1",
       "remediation": {
         "notes": "Connect to Exchange Online and verify accepted domains"
       },
@@ -1334,6 +1336,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.1.1v1",
       "remediation": {
         "portal": {
           "path": "Defender portal > Email & Collaboration > Policies & rules > Threat policies > Anti-malware > edit default policy > Common attachments filter: On",
@@ -1380,6 +1383,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.8.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-HostedConnectionFilterPolicy -Identity <Policy> -IPAllowList @{}"
@@ -1426,6 +1430,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.8.2v1",
       "remediation": {
         "powershell": {
           "command": "Set-HostedConnectionFilterPolicy -Identity <Policy> -EnableSafeList $false"
@@ -1470,6 +1475,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.6.2v1",
       "remediation": {
         "portal": {
           "path": "Defender portal > Email & Collaboration > Policies & rules > Threat policies > Anti-spam > edit each inbound policy > Allow & block lists > Allowed domains: remove all entries",
@@ -1526,6 +1532,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.9.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-HostedOutboundSpamFilterPolicy -Identity <PolicyName> -AutoForwardingMode Off"
@@ -1769,6 +1776,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.5.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true"
@@ -1814,7 +1822,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.DEFENDER.4.1v2;MS.DEFENDER.4.2v1",
+      "cisaScubaControlId": "MS.SECURITYSUITE.3.1v1",
       "remediation": {
         "portal": {
           "path": "Microsoft Purview > Data loss prevention > Policies > Create a DLP policy covering sensitive information types relevant to your organization",
@@ -1861,6 +1869,7 @@
       "cisM365Profiles": [
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SECURITYSUITE.3.2v1",
       "remediation": {
         "portal": {
           "path": "Microsoft Purview > Data loss prevention > Policies > Edit an existing policy or create new > Include Teams chat and channel messages location",
@@ -2415,7 +2424,6 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.1v1;MS.AAD.3.2v2",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Security > Conditional Access > review each policy's exclusions",
@@ -2460,7 +2468,7 @@
         "E3-L2",
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.AAD.5.4v1",
+      "cisaScubaControlId": "MS.AAD.5.1v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Users > User settings > Users can register applications > No",
@@ -3018,7 +3026,7 @@
         "E3-L2",
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.AAD.5.1v1",
+      "cisaScubaControlId": "MS.AAD.5.2v1",
       "remediation": {
         "powershell": {
           "command": "Update-MgPolicyAuthorizationPolicy -DefaultUserRolePermissions @{PermissionGrantPoliciesAssigned = @()}"
@@ -3068,7 +3076,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.5.2v1",
+      "cisaScubaControlId": "MS.AAD.5.3v1",
       "remediation": {
         "powershell": {
           "command": "Update-MgPolicyAdminConsentRequestPolicy -IsEnabled $true"
@@ -3115,7 +3123,7 @@
         "E3-L2",
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.AAD.8.2v1",
+      "cisaScubaControlId": "MS.AAD.8.3v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > External Identities > External collaboration settings > Collaboration restrictions > Allow invitations only to the specified domains",
@@ -3209,7 +3217,7 @@
         "E3-L2",
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.AAD.8.3v1",
+      "cisaScubaControlId": "MS.AAD.8.2v1",
       "remediation": {
         "powershell": {
           "command": "Update-MgPolicyAuthorizationPolicy -AllowInvitesFrom ''adminsAndGuestInviters''"
@@ -3348,7 +3356,6 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.1v1",
       "stigControlId": "V-260337",
       "remediation": {
         "notes": "Security Defaults enforces MFA for all admin roles. For granular control, disable Security Defaults and create Conditional Access policies"
@@ -3397,7 +3404,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.2v2;MS.AAD.3.3v2",
+      "cisaScubaControlId": "MS.AAD.3.2v2",
       "stigControlId": "V-260337",
       "remediation": {
         "notes": "Security Defaults enforces MFA for all users. For granular control, disable Security Defaults and create Conditional Access policies"
@@ -3529,7 +3536,6 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.7.6v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Conditional Access",
@@ -3588,7 +3594,7 @@
         "E3-L2",
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.AAD.3.1v1",
+      "cisaScubaControlId": "MS.AAD.3.6v1",
       "stigControlId": "V-260339",
       "remediation": {
         "portal": {
@@ -3676,7 +3682,7 @@
       "cisM365Profiles": [
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.2.3v1",
+      "cisaScubaControlId": "MS.AAD.2.3v2;MS.AAD.2.4v1",
       "stigControlId": "V-260340",
       "remediation": {
         "portal": {
@@ -3716,7 +3722,7 @@
       "cisM365Profiles": [
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.AAD.2.3v1",
+      "cisaScubaControlId": "MS.AAD.2.3v2;MS.AAD.2.4v1",
       "stigControlId": "V-260340",
       "remediation": {
         "notes": "Security Defaults blocks high-risk sign-ins but does not provide granular medium-risk controls. For full coverage, disable Security Defaults and create Conditional Access policies with Entra ID P2"
@@ -3748,7 +3754,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.6v1",
+      "cisaScubaControlId": "MS.AAD.3.7v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Conditional Access",
@@ -3791,7 +3797,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.7v1",
+      "cisaScubaControlId": "MS.AAD.3.8v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Conditional Access",
@@ -3846,7 +3852,6 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.8v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Conditional Access",
@@ -3900,6 +3905,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.AAD.3.9v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Conditional Access",
@@ -3946,7 +3952,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.5v2",
+      "cisaScubaControlId": "MS.AAD.3.3v2",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Authentication methods > Microsoft Authenticator > Configure > Require number matching = Enabled, Show application name = Enabled",
@@ -4139,7 +4145,7 @@
         "E3-L1",
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.3.4v1",
+      "cisaScubaControlId": "MS.AAD.3.5v2",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Authentication methods > SMS > Disable",
@@ -4250,6 +4256,7 @@
       "impactRationale": "Failure to configure systems to provide only essential capabilities exposes the tenant to configuration drift where authentication method controls set in the unified policy are not applied to users still governed by legacy per-method policies.",
       "cisM365ControlId": "",
       "cisM365Profiles": [],
+      "cisaScubaControlId": "MS.AAD.3.4v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Authentication methods > Settings > Enable combined registration and set Migration to 'Migration complete'",
@@ -4440,6 +4447,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.AAD.3.5v2",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Authentication methods > Email OTP > Disable",
@@ -4539,6 +4547,7 @@
       "impactRationale": "Failure to adjust the level of audit review, analysis and reporting based on evolving threat information from law enforcement, industry associations or other credible sources of threat intelligence exposes the tenant to: Unauthorized access, Lost, damaged or stolen asset(s).",
       "cisM365ControlId": "3.1.1",
       "cisM365Profiles": [],
+      "cisaScubaControlId": "MS.SECURITYSUITE.5.1v1",
       "remediation": {
         "notes": "Enable unified audit logging. Purview compliance portal > Audit > Search > Start recording user and admin activity. PowerShell: Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true"
       },
@@ -4582,7 +4591,7 @@
       "cisM365Profiles": [
         "E5-L2"
       ],
-      "cisaScubaControlId": "MS.AAD.7.5v1;MS.AAD.7.7v1",
+      "cisaScubaControlId": "MS.AAD.7.4v1;MS.AAD.7.5v1",
       "stigControlId": "V-260336",
       "remediation": {
         "portal": {
@@ -4624,7 +4633,6 @@
       "cisM365Profiles": [
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.7.3v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Identity Governance > Access reviews > New access review > Review type: Guest users only",
@@ -4673,7 +4681,6 @@
       "cisM365Profiles": [
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.7.3v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Identity Governance > Access reviews > New access review > Review type: Members of a group or Users assigned to a privileged role",
@@ -4723,7 +4730,7 @@
       "cisM365Profiles": [
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.7.8v1",
+      "cisaScubaControlId": "MS.AAD.7.6v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Identity Governance > PIM > Azure AD roles > Settings > Global Administrator > Require approval to activate > Yes",
@@ -4771,7 +4778,6 @@
       "cisM365Profiles": [
         "E5-L1"
       ],
-      "cisaScubaControlId": "MS.AAD.7.9v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Identity Governance > PIM > Azure AD roles > Settings > Privileged Role Administrator > Require approval to activate > Yes",
@@ -4901,6 +4907,7 @@
       "impactRationale": "Failure to adjust the level of audit review, analysis and reporting based on evolving threat information from law enforcement, industry associations or other credible sources of threat intelligence exposes the tenant to: Unauthorized access, Lost, damaged or stolen asset(s).",
       "cisM365ControlId": "",
       "cisM365Profiles": [],
+      "cisaScubaControlId": "MS.SECURITYSUITE.4.1v1",
       "remediation": {
         "portal": {
           "path": "Microsoft Purview > Alert policies > Review and enable default alert policies",
@@ -4937,6 +4944,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.EXO.13.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-OrganizationConfig -AuditDisabled $false. Note: this is the Exchange org-level audit flag and is a pre-condition for UAL, but does not guarantee UAL ingestion is active. Verify UAL separately (COMPLIANCE-AUDIT-001)"
@@ -5661,6 +5669,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SHAREPOINT.1.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-SPOTenant -SharingCapability ExistingExternalUserSharingOnly"
@@ -5713,6 +5722,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.SHAREPOINT.1.2v1",
       "remediation": {
         "portal": {
           "path": "SharePoint admin center > Policies > Sharing > OneDrive > set to \"Existing guests\" or more restrictive",
@@ -5804,6 +5814,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.SHAREPOINT.1.3v1",
       "remediation": {
         "powershell": {
           "command": "Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList \"partner.com\""
@@ -5845,6 +5856,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SHAREPOINT.2.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-SPOTenant -DefaultSharingLinkType Direct"
@@ -5902,6 +5914,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.SHAREPOINT.1.3v1",
       "remediation": {
         "portal": {
           "path": "SharePoint admin center > Policies > Sharing > More external sharing settings > \"Allow only users in specific security groups to share externally\"",
@@ -5989,6 +6002,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SHAREPOINT.3.3v2",
       "remediation": {
         "powershell": {
           "command": "Set-SPOTenant -EmailAttestationRequired $true -EmailAttestationReAuthDays 30"
@@ -6042,6 +6056,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.SHAREPOINT.2.2v1",
       "remediation": {
         "powershell": {
           "command": "Set-SPOTenant -DefaultLinkPermission View"
@@ -6373,6 +6388,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.4.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-CsTeamsClientConfiguration -AllowEmailIntoChannel $false"
@@ -6459,6 +6475,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.TEAMS.2.1v2",
       "remediation": {
         "powershell": {
           "command": "Set-CsTenantFederationConfiguration -AllowFederatedUsers $false (or restrict with -AllowedDomains)"
@@ -6507,6 +6524,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.2.3v2",
       "remediation": {
         "powershell": {
           "command": "Set-CsTenantFederationConfiguration -AllowTeamsConsumer $false"
@@ -6549,6 +6567,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.2.2v2",
       "remediation": {
         "powershell": {
           "command": "Set-CsTenantFederationConfiguration -AllowTeamsConsumerInbound $false"
@@ -6669,6 +6688,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.5.1v2;MS.TEAMS.5.2v2;MS.TEAMS.5.3v2",
       "remediation": {
         "portal": {
           "path": "Teams admin center > Teams apps > Permission policies > Org-wide app settings > Third-party apps > Off (or restrict to approved apps)",
@@ -6765,6 +6785,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.1.2v2",
       "remediation": {
         "powershell": {
           "command": "Set-CsTeamsMeetingPolicy -Identity Global -AllowAnonymousUsersToStartMeeting $false"
@@ -6817,6 +6838,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.1.3v1;MS.TEAMS.1.4v1",
       "remediation": {
         "powershell": {
           "command": "Set-CsTeamsMeetingPolicy -Identity Global -AutoAdmittedUsers EveryoneInCompanyExcludingGuests"
@@ -6863,6 +6885,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.1.5v1",
       "remediation": {
         "powershell": {
           "command": "Set-CsTeamsMeetingPolicy -Identity Global -AllowPSTNUsersToBypassLobby $false"
@@ -7013,6 +7036,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.TEAMS.1.1v1",
       "remediation": {
         "powershell": {
           "command": "Set-CsTeamsMeetingPolicy -Identity Global -AllowExternalParticipantGiveRequestControl $false"
@@ -7103,6 +7127,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.TEAMS.1.6v1",
       "remediation": {
         "powershell": {
           "command": "Set-CsTeamsMeetingPolicy -Identity Global -AllowCloudRecording $false"
@@ -7191,6 +7216,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.POWERBI.2.1v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > Export and sharing > Allow guest users to browse and access Power BI content > Disabled",
@@ -7271,6 +7297,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.POWERBI.3.1v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > Export and sharing > Invite external users to your organization > Disabled",
@@ -7431,6 +7458,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.POWERBI.1.1v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > Export and sharing > Publish to web > Disabled",
@@ -7557,6 +7585,7 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisaScubaControlId": "MS.POWERBI.6.1v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > R and Python visuals > Interact with and share R and Python visuals > Disabled",
@@ -7599,6 +7628,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.POWERBI.7.1v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > Information protection > Allow users to apply sensitivity labels for content > Enabled",
@@ -7907,6 +7937,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.POWERBI.5.1v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > Developer settings > Block ResourceKey Authentication > Enabled",
@@ -7985,6 +8016,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.POWERBI.4.1v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > Developer settings > Allow service principals to use Power BI APIs > Disabled or restricted to specific security groups",
@@ -8024,6 +8056,7 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisaScubaControlId": "MS.POWERBI.4.2v1",
       "remediation": {
         "portal": {
           "path": "Power BI Admin Portal > Tenant settings > Developer settings > Allow service principals to create and use profiles > Disabled",
@@ -8230,7 +8263,6 @@
       ],
       "impactSeverity": "High",
       "impactRationale": "Failure to enforce Role-Based Access Control (RBAC) for Technology Assets, Applications, Services and/or Data (TAASD) to restrict access to individuals assigned specific roles with legitimate business needs exposes the tenant to: Inability to maintain individual accountability.",
-      "cisaScubaControlId": "MS.AAD.7.2v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Groups > New group > enable 'Azure AD roles can be assigned to the group'",
@@ -8268,6 +8300,7 @@
       "impactRationale": "Failure to adjust the level of audit review, analysis and reporting based on evolving threat information from law enforcement, industry associations or other credible sources of threat intelligence exposes the tenant to: Unauthorized access, Lost, damaged or stolen asset(s).",
       "cisM365ControlId": "",
       "cisM365Profiles": [],
+      "cisaScubaControlId": "MS.AAD.7.8v1;MS.AAD.7.9v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Identity Governance > PIM > Microsoft Entra roles > select role > Settings > Edit > Notification tab > configure role activation alerts to notify security team or role administrators",
@@ -8310,7 +8343,6 @@
       ],
       "impactSeverity": "High",
       "impactRationale": "Failure to proactively govern account management of individual, group, system, service, application, guest and temporary accounts exposes the tenant to: Inability to maintain individual accountability, Improper assignment of privileged functions, Privilege escalation.",
-      "cisaScubaControlId": "MS.AAD.7.4v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Users > sign-in activity column",
@@ -8385,7 +8417,6 @@
       ],
       "impactSeverity": "Low",
       "impactRationale": "Failure to limit access to security functions to explicitly-authorized privileged users exposes the tenant to: Inability to maintain individual accountability, Improper assignment of privileged functions, Privilege escalation.",
-      "cisaScubaControlId": "MS.INTUNE.1.2v1",
       "remediation": {
         "portal": {
           "path": "Intune > Tenant administration > Roles > select role > Assignments > add scope tags to limit administrator visibility to assigned devices and users only",
@@ -8499,7 +8530,6 @@
       ],
       "impactSeverity": "Medium",
       "impactRationale": "Failure to perform after-the-fact reviews of configuration change logs to discover any unauthorized changes exposes the tenant to: Unauthorized access, Loss of integrity through unauthorized changes, Emergent properties and/or unintended consequences.",
-      "cisaScubaControlId": "MS.INTUNE.1.1v1",
       "remediation": {
         "portal": {
           "path": "Intune > Tenant administration > Multi admin approval > Create an access policy covering device wipes and sensitive configurations, and assign approvers",
@@ -8538,7 +8568,6 @@
       ],
       "impactSeverity": "High",
       "impactRationale": "Failure to adjust the level of audit review, analysis and reporting based on evolving threat information from law enforcement, industry associations or other credible sources of threat intelligence exposes the tenant to: Unauthorized access, Lost, damaged or stolen asset(s).",
-      "cisaScubaControlId": "MS.INTUNE.1.3v1",
       "remediation": {
         "portal": {
           "path": "Intune > Tenant administration > Audit logs > filter by DeviceAction: Wipe",
@@ -8904,7 +8933,7 @@
       "scfAdditional": [],
       "impactSeverity": "Medium",
       "impactRationale": "Failure to configure systems to provide only essential capabilities by specifically prohibiting or restricting the use of ports, protocols, and/or services exposes the tenant to: Inability to maintain individual accountability, Improper assignment of privileged functions.",
-      "cisaScubaControlId": "MS.AAD.5.3v1",
+      "cisaScubaControlId": "MS.AAD.5.1v1",
       "remediation": {
         "powershell": {
           "command": "Update-MgPolicyAuthorizationPolicy -DefaultUserRolePermissions @{AllowedToCreateApps = $false}"
@@ -9811,6 +9840,7 @@
       ],
       "impactSeverity": "High",
       "impactRationale": "Failure to restrict the assignment of privileged accounts to management-approved personnel and/or roles exposes the tenant to: Inability to maintain individual accountability, Improper assignment of privileged functions, Privilege escalation.",
+      "cisaScubaControlId": "MS.AAD.7.3v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Users > filter synced accounts > review role assignments",
@@ -9889,7 +9919,6 @@
       ],
       "impactSeverity": "High",
       "impactRationale": "Failure to prevent non-privileged users from executing privileged functions to include disabling, circumventing or altering implemented security safeguards / countermeasures exposes the tenant to: Inability to maintain individual accountability, Improper assignment of privileged.",
-      "cisaScubaControlId": "MS.AAD.6.1v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > App registrations > select app > API permissions",
@@ -10264,7 +10293,7 @@
       "impactRationale": "Failure to utilize Multi-Factor Authentication (MFA) to authenticate local access for privileged accounts exposes the tenant to: Inability to maintain individual accountability, Improper assignment of privileged functions, Privilege escalation.",
       "cisM365ControlId": "",
       "cisM365Profiles": [],
-      "cisaScubaControlId": "",
+      "cisaScubaControlId": "MS.AAD.3.6v1",
       "stigControlId": "",
       "remediation": {
         "portal": {
@@ -11947,6 +11976,7 @@
       ],
       "impactSeverity": "High",
       "impactRationale": "Failure to extend DLP coverage to Exchange and SharePoint/OneDrive leaves the primary workloads for CUI storage and transmission unprotected against accidental or malicious data exfiltration.",
+      "cisaScubaControlId": "MS.SECURITYSUITE.3.2v1",
       "remediation": {
         "portal": {
           "path": "Microsoft Purview > Data loss prevention > Policies > Edit existing policies to include Exchange email and SharePoint/OneDrive locations for comprehensive data protection",
@@ -12186,6 +12216,7 @@
       "scfAdditional": [],
       "impactSeverity": "High",
       "impactRationale": "Failure to block legacy authentication protocols allows sessions to be established without modern authentication mechanisms, undermining communications session authenticity and enabling credential-spraying and man-in-the-middle attacks.",
+      "cisaScubaControlId": "MS.AAD.1.1v1",
       "remediation": {
         "portal": {
           "path": "Entra admin center > Security > Conditional Access > New policy > target all users > Condition: Client apps = Other clients + Exchange ActiveSync > Grant: Block access",
