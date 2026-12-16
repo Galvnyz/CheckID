@@ -1867,6 +1867,246 @@
       ]
     },
     {
+      "checkId": "ENTRA-AUTHMETHOD-009",
+      "name": "Ensure Microsoft Authenticator on companion applications is disabled",
+      "category": "AUTHMETHOD",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-02.4",
+        "additionalControlIds": [
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization implement Out-of-Band Authentication (OOBA) under specific conditions?",
+        "controlDescription": "Does the organization implement Out-of-Band Authentication (OOBA) under specific conditions?",
+        "relativeWeighting": 5,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-02.4_A01",
+            "text": "out-of-band authentication mechanisms to be implemented are defined."
+          },
+          {
+            "aoId": "IAC-02.4_A02",
+            "text": "conditions under which out-of-band authentication is to be implemented are defined."
+          },
+          {
+            "aoId": "IAC-02.4_A03",
+            "text": "out-of-band authentication mechanisms are implemented under organization-defined conditions."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "12.5;5.2;5.5;5.6;6.7"
+        },
+        "cmmc": {
+          "controlId": "AC.L1-B.1.I;AC.L2-3.1.1;IA.L1-B.1.V;IA.L1-B.1.VI;IA.L1-B.1.VI[a];IA.L1-B.1.VI[b];IA.L1-B.1.VI[c];IA.L1-B.1.V[a];IA.L1-B.1.V[c];IA.L2-3.5.1;IA.L2-3.5.2;IA.L2-3.5.8;IA.L2-3.5.9",
+          "profiles": [
+            "L1",
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "IA-02;IA-05;IA-05(01)"
+        },
+        "hipaa": {
+          "controlId": "164.312(a)(2)(i)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.17;5.18"
+        },
+        "iso-27017": {
+          "controlId": "9.1.1;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1036.007;T1036.010;T1040;T1047;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.008;T1056.003;T1059;T1059.001;T1059.008;T1059.009;T1072;T1078;T1078.002;T1078.003;T1078.004;T1087.004;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.006;T1098.007;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1136;T1136.001;T1136.002;T1136.003;T1185;T1190;T1197;T1210;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1222;T1222.001;T1222.002;T1484;T1489;T1495;T1505;T1505.002;T1505.004;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546.003;T1547.004;T1547.006;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1550;T1550.001;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1552.007;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1559;T1559.001;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1563;T1563.001;T1563.002;T1569;T1569.001;T1569.002;T1574;T1574.005;T1574.010;T1574.012;T1578;T1578.001;T1578.002;T1578.003;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1610;T1611;T1613;T1619;T1621;T1648;T1649;T1651"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.1;3.5.1;3.5.2;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "IA-02;IA-02(13);IA-05;IA-05(01)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-01;PR.AA-03;PR.AA-05",
+          "title": "Identities and credentials for authorized users, services, and hardware are managed by the organization; Users, services, and hardware are authenticated; Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties"
+        },
+        "pci-dss": {
+          "controlId": "7.1;7.2;7.2.1;7.3;7.3.1;7.3.2;7.3.3;8.1;8.2;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC6.1;CC6.1-POF3;CC6.1-POF4;CC6.1-POF8",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.17;5.18"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.3.10",
+          "title": "Ensure Microsoft Authenticator on companion applications is disabled",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "Microsoft managed (enabled as of June 26, 2023)",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "6.3"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-authenticator-lite"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-default-enablement"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-additional-context"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "MFA requests can be approved from companion apps that have weaker approval protections than Authenticator.",
+        "scfWeighting": 5
+      },
+      "effort": {
+        "complexity": 1,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Protection > Authentication methods > Microsoft Authenticator > Configure > Microsoft Authenticator on companion applications = Disabled",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Protection",
+            "Authentication methods",
+            "Microsoft Authenticator",
+            "Configure",
+            "Microsoft Authenticator on companion applications = Disabled"
+          ]
+        },
+        "notes": "Reads featureSettings.companionAppAllowedState; only an explicit disabled state passes."
+      },
+      "impact": "MFA requests can be approved from companion apps that have weaker approval protections than Authenticator.",
+      "rationale": "Companion app approval lets other apps such as Outlook approve Authenticator requests. Disabling it keeps MFA approval in the Authenticator app with its own protections.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/microsoftauthenticatorfeaturesettings",
+          "title": "Microsoft Graph — microsoftAuthenticatorFeatureSettings resource type"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
       "checkId": "SPO-B2B-001",
       "name": "Ensure SharePoint and OneDrive integration with Azure AD B2B is enabled",
       "category": "B2B",
@@ -10701,6 +10941,697 @@
       ]
     },
     {
+      "checkId": "ENTRA-APPMGMT-001",
+      "name": "Password (client secret) addition blocked for applications",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-10.6",
+        "additionalControlIds": [
+          "CRY-01",
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization ensure that unencrypted, static authenticators are not embedded in applications, scripts or stored on function keys?",
+        "controlDescription": "Does the organization ensure that unencrypted, static authenticators are not embedded in applications, scripts or stored on function keys?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-10.6_A01",
+            "text": "unencrypted static authenticators are not embedded in applications or other forms of static storage."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-16",
+          "MT-17",
+          "MT-18",
+          "MT-19",
+          "MT-2",
+          "MT-20",
+          "MT-21",
+          "MT-22",
+          "MT-23",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "3.1;3.11;3.6;3.9;5.2"
+        },
+        "cmmc": {
+          "controlId": "IA.L2-3.5.8;IA.L2-3.5.9;SC.L2-3.13.11",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "IA-05;IA-05(01);IA-05(07);SC-08(01);SC-08(02);SC-13"
+        },
+        "gdpr": {
+          "controlId": "Article 32.1(a)"
+        },
+        "hipaa": {
+          "controlId": "164.312(a)(2)(iv);164.312(e)(2)(ii)"
+        },
+        "iso-27001": {
+          "controlId": "5.17;5.18;8.24;8.26"
+        },
+        "iso-27017": {
+          "controlId": "10.1.1;14.1.2;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1021;T1021.001;T1021.004;T1021.007;T1021.008;T1025;T1040;T1041;T1048.003;T1072;T1078;T1078.002;T1078.004;T1098.001;T1098.002;T1098.003;T1098.004;T1098.006;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1133;T1136;T1136.001;T1136.002;T1136.003;T1212;T1528;T1530;T1539;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.009;T1557.004;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1563.001;T1599;T1599.001;T1601;T1601.001;T1601.002;T1621;T1649"
+        },
+        "nis2": {
+          "controlId": "Article 21.2(h)"
+        },
+        "nist-800-171": {
+          "controlId": "3.13.11;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "IA-05;IA-05(01);IA-05(07);SC-08(01);SC-08(02);SC-13;SI-07(06)",
+          "title": "Cryptographic Protection",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.DS-01;PR.DS-02;PR.DS-10",
+          "title": "The confidentiality, integrity, and availability of data-at-rest are protected; The confidentiality, integrity, and availability of data-in-transit are protected; The confidentiality, integrity, and availability of data-in-use are protected"
+        },
+        "pci-dss": {
+          "controlId": "12.3.3;2.2.7;3.3.2;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.2;8.3.3;8.3.5;8.3.7;8.3.9;8.6.2;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC6.1;CC6.1-POF10;CC6.1-POF11;CC6.6-POF2;CC6.7-POF2;CC6.7-POF3",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.17;5.18;8.24;8.26"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.1.5.3",
+          "title": "Ensure password addition is blocked for applications",
+          "profiles": [
+            "E3-L2",
+            "E5-L2"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "`Off`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "0.0"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies?tabs=portal"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards?pivots=ms-graph"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy?view=graph-rest-1.0"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/zero-trust-protect-identities#enforce-standards-for-app-secrets-and-certificates"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Applications can keep adding client secrets, which are easy to copy and reuse from outside the tenant if leaked.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'passwordAddition'; State = 'enabled' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[passwordAddition] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "impact": "Applications can keep adding client secrets, which are easy to copy and reuse from outside the tenant if leaked.",
+      "rationale": "Client secrets are bearer credentials that are easy to leak in code, pipelines and configuration files. Blocking new secrets tenant-wide pushes app owners to certificates or federated credentials.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-003",
+      "name": "New application passwords must be system-generated",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-10.6",
+        "additionalControlIds": [
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization ensure that unencrypted, static authenticators are not embedded in applications, scripts or stored on function keys?",
+        "controlDescription": "Does the organization ensure that unencrypted, static authenticators are not embedded in applications, scripts or stored on function keys?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-10.6_A01",
+            "text": "unencrypted static authenticators are not embedded in applications or other forms of static storage."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "5.2"
+        },
+        "cmmc": {
+          "controlId": "IA.L2-3.5.8;IA.L2-3.5.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "IA-05;IA-05(01);IA-05(07)"
+        },
+        "iso-27001": {
+          "controlId": "5.17;5.18"
+        },
+        "iso-27017": {
+          "controlId": "9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1021;T1021.001;T1021.004;T1021.007;T1021.008;T1040;T1072;T1078;T1078.002;T1078.004;T1098.001;T1098.002;T1098.003;T1098.004;T1098.006;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1133;T1136;T1136.001;T1136.002;T1136.003;T1212;T1528;T1530;T1539;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1563.001;T1599;T1599.001;T1601;T1601.001;T1601.002;T1621;T1649"
+        },
+        "nist-800-171": {
+          "controlId": "3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "IA-05;IA-05(01);IA-05(07)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "pci-dss": {
+          "controlId": "8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.6.2;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC6.1",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.17;5.18"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.1.5.5",
+          "title": "Ensure new application passwords are system-generated",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "`Off`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "5.2"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "4.4"
+              ],
+              "applicableIGs": [
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies?tabs=portal"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards?pivots=ms-graph"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy?view=graph-rest-1.0"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/zero-trust-protect-identities#enforce-standards-for-app-secrets-and-certificates"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "App owners can set their own client secret values, which may be weak or reused.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 2,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'customPasswordAddition'; State = 'enabled' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[customPasswordAddition] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "impact": "App owners can set their own client secret values, which may be weak or reused.",
+      "rationale": "Custom client secrets chosen by people tend to be weaker and reused across systems. Requiring system-generated secrets guarantees their strength.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "CA-TOKENPROT-001",
+      "name": "Ensure Token Protection is enforced for sign-in sessions",
+      "category": "TOKENPROT",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-10.6",
+        "additionalControlIds": [
+          "CRY-01",
+          "IAC-25"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization ensure that unencrypted, static authenticators are not embedded in applications, scripts or stored on function keys?",
+        "controlDescription": "Does the organization ensure that unencrypted, static authenticators are not embedded in applications, scripts or stored on function keys?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-10.6_A01",
+            "text": "unencrypted static authenticators are not embedded in applications or other forms of static storage."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-16",
+          "MT-17",
+          "MT-18",
+          "MT-19",
+          "MT-2",
+          "MT-20",
+          "MT-21",
+          "MT-22",
+          "MT-23",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "3.1;3.11;3.6;3.9;5.2"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.11;IA.L2-3.5.8;IA.L2-3.5.9;SC.L2-3.13.11",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "AC-12;IA-05;IA-05(01);IA-05(07);SC-08(01);SC-08(02);SC-13"
+        },
+        "gdpr": {
+          "controlId": "Article 32.1(a)"
+        },
+        "hipaa": {
+          "controlId": "164.312(a)(2)(iii);164.312(a)(2)(iv);164.312(e)(2)(ii)"
+        },
+        "iso-27001": {
+          "controlId": "5.17;5.18;8.24;8.26"
+        },
+        "iso-27017": {
+          "controlId": "10.1.1;14.1.2;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1021;T1021.001;T1021.004;T1021.007;T1021.008;T1025;T1040;T1041;T1048.003;T1072;T1078;T1078.002;T1078.004;T1098.001;T1098.002;T1098.003;T1098.004;T1098.006;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1133;T1136;T1136.001;T1136.002;T1136.003;T1185;T1212;T1505.005;T1528;T1530;T1539;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.009;T1557.004;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1563;T1563.001;T1563.002;T1599;T1599.001;T1601;T1601.001;T1601.002;T1621;T1649"
+        },
+        "nis2": {
+          "controlId": "Article 21.2(h)"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.11;3.13.11;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-12;IA-05;IA-05(01);IA-05(07);SC-08(01);SC-08(02);SC-13;SI-07(06)",
+          "title": "Session Termination; Cryptographic Protection",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.DS-01;PR.DS-02;PR.DS-10",
+          "title": "The confidentiality, integrity, and availability of data-at-rest are protected; The confidentiality, integrity, and availability of data-in-transit are protected; The confidentiality, integrity, and availability of data-in-use are protected"
+        },
+        "pci-dss": {
+          "controlId": "12.3.3;2.2.7;3.3.2;8.2.4;8.2.8;8.3;8.3.1;8.3.10.1;8.3.11;8.3.2;8.3.3;8.3.5;8.3.7;8.3.9;8.6.2;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC6.1;CC6.1-POF10;CC6.1-POF11;CC6.6-POF2;CC6.7-POF2;CC6.7-POF3",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.17;5.18;8.24;8.26"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.2.16",
+          "title": "Ensure Token Protection is enforced for session tokens",
+          "profiles": [
+            "E3-L2",
+            "E5-L2"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "This policy does not exist by default.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "0.0"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/deployment-guide-token-protection-windows"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/devices/protecting-tokens-microsoft-entra-id"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Session tokens stolen from a device (for example by infostealer malware) can be replayed from an attacker's machine.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > Session > Require token protection for sign-in sessions",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "Session",
+            "Require token protection for sign-in sessions"
+          ]
+        },
+        "notes": "Reads sessionControls.secureSignInSession from the beta Conditional Access endpoint; the v1.0 schema does not expose it yet."
+      },
+      "impact": "Session tokens stolen from a device (for example by infostealer malware) can be replayed from an attacker's machine.",
+      "rationale": "Token Protection binds sign-in session tokens to the device they were issued to, so a token copied off a device cannot be replayed elsewhere.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection",
+          "title": "Microsoft Learn — Token protection in Conditional Access"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ],
+      "tags": [
+        "conditional-access",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
       "checkId": "ENTRA-HYBRID-001",
       "name": "Ensure that password hash sync is enabled for hybrid deployments",
       "category": "HYBRID",
@@ -11364,6 +12295,493 @@
       ],
       "tags": [
         "app-registration",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-002",
+      "name": "Application password lifetime limited to 180 days or less",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-10.13",
+        "additionalControlIds": [
+          "IAC-10.6",
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization change authentication credentials:\n(1) At predefined intervals; and/or\n(2) Upon suspicion of credential compromise?",
+        "controlDescription": "Does the organization change authentication credentials:\n(1) At predefined intervals; and/or\n(2) Upon suspicion of credential compromise?",
+        "relativeWeighting": 9,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-10.13_A01",
+            "text": "authentication credentials are changed at predefined intervals."
+          },
+          {
+            "aoId": "IAC-10.13_A02",
+            "text": "authentication credentials are changed upon suspicion of credential compromise."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-23",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "5.2"
+        },
+        "cmmc": {
+          "controlId": "IA.L2-3.5.8;IA.L2-3.5.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "IA-05;IA-05(01);IA-05(07)"
+        },
+        "iso-27001": {
+          "controlId": "5.17;5.18"
+        },
+        "iso-27017": {
+          "controlId": "9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1021;T1021.001;T1021.004;T1021.007;T1021.008;T1040;T1072;T1078;T1078.002;T1078.004;T1098.001;T1098.002;T1098.003;T1098.004;T1098.006;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1133;T1136;T1136.001;T1136.002;T1136.003;T1212;T1528;T1530;T1539;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1563.001;T1599;T1599.001;T1601;T1601.001;T1601.002;T1621;T1649"
+        },
+        "nist-800-171": {
+          "controlId": "3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "IA-05;IA-05(01);IA-05(07)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "pci-dss": {
+          "controlId": "8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.6.2;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC6.1",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.17;5.18"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.1.5.4",
+          "title": "Ensure password lifetime for applications does not exceed 180 days",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "`Off`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "0.0"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies?tabs=portal"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards?pivots=ms-graph"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy?view=graph-rest-1.0"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/zero-trust-protect-identities#enforce-standards-for-app-secrets-and-certificates"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Client secrets can be created with long or unlimited lifetimes, so a leaked secret can stay valid for years.",
+        "scfWeighting": 9
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'passwordLifetime'; State = 'enabled'; MaxLifetime = 'P180D' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[passwordLifetime] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "impact": "Client secrets can be created with long or unlimited lifetimes, so a leaked secret can stay valid for years.",
+      "rationale": "A maximum secret lifetime limits how long a leaked client secret stays usable and forces regular rotation.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-004",
+      "name": "Application certificate lifetime limited to 180 days or less",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-10.13",
+        "additionalControlIds": [
+          "CRY-01",
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization change authentication credentials:\n(1) At predefined intervals; and/or\n(2) Upon suspicion of credential compromise?",
+        "controlDescription": "Does the organization change authentication credentials:\n(1) At predefined intervals; and/or\n(2) Upon suspicion of credential compromise?",
+        "relativeWeighting": 9,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-10.13_A01",
+            "text": "authentication credentials are changed at predefined intervals."
+          },
+          {
+            "aoId": "IAC-10.13_A02",
+            "text": "authentication credentials are changed upon suspicion of credential compromise."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-16",
+          "MT-17",
+          "MT-18",
+          "MT-19",
+          "MT-2",
+          "MT-20",
+          "MT-21",
+          "MT-22",
+          "MT-23",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "3.1;3.11;3.6;3.9;5.2"
+        },
+        "cmmc": {
+          "controlId": "IA.L2-3.5.8;IA.L2-3.5.9;SC.L2-3.13.11",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "IA-05;IA-05(01);SC-08(01);SC-08(02);SC-13"
+        },
+        "gdpr": {
+          "controlId": "Article 32.1(a)"
+        },
+        "hipaa": {
+          "controlId": "164.312(a)(2)(iv);164.312(e)(2)(ii)"
+        },
+        "iso-27001": {
+          "controlId": "5.17;5.18;8.24;8.26"
+        },
+        "iso-27017": {
+          "controlId": "10.1.1;14.1.2;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1021;T1021.001;T1021.004;T1021.007;T1021.008;T1025;T1040;T1041;T1048.003;T1072;T1078;T1078.002;T1078.004;T1098.001;T1098.002;T1098.003;T1098.004;T1098.006;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1133;T1136;T1136.001;T1136.002;T1136.003;T1212;T1528;T1530;T1539;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.009;T1557.004;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1563.001;T1599;T1599.001;T1601;T1601.001;T1601.002;T1621;T1649"
+        },
+        "nis2": {
+          "controlId": "Article 21.2(h)"
+        },
+        "nist-800-171": {
+          "controlId": "3.13.11;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "IA-05;IA-05(01);SC-08(01);SC-08(02);SC-13;SI-07(06)",
+          "title": "Cryptographic Protection",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.DS-01;PR.DS-02;PR.DS-10",
+          "title": "The confidentiality, integrity, and availability of data-at-rest are protected; The confidentiality, integrity, and availability of data-in-transit are protected; The confidentiality, integrity, and availability of data-in-use are protected"
+        },
+        "pci-dss": {
+          "controlId": "12.3.3;2.2.7;3.3.2;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.2;8.3.3;8.3.5;8.3.7;8.3.9;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC6.1;CC6.1-POF10;CC6.1-POF11;CC6.6-POF2;CC6.7-POF2;CC6.7-POF3",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.17;5.18;8.24;8.26"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.1.5.6",
+          "title": "Ensure maximum certificate lifetime for applications does not exceed 180 days",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "`Off`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "0.0"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies?tabs=portal"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards?pivots=ms-graph"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy?view=graph-rest-1.0"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/zero-trust-protect-identities#enforce-standards-for-app-secrets-and-certificates"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Application certificates can be uploaded with long lifetimes, so a copied private key stays usable for years.",
+        "scfWeighting": 9
+      },
+      "effort": {
+        "complexity": 2,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ KeyCredentials = @(@{ RestrictionType = 'asymmetricKeyLifetime'; State = 'enabled'; MaxLifetime = 'P180D' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.keyCredentials[asymmetricKeyLifetime] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "impact": "Application certificates can be uploaded with long lifetimes, so a copied private key stays usable for years.",
+      "rationale": "A maximum certificate lifetime keeps application key material rotating and limits exposure if a private key is copied.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ],
+      "tags": [
+        "entra-id",
         "identification-authentication",
         "identity"
       ]
@@ -43043,6 +44461,908 @@
       ]
     },
     {
+      "checkId": "ENTRA-SSPR-004",
+      "name": "Two authentication methods required to reset a password",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-21.3",
+        "additionalControlIds": [
+          "IAC-10.8",
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "controlDescription": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-21.3_A01",
+            "text": "personnel or roles to which privileged accounts on the system are to be restricted are defined."
+          },
+          {
+            "aoId": "IAC-21.3_A02",
+            "text": "privileged accounts on the system are restricted to <A.03.01.06.ODP[01]: personnel or roles>."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "4.7;5.2;5.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.5;IA.L2-3.5.8;IA.L2-3.5.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P4;ML2-P4;ML3-P4"
+        },
+        "fedramp": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(3)(i);164.312(a)(1)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "iso-27017": {
+          "controlId": "9.1.1;9.1.2;9.2.1;9.2.2;9.2.3;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1025;T1036;T1036.003;T1036.005;T1040;T1041;T1047;T1048;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1087.004;T1091;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.006;T1098.007;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1112;T1114;T1114.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1189;T1190;T1195;T1197;T1199;T1200;T1203;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1218.015;T1222;T1222.001;T1222.002;T1484;T1485;T1485.001;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546;T1546.003;T1546.004;T1546.011;T1546.013;T1546.016;T1547.003;T1547.004;T1547.006;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1548.005;T1548.006;T1550;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1552.007;T1553;T1553.003;T1553.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1555.006;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.008;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1559;T1559.001;T1559.002;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1562.012;T1563;T1563.001;T1563.002;T1566.003;T1567;T1569;T1569.001;T1569.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.011;T1574.012;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1578.005;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1606;T1606.001;T1606.002;T1609;T1610;T1611;T1612;T1613;T1619;T1621;T1647;T1648;T1649;T1651;T1654;T1657"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.5;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01);IA-05(05);SA-08(14)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-05;PR.DS-10",
+          "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-in-use are protected"
+        },
+        "pci-dss": {
+          "controlId": "1.3;2.2.2;2.3.1;3.4;3.4.2;6.5.2;7.1;7.2;7.2.1;7.2.2;7.2.3;7.2.6;7.3;7.3.1;7.3.2;7.3.3;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.6;8.6.1;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF12;CC6.1-POF13;CC6.1-POF7",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.4.2",
+          "title": "Ensure that 2 methods are required for password reset",
+          "profiles": [
+            "E3-L2",
+            "E5-L2"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Manual",
+          "defaultValue": "By default, the `Number of methods required to reset` is `1`.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "6.3"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "16.3"
+              ],
+              "applicableIGs": [
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-registration-mfa-sspr-combined"
+            },
+            {
+              "url": "https://support.microsoft.com/en-us/account-billing/reset-your-work-or-school-password-using-security-info-23dde81f-08bb-4776-ba72-e6b72b9dda9e"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "An attacker who controls a single registered method can reset the user's password.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Authentication methods > Number of methods required to reset = 2",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Authentication methods",
+            "Number of methods required to reset = 2"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "impact": "An attacker who controls a single registered method can reset the user's password.",
+      "rationale": "Requiring two methods for a reset means one compromised method (for example a SIM-swapped phone) is not enough to take over an account.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-005",
+      "name": "Users must register and periodically re-confirm SSPR methods",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-21.3",
+        "additionalControlIds": [
+          "IAC-10.8",
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "controlDescription": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-21.3_A01",
+            "text": "personnel or roles to which privileged accounts on the system are to be restricted are defined."
+          },
+          {
+            "aoId": "IAC-21.3_A02",
+            "text": "privileged accounts on the system are restricted to <A.03.01.06.ODP[01]: personnel or roles>."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "4.7;5.2;5.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.5;IA.L2-3.5.8;IA.L2-3.5.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P4;ML2-P4;ML3-P4"
+        },
+        "fedramp": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(3)(i);164.312(a)(1)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "iso-27017": {
+          "controlId": "9.1.1;9.1.2;9.2.1;9.2.2;9.2.3;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1025;T1036;T1036.003;T1036.005;T1040;T1041;T1047;T1048;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1087.004;T1091;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.006;T1098.007;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1112;T1114;T1114.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1189;T1190;T1195;T1197;T1199;T1200;T1203;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1218.015;T1222;T1222.001;T1222.002;T1484;T1485;T1485.001;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546;T1546.003;T1546.004;T1546.011;T1546.013;T1546.016;T1547.003;T1547.004;T1547.006;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1548.005;T1548.006;T1550;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1552.007;T1553;T1553.003;T1553.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1555.006;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.008;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1559;T1559.001;T1559.002;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1562.012;T1563;T1563.001;T1563.002;T1566.003;T1567;T1569;T1569.001;T1569.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.011;T1574.012;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1578.005;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1606;T1606.001;T1606.002;T1609;T1610;T1611;T1612;T1613;T1619;T1621;T1647;T1648;T1649;T1651;T1654;T1657"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.5;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01);IA-05(05);SA-08(14)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-05;PR.DS-10",
+          "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-in-use are protected"
+        },
+        "pci-dss": {
+          "controlId": "1.3;2.2.2;2.3.1;3.4;3.4.2;6.5.2;7.1;7.2;7.2.1;7.2.2;7.2.3;7.2.6;7.3;7.3.1;7.3.2;7.3.3;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.6;8.6.1;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF12;CC6.1-POF13;CC6.1-POF7",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.4.3",
+          "title": "Ensure SSPR registration and authentication re-confirmation are required",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Manual",
+          "defaultValue": "'- `Require users to register when signing in?`: `Yes`\n- `Number of days before users are asked to re-confirm their authentication information`: `180`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "5.1"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks#registration"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Out-of-date recovery methods can block legitimate resets or let someone who now owns an old number or mailbox reset the password.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Registration > Require users to register when signing in = Yes; Number of days before users are asked to re-confirm = 180 or less",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Registration",
+            "Require users to register when signing in = Yes; Number of days before users are asked to re-confirm = 180 or less"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "impact": "Out-of-date recovery methods can block legitimate resets or let someone who now owns an old number or mailbox reset the password.",
+      "rationale": "Registration at sign-in and periodic re-confirmation keep recovery methods current, so stale phone numbers or mailboxes cannot be used for a reset.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-006",
+      "name": "Users notified when their password is reset",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-21.3",
+        "additionalControlIds": [
+          "IAC-10.8",
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "controlDescription": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-21.3_A01",
+            "text": "personnel or roles to which privileged accounts on the system are to be restricted are defined."
+          },
+          {
+            "aoId": "IAC-21.3_A02",
+            "text": "privileged accounts on the system are restricted to <A.03.01.06.ODP[01]: personnel or roles>."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "4.7;5.2;5.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.5;IA.L2-3.5.8;IA.L2-3.5.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P4;ML2-P4;ML3-P4"
+        },
+        "fedramp": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(3)(i);164.312(a)(1)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "iso-27017": {
+          "controlId": "9.1.1;9.1.2;9.2.1;9.2.2;9.2.3;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1025;T1036;T1036.003;T1036.005;T1040;T1041;T1047;T1048;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1087.004;T1091;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.006;T1098.007;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1112;T1114;T1114.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1189;T1190;T1195;T1197;T1199;T1200;T1203;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1218.015;T1222;T1222.001;T1222.002;T1484;T1485;T1485.001;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546;T1546.003;T1546.004;T1546.011;T1546.013;T1546.016;T1547.003;T1547.004;T1547.006;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1548.005;T1548.006;T1550;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1552.007;T1553;T1553.003;T1553.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1555.006;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.008;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1559;T1559.001;T1559.002;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1562.012;T1563;T1563.001;T1563.002;T1566.003;T1567;T1569;T1569.001;T1569.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.011;T1574.012;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1578.005;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1606;T1606.001;T1606.002;T1609;T1610;T1611;T1612;T1613;T1619;T1621;T1647;T1648;T1649;T1651;T1654;T1657"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.5;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01);IA-05(05);SA-08(14)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-05;PR.DS-10",
+          "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-in-use are protected"
+        },
+        "pci-dss": {
+          "controlId": "1.3;2.2.2;2.3.1;3.4;3.4.2;6.5.2;7.1;7.2;7.2.1;7.2.2;7.2.3;7.2.6;7.3;7.3.1;7.3.2;7.3.3;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.6;8.6.1;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF12;CC6.1-POF13;CC6.1-POF7",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.4.4",
+          "title": "Ensure that users are notified on password resets",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Manual",
+          "defaultValue": "`Yes`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "0.0"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr#set-up-notifications-and-customizations"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks#notifications"
+            },
+            {
+              "url": "https://support.microsoft.com/en-us/account-billing/reset-your-work-or-school-password-using-security-info-23dde81f-08bb-4776-ba72-e6b72b9dda9e"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "A user whose password was reset by someone else may not notice until the account has been misused.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify users on password resets = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Notifications",
+            "Notify users on password resets = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "impact": "A user whose password was reset by someone else may not notice until the account has been misused.",
+      "rationale": "A reset notification tells the user straight away when their password changes, so an unauthorised reset is noticed quickly.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-007",
+      "name": "All admins notified when another admin resets their password",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-21.3",
+        "additionalControlIds": [
+          "IAC-10.8",
+          "IAC-10"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "controlDescription": "Does the organization restrict the assignment of privileged accounts to management-approved personnel and/or roles?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-21.3_A01",
+            "text": "personnel or roles to which privileged accounts on the system are to be restricted are defined."
+          },
+          {
+            "aoId": "IAC-21.3_A02",
+            "text": "privileged accounts on the system are restricted to <A.03.01.06.ODP[01]: personnel or roles>."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "4.7;5.2;5.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.5;IA.L2-3.5.8;IA.L2-3.5.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P4;ML2-P4;ML3-P4"
+        },
+        "fedramp": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(3)(i);164.312(a)(1)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "iso-27017": {
+          "controlId": "9.1.1;9.1.2;9.2.1;9.2.2;9.2.3;9.2.4;9.4.3"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1025;T1036;T1036.003;T1036.005;T1040;T1041;T1047;T1048;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1087.004;T1091;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.006;T1098.007;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1112;T1114;T1114.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1189;T1190;T1195;T1197;T1199;T1200;T1203;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1218.015;T1222;T1222.001;T1222.002;T1484;T1485;T1485.001;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546;T1546.003;T1546.004;T1546.011;T1546.013;T1546.016;T1547.003;T1547.004;T1547.006;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1548.005;T1548.006;T1550;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.004;T1552.006;T1552.007;T1553;T1553.003;T1553.006;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1555.006;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.008;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1558.005;T1559;T1559.001;T1559.002;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1562.012;T1563;T1563.001;T1563.002;T1566.003;T1567;T1569;T1569.001;T1569.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.011;T1574.012;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1578.005;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1606;T1606.001;T1606.002;T1609;T1610;T1611;T1612;T1613;T1619;T1621;T1647;T1648;T1649;T1651;T1654;T1657"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.5;3.5.8;3.5.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-06;AC-06(05);IA-05;IA-05(01);IA-05(05);SA-08(14)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-05;PR.DS-10",
+          "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-in-use are protected"
+        },
+        "pci-dss": {
+          "controlId": "1.3;2.2.2;2.3.1;3.4;3.4.2;6.5.2;7.1;7.2;7.2.1;7.2.2;7.2.3;7.2.6;7.3;7.3.1;7.3.2;7.3.3;8.2.4;8.3;8.3.1;8.3.10.1;8.3.11;8.3.3;8.3.5;8.3.7;8.3.9;8.6;8.6.1;8.6.3"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF12;CC6.1-POF13;CC6.1-POF7",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.17;5.18;8.12;8.2;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.4.5",
+          "title": "Ensure all admins are notified when other admins reset their password",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Manual",
+          "defaultValue": "`No`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "0.0"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks#notifications"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr#set-up-notifications-and-customizations"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "A privileged account reset by an attacker can go unnoticed by the rest of the admin team.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify all admins when other admins reset their password = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Notifications",
+            "Notify all admins when other admins reset their password = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "impact": "A privileged account reset by an attacker can go unnoticed by the rest of the admin team.",
+      "rationale": "Notifying all administrators of an admin password reset gives quick visibility of possible takeover of a privileged account.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
       "checkId": "ENTRA-GUEST-002",
       "name": "Ensure guest user invitations are limited to the Guest Inviter role",
       "category": "GUEST",
@@ -44905,6 +47225,244 @@
       ]
     },
     {
+      "checkId": "ENTRA-PASSWORD-006",
+      "name": "Ensure smart lockout duration is at least 60 seconds",
+      "category": "PASSWORD",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-22",
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization enforce a limit for consecutive invalid login attempts by a user during an organization-defined time period and automatically locks the account when the maximum number of unsuccessful attempts is exceeded?",
+        "controlDescription": "Does the organization enforce a limit for consecutive invalid login attempts by a user during an organization-defined time period and automatically locks the account when the maximum number of unsuccessful attempts is exceeded?",
+        "relativeWeighting": 9,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-22_A01",
+            "text": "the means of limiting unsuccessful logon attempts is defined."
+          },
+          {
+            "aoId": "IAC-22_A02",
+            "text": "the defined means of limiting unsuccessful logon attempts is implemented."
+          },
+          {
+            "aoId": "IAC-22_A03",
+            "text": "the number of consecutive invalid logon attempts by a user allowed during a time period is defined."
+          },
+          {
+            "aoId": "IAC-22_A04",
+            "text": "<A.03.01.08.ODP[03]: SELECTED PARAMETER VALUES> when the maximum number of unsuccessful attempts is exceeded."
+          },
+          {
+            "aoId": "IAC-22_A05",
+            "text": "the time period to which the number of consecutive invalid logon attempts by a user is limited is defined."
+          },
+          {
+            "aoId": "IAC-22_A06",
+            "text": "the time period for an account or node to be locked is defined (if selected)."
+          },
+          {
+            "aoId": "IAC-22_A07",
+            "text": "delay algorithm for the next logon prompt is defined."
+          },
+          {
+            "aoId": "IAC-22_A08",
+            "text": "other action to be taken when the maximum number of unsuccessful attempts is exceeded is defined."
+          },
+          {
+            "aoId": "IAC-22_A09",
+            "text": "a limit of <A.03.01.08.ODP[01]: number> consecutive invalid logon attempts by a user during <A.03.01.08.ODP[02]: time period> is enforced."
+          },
+          {
+            "aoId": "IAC-22_A10",
+            "text": "one or more of the following PARAMETER VALUES are selected: {the account or node is locked automatically for <A.03.01.08.ODP[04]: time period>; the account or node is locked automatically until released by an administrator; the next logon prompt is delayed automatically; the system administrator is notified automatically; other action is taken automatically}."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "4.1"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.8",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "AC-07"
+        },
+        "iso-27001": {
+          "controlId": "8.1"
+        },
+        "iso-27017": {
+          "controlId": "6.2.1"
+        },
+        "mitre-attack": {
+          "controlId": "T1021;T1021.001;T1021.004;T1078.002;T1078.004;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1133;T1530;T1556;T1556.001;T1556.003;T1556.004"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.8"
+        },
+        "nist-800-53": {
+          "controlId": "AC-07",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High"
+          ]
+        },
+        "pci-dss": {
+          "controlId": "8.3.4"
+        },
+        "iso-27002": {
+          "controlId": "8.1"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.3.9",
+          "title": "Ensure that Account 'Lockout duration in seconds' is at least 60 seconds",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "By default, Lockout duration in seconds is set to `60`.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "0.0"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout#manage-microsoft-entra-smart-lockout-values"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/group-list-settings?view=graph-rest-1.0"
+            }
+          ]
+        },
+        "soc2": {
+          "controlId": "CC6.1",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures",
+          "source": "manual-override"
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-01",
+          "title": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
+          "source": "manual-override"
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "A very short lockout lets an attacker keep guessing passwords with little delay.",
+        "scfWeighting": 9
+      },
+      "effort": {
+        "complexity": 2,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Protection > Authentication methods > Password protection > Lockout duration in seconds >= 60",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Protection",
+            "Authentication methods",
+            "Password protection",
+            "Lockout duration in seconds",
+            "= 60"
+          ]
+        },
+        "notes": "Reads LockoutDurationInSeconds from the Password Rule Settings directory setting; an absent value means the 60-second default."
+      },
+      "impact": "A very short lockout lets an attacker keep guessing passwords with little delay.",
+      "rationale": "A lockout of at least a minute slows online password guessing enough to make spray and brute-force attacks impractical.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout",
+          "title": "Microsoft Learn — Protect user accounts from attacks with smart lockout"
+        }
+      ],
+      "tags": [
+        "entra-id",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
       "checkId": "SPO-SESSION-001",
       "name": "Ensure 'Idle session timeout' is set to '3 hours (or less)' for unmanaged devices",
       "category": "SESSION",
@@ -45682,6 +48240,241 @@
         {
           "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime",
           "title": "Microsoft Learn — Configure authentication session management with Conditional Access"
+        }
+      ],
+      "tags": [
+        "conditional-access",
+        "identification-authentication",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "CA-SIGNIN-FREQ-002",
+      "name": "Ensure periodic reauthentication (sign-in frequency) is required for all users",
+      "category": "SIGNIN-FREQ",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "IAC-25",
+        "additionalControlIds": [
+          "IAC-24"
+        ],
+        "domain": "Identification & Authentication",
+        "controlName": "Does the organization use automated mechanisms to log out users, both locally on the network and for remote sessions, at the end of the session or after an organization-defined period of inactivity?",
+        "controlDescription": "Does the organization use automated mechanisms to log out users, both locally on the network and for remote sessions, at the end of the session or after an organization-defined period of inactivity?",
+        "relativeWeighting": 9,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "IAC-25_A01",
+            "text": "conditions requiring a user session to terminate are defined."
+          },
+          {
+            "aoId": "IAC-25_A02",
+            "text": "conditions or trigger events that require session disconnect are defined."
+          },
+          {
+            "aoId": "IAC-25_A03",
+            "text": "a user session is automatically terminated after any of the defined conditions occur."
+          },
+          {
+            "aoId": "IAC-25_A04",
+            "text": "the time period of expected inactivity requiring users to log out of the system is defined."
+          },
+          {
+            "aoId": "IAC-25_A05",
+            "text": "circumstances requiring users to log out of the system are defined."
+          },
+          {
+            "aoId": "IAC-25_A06",
+            "text": "users are required to log out of the system after <A.03.01.01.ODP[05]: time period> of expected inactivity or when the following circumstances occur: <A.03.01.01.ODP[06]: circumstances>."
+          },
+          {
+            "aoId": "IAC-25_A07",
+            "text": "session connections are terminated when nonlocal maintenance is completed."
+          },
+          {
+            "aoId": "IAC-25_A08",
+            "text": "a user session is terminated automatically after <A.03.01.11.ODP[01]: conditions or trigger events>."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "4.3"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.10;AC.L2-3.1.11",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "AC-02(05);AC-11;AC-12"
+        },
+        "hipaa": {
+          "controlId": "164.312(a)(2)(iii)"
+        },
+        "mitre-attack": {
+          "controlId": "T1021.001;T1072;T1185;T1505.005;T1563;T1563.002"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.10;3.1.11"
+        },
+        "nist-800-53": {
+          "controlId": "AC-02(05);AC-11;AC-12",
+          "title": "Device Lock; Session Termination",
+          "profiles": [
+            "Moderate",
+            "High"
+          ]
+        },
+        "pci-dss": {
+          "controlId": "8.2.8"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.2.13",
+          "title": "Ensure that periodic reauthentication is required for all users",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "This policy does not exist by default.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "4.3"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime"
+            }
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.AA-05",
+          "title": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+          "source": "manual-override"
+        },
+        "soc2": {
+          "controlId": "CC6.1",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures",
+          "source": "manual-override"
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Without periodic reauthentication, a stolen session can be replayed for as long as its tokens keep refreshing.",
+        "scfWeighting": 9
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > All users > Session > Sign-in frequency",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "All users",
+            "Session",
+            "Sign-in frequency"
+          ]
+        },
+        "notes": "Passes when an enabled policy that includes All users sets sessionControls.signInFrequency."
+      },
+      "impact": "Without periodic reauthentication, a stolen session can be replayed for as long as its tokens keep refreshing.",
+      "rationale": "A sign-in frequency on an All-users policy limits how long a stolen session or refresh token stays usable before the user must authenticate again.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-session-lifetime",
+          "title": "Microsoft Learn — Configure adaptive session lifetime policies"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
         }
       ],
       "tags": [
@@ -87590,6 +90383,543 @@
       ]
     },
     {
+      "checkId": "CA-AUTHTRANSFER-001",
+      "name": "Ensure authentication transfer is blocked",
+      "category": "AUTHTRANSFER",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "CFG-03",
+        "domain": "Configuration Management",
+        "controlName": "Does the organization configure systems to provide only essential capabilities by specifically prohibiting or restricting the use of ports, protocols, and/or services?",
+        "controlDescription": "Does the organization configure systems to provide only essential capabilities by specifically prohibiting or restricting the use of ports, protocols, and/or services?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "CFG-03_A01",
+            "text": "configuration settings for the system that reflect the most restrictive mode consistent with operational requirements are defined (e.g., principle of least functionality)."
+          },
+          {
+            "aoId": "CFG-03_A02",
+            "text": "systems are configured to provide only the defined essential capabilities, where unnecessary or nonsecure functions, ports, protocols, connections, and services are disabled or removed."
+          },
+          {
+            "aoId": "CFG-03_A03",
+            "text": "functions to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A04",
+            "text": "ports to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A05",
+            "text": "protocols to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A06",
+            "text": "software to be prohibited or restricted is defined."
+          },
+          {
+            "aoId": "CFG-03_A07",
+            "text": "services to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A08",
+            "text": "the use of organization-defined functions is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A09",
+            "text": "the use of organization-defined ports is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A10",
+            "text": "the use of organization-defined protocols is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A11",
+            "text": "the use of organization-defined software is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A12",
+            "text": "the use of organization-defined services is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A13",
+            "text": "configuration settings for the system reflect the most restrictive mode consistent with operational requirements are defined."
+          },
+          {
+            "aoId": "CFG-03_A14",
+            "text": "unnecessary or nonsecure functions, ports, protocols, connections, and services are disabled or removed."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "4.0;4.6;4.8"
+        },
+        "cmmc": {
+          "controlId": "CM.L2-3.4.6",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "CM-07"
+        },
+        "iso-27001": {
+          "controlId": "8.12;8.3;8.9"
+        },
+        "iso-27017": {
+          "controlId": "9.4.1"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.005;T1008;T1011;T1011.001;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.005;T1021.006;T1021.008;T1027;T1036;T1036.005;T1036.007;T1036.008;T1037;T1037.001;T1040;T1046;T1047;T1048;T1048.001;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.005;T1059;T1059.005;T1059.007;T1059.009;T1059.010;T1068;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1072;T1078;T1078.004;T1080;T1087;T1087.001;T1087.002;T1090;T1090.001;T1090.002;T1090.003;T1092;T1095;T1098;T1098.001;T1098.004;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1106;T1112;T1127;T1127.002;T1129;T1133;T1135;T1136;T1136.002;T1136.003;T1176;T1187;T1190;T1195;T1195.001;T1195.002;T1197;T1199;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1210;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1216;T1216.001;T1216.002;T1218;T1218.001;T1218.002;T1218.003;T1218.004;T1218.005;T1218.007;T1218.008;T1218.009;T1218.012;T1218.013;T1218.014;T1218.015;T1219;T1220;T1221;T1482;T1484;T1489;T1490;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505.004;T1525;T1530;T1537;T1542.004;T1542.005;T1543;T1546.002;T1546.006;T1546.008;T1546.009;T1546.010;T1547.004;T1547.006;T1547.007;T1547.009;T1548;T1548.001;T1548.003;T1548.004;T1548.006;T1552;T1552.003;T1552.005;T1552.007;T1553;T1553.001;T1553.003;T1553.004;T1553.005;T1553.006;T1555.004;T1555.006;T1556;T1556.002;T1556.008;T1556.009;T1557;T1557.001;T1557.002;T1557.003;T1559;T1559.002;T1559.003;T1562;T1562.001;T1562.002;T1562.003;T1562.004;T1562.006;T1562.009;T1562.010;T1563;T1563.001;T1563.002;T1564.002;T1564.003;T1564.006;T1564.008;T1564.009;T1565;T1565.003;T1569;T1569.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.001;T1574.006;T1574.007;T1574.008;T1574.009;T1574.012;T1574.014;T1590.002;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1610;T1611;T1612;T1613;T1622;T1647;T1648;T1653"
+        },
+        "nist-800-171": {
+          "controlId": "3.4.6"
+        },
+        "nist-800-53": {
+          "controlId": "CM-07",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.PS-05",
+          "title": "Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.2.5;1.2.6;1.4;1.4.1;1.4.2;2.2.4"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1-POF7;CC6.7-POF1"
+        },
+        "iso-27002": {
+          "controlId": "8.12;8.3;8.9"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.2.17",
+          "title": "Ensure authentication transfer is blocked",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "This policy does not exist by default.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "4.8"
+              ],
+              "ig2": [
+                "13.5"
+              ],
+              "applicableIGs": [
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows#authentication-transfer-policies"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/zero-trust-protect-identities#authentication-transfer-is-blocked"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-transfer"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "A session on one device can be transferred to another device without a fresh authentication.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > Conditions > Authentication flows > Authentication transfer > Grant > Block access",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "Conditions",
+            "Authentication flows",
+            "Authentication transfer",
+            "Grant",
+            "Block access"
+          ]
+        },
+        "notes": "Passes when an enabled block policy lists authenticationTransfer in conditions.authenticationFlows.transferMethods."
+      },
+      "impact": "A session on one device can be transferred to another device without a fresh authentication.",
+      "rationale": "Authentication transfer moves a signed-in session from a computer to a phone by QR code. Blocking it stops an attacker from using one compromised session to sign in on a second device.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows",
+          "title": "Microsoft Learn — Authentication flows in Conditional Access"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ],
+      "tags": [
+        "conditional-access",
+        "configuration-management",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "EXO-OWA-002",
+      "name": "Ensure adding personal email accounts and calendars is disabled",
+      "category": "OWA",
+      "collector": "ExchangeOnline",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "CFG-03",
+        "additionalControlIds": [
+          "NET-03.5",
+          "NET-17"
+        ],
+        "domain": "Configuration Management",
+        "controlName": "Does the organization configure systems to provide only essential capabilities by specifically prohibiting or restricting the use of ports, protocols, and/or services?",
+        "controlDescription": "Does the organization configure systems to provide only essential capabilities by specifically prohibiting or restricting the use of ports, protocols, and/or services?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "CFG-03_A01",
+            "text": "configuration settings for the system that reflect the most restrictive mode consistent with operational requirements are defined (e.g., principle of least functionality)."
+          },
+          {
+            "aoId": "CFG-03_A02",
+            "text": "systems are configured to provide only the defined essential capabilities, where unnecessary or nonsecure functions, ports, protocols, connections, and services are disabled or removed."
+          },
+          {
+            "aoId": "CFG-03_A03",
+            "text": "functions to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A04",
+            "text": "ports to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A05",
+            "text": "protocols to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A06",
+            "text": "software to be prohibited or restricted is defined."
+          },
+          {
+            "aoId": "CFG-03_A07",
+            "text": "services to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-03_A08",
+            "text": "the use of organization-defined functions is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A09",
+            "text": "the use of organization-defined ports is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A10",
+            "text": "the use of organization-defined protocols is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A11",
+            "text": "the use of organization-defined software is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A12",
+            "text": "the use of organization-defined services is prohibited or restricted."
+          },
+          {
+            "aoId": "CFG-03_A13",
+            "text": "configuration settings for the system reflect the most restrictive mode consistent with operational requirements are defined."
+          },
+          {
+            "aoId": "CFG-03_A14",
+            "text": "unnecessary or nonsecure functions, ports, protocols, connections, and services are disabled or removed."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "13.5;3.13;4.0;4.6;4.8;9.6"
+        },
+        "cmmc": {
+          "controlId": "CM.L2-3.4.6;SC.L1-B.1.X;SC.L1-B.1.X[a];SC.L1-B.1.X[b];SC.L1-B.1.X[c];SC.L1-B.1.X[d];SC.L1-B.1.X[e];SC.L1-B.1.X[f];SC.L1-B.1.X[g];SC.L1-B.1.X[h];SC.L2-3.13.1",
+          "profiles": [
+            "L1",
+            "L2"
+          ]
+        },
+        "fedramp": {
+          "controlId": "CM-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)"
+        },
+        "iso-27001": {
+          "controlId": "8.12;8.2;8.21;8.3;8.9"
+        },
+        "iso-27017": {
+          "controlId": "13.1.1;13.1.2;9.4.1"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.002;T1003.005;T1008;T1011;T1011.001;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.005;T1021.006;T1021.008;T1027;T1029;T1030;T1036;T1036.005;T1036.007;T1036.008;T1037;T1037.001;T1040;T1041;T1046;T1047;T1048;T1048.001;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.005;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1059;T1059.005;T1059.007;T1059.009;T1059.010;T1068;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1071.005;T1072;T1078;T1078.004;T1080;T1087;T1087.001;T1087.002;T1090;T1090.001;T1090.002;T1090.003;T1092;T1095;T1098;T1098.001;T1098.004;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1106;T1112;T1114;T1114.003;T1127;T1127.002;T1129;T1132;T1132.001;T1132.002;T1133;T1135;T1136;T1136.002;T1136.003;T1176;T1187;T1189;T1190;T1195;T1195.001;T1195.002;T1197;T1199;T1203;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1216;T1216.001;T1216.002;T1218;T1218.001;T1218.002;T1218.003;T1218.004;T1218.005;T1218.007;T1218.008;T1218.009;T1218.012;T1218.013;T1218.014;T1218.015;T1219;T1220;T1221;T1482;T1484;T1489;T1490;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505.004;T1525;T1530;T1537;T1542;T1542.004;T1542.005;T1543;T1546.002;T1546.006;T1546.008;T1546.009;T1546.010;T1547.004;T1547.006;T1547.007;T1547.009;T1548;T1548.001;T1548.003;T1548.004;T1548.006;T1552;T1552.001;T1552.003;T1552.004;T1552.005;T1552.007;T1553;T1553.001;T1553.003;T1553.004;T1553.005;T1553.006;T1555.004;T1555.006;T1556;T1556.002;T1556.008;T1556.009;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1559;T1559.001;T1559.002;T1559.003;T1560;T1560.001;T1562;T1562.001;T1562.002;T1562.003;T1562.004;T1562.006;T1562.009;T1562.010;T1563;T1563.001;T1563.002;T1564.002;T1564.003;T1564.006;T1564.008;T1564.009;T1565;T1565.001;T1565.003;T1566;T1566.001;T1566.002;T1566.003;T1567;T1567.001;T1567.002;T1567.003;T1567.004;T1568;T1568.002;T1569;T1569.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.001;T1574.006;T1574.007;T1574.008;T1574.009;T1574.012;T1574.014;T1590.002;T1598;T1598.001;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1610;T1611;T1612;T1613;T1622;T1647;T1648;T1653;T1659"
+        },
+        "nist-800-171": {
+          "controlId": "3.13.1;3.4.6"
+        },
+        "nist-800-53": {
+          "controlId": "CM-07;SC-07;SC-07(09);SC-07(10);SC-07(11);SI-04(18)",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.PS-05",
+          "title": "Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.2.5;1.2.6;1.3.2;1.3.3;1.4;1.4.1;1.4.2;11.5.1;2.2.4;A3.2.6"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF5;CC6.1-POF7;CC6.6;CC6.6-POF1;CC6.6-POF3;CC6.6-POF4;CC6.7-POF1;CC6.8",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures; Restriction of Access to System Boundaries; Prevention and Detection of Unauthorized Software"
+        },
+        "iso-27002": {
+          "controlId": "8.12;8.2;8.21;8.3;8.9"
+        },
+        "cis-m365-v7": {
+          "controlId": "6.3.2",
+          "title": "Ensure the ability to add personal email accounts and calendars is disabled",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 6,
+          "assessmentStatus": "Automated",
+          "defaultValue": "'- `PersonalAccountsEnabled` is `True`.\n- `PersonalAccountCalendarsEnabled` is `True`.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "3.3"
+              ],
+              "ig2": [
+                "4.8"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps#-personalaccountsenabled"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/supported-account-types#prevent-adding-personal-accounts"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/manage/policy-management"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Users can add Gmail, Outlook.com and other personal accounts or calendars beside their work mailbox.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "powershell": {
+          "command": "Set-OwaMailboxPolicy -Identity OwaMailboxPolicy-Default -PersonalAccountsEnabled $false -PersonalAccountCalendarsEnabled $false"
+        },
+        "notes": "Both PersonalAccountsEnabled and PersonalAccountCalendarsEnabled default to true; both must be false to pass."
+      },
+      "impact": "Users can add Gmail, Outlook.com and other personal accounts or calendars beside their work mailbox.",
+      "rationale": "Personal mailboxes and calendars added to Outlook sit next to corporate data, which makes it easy to move corporate content into unmanaged accounts.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/powershell/module/exchange/set-owamailboxpolicy",
+          "title": "Microsoft Learn — Set-OwaMailboxPolicy"
+        }
+      ],
+      "tags": [
+        "configuration-management",
+        "email",
+        "exchange-online"
+      ]
+    },
+    {
       "checkId": "INTUNE-APPCONTROL-001",
       "name": "Ensure application control policies restrict unauthorized software",
       "category": "APPCONTROL",
@@ -90860,6 +94190,269 @@
         "collaboration",
         "continuous-monitoring",
         "teams"
+      ]
+    },
+    {
+      "checkId": "DEFENDER-AIR-001",
+      "name": "Ensure automated investigation and response (AIR) remediation is enabled",
+      "category": "AIR",
+      "collector": "Defender",
+      "hasAutomatedCheck": false,
+      "licensing": {
+        "minimum": "E5"
+      },
+      "scf": {
+        "primaryControlId": "MON-01.4",
+        "additionalControlIds": [
+          "IRO-02"
+        ],
+        "domain": "Continuous Monitoring",
+        "controlName": "Does the organization generate, monitor, correlate and respond to alerts from physical, cybersecurity, data protection and supply chain activities to achieve integrated situational awareness?",
+        "controlDescription": "Does the organization generate, monitor, correlate and respond to alerts from physical, cybersecurity, data protection and supply chain activities to achieve integrated situational awareness?",
+        "relativeWeighting": 7,
+        "csfFunction": "Detect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "MON-01.4_A01",
+            "text": "audit records contain information that establishes what type of event occurred."
+          },
+          {
+            "aoId": "MON-01.4_A02",
+            "text": "audit records for the selected event types and audit record content are generated."
+          },
+          {
+            "aoId": "MON-01.4_A03",
+            "text": "personnel or roles to be alerted when indications of compromise or potential compromise occur is/are defined."
+          },
+          {
+            "aoId": "MON-01.4_A04",
+            "text": "compromise indicators are defined."
+          },
+          {
+            "aoId": "MON-01.4_A05",
+            "text": "personnel or roles are alerted when system-generated compromise indicators occur."
+          },
+          {
+            "aoId": "MON-01.4_A06",
+            "text": "audit records for the selected event types and audit record content specified in 03.03.01 and 03.03.02 are generated."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "13.0;13.6;17.0;17.1;17.3;17.4;17.5;17.6;17.9;2.3;8.0;8.2"
+        },
+        "cmmc": {
+          "controlId": "AU.L2-3.3.3;IR.L2-3.6.1;IR.L2-3.6.2;SI.L2-3.14.6",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML2-P3;ML2-P4;ML2-P5;ML2-P7;ML3-P3;ML3-P4;ML3-P5;ML3-P7"
+        },
+        "fedramp": {
+          "controlId": "AU-01;IR-04;SI-04;SI-04(05)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(1)(i);164.308(a)(1)(ii)(D);164.308(a)(6)(ii);164.312(b);164.412;164.412(a);164.412(b);164.530(f)"
+        },
+        "iso-27001": {
+          "controlId": "5.24;5.25;5.26;6.8;8.15;8.16"
+        },
+        "iso-27017": {
+          "controlId": "12.4.1;16.1.3;16.1.4;16.1.5"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1008;T1011;T1011.001;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.008;T1025;T1027;T1027.002;T1027.007;T1027.008;T1027.009;T1027.010;T1027.011;T1027.012;T1029;T1030;T1036;T1036.001;T1036.003;T1036.005;T1036.007;T1036.008;T1036.010;T1037;T1037.002;T1037.003;T1037.004;T1037.005;T1040;T1041;T1046;T1047;T1048;T1048.001;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.002;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1070.010;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1071.005;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1080;T1087;T1087.001;T1087.002;T1090;T1090.001;T1090.002;T1091;T1092;T1095;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.001;T1114.002;T1114.003;T1119;T1127;T1127.001;T1127.002;T1129;T1132;T1132.001;T1132.002;T1133;T1135;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1176;T1185;T1187;T1189;T1190;T1195;T1195.001;T1197;T1201;T1203;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1205.002;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1216;T1216.001;T1218;T1218.001;T1218.002;T1218.003;T1218.004;T1218.005;T1218.008;T1218.009;T1218.010;T1218.011;T1218.012;T1218.013;T1218.014;T1218.015;T1219;T1220;T1221;T1222;T1222.001;T1222.002;T1484;T1485;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1539;T1542.004;T1542.005;T1543;T1543.002;T1546.002;T1546.003;T1546.004;T1546.006;T1546.008;T1546.013;T1546.014;T1546.016;T1547.002;T1547.003;T1547.004;T1547.005;T1547.006;T1547.007;T1547.008;T1547.009;T1547.012;T1547.013;T1548;T1548.001;T1548.002;T1548.003;T1548.004;T1548.006;T1550.001;T1550.003;T1552;T1552.001;T1552.002;T1552.003;T1552.004;T1552.005;T1552.006;T1552.008;T1553;T1553.001;T1553.003;T1553.004;T1553.005;T1555;T1555.001;T1555.002;T1555.004;T1555.005;T1556;T1556.001;T1556.002;T1556.003;T1556.004;T1556.008;T1556.009;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1558;T1558.002;T1558.003;T1558.004;T1558.005;T1559;T1559.002;T1559.003;T1560;T1560.001;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.003;T1562.004;T1562.006;T1562.010;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.002;T1564.004;T1564.006;T1564.007;T1564.008;T1564.009;T1564.010;T1565;T1565.001;T1565.002;T1565.003;T1566;T1566.001;T1566.002;T1566.003;T1567;T1568;T1568.002;T1569;T1569.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.001;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.013;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1598;T1598.001;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1610;T1611;T1612;T1613;T1622;T1647;T1648;T1651;T1653"
+        },
+        "nis2": {
+          "controlId": "Article 21.2(b);Article 23.1"
+        },
+        "nist-800-171": {
+          "controlId": "3.14.6;3.3.3;3.6.1;3.6.2;NFO - AU-1;NFO - SI-4(5)"
+        },
+        "nist-800-53": {
+          "controlId": "AU-01;IR-04;PM-31;SI-04;SI-04(05)",
+          "title": "Continuous Monitoring Strategy",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "DE.AE;DE.AE-02;DE.AE-03;DE.AE-04;DE.AE-06;DE.AE-08;DE.CM-01;DE.CM-03;DE.CM-06;DE.CM-09;GV.SC-08;PR.PS-04;RC.RP-06;RS;RS.AN;RS.AN-06;RS.CO;RS.CO-02;RS.CO-03;RS.MA;RS.MA-01;RS.MA-02;RS.MA-04;RS.MI;RS.MI-01;RS.MI-02",
+          "title": "Adverse Event Analysis; Potentially adverse events are analyzed to better understand associated activities; Information is correlated from multiple sources; The estimated impact and scope of adverse events are understood; Information on adverse events is provided to authorized staff and tools; Incidents are declared when adverse events meet the defined incident criteria; Networks and network services are monitored to find potentially adverse events; Personnel activity and technology usage are monitored to find potentially adverse events; External service provider activities and services are monitored to find potentially adverse events; Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events; Relevant suppliers and other third parties are included in incident planning, response, and recovery activities; Log records are generated and made available for continuous monitoring; The end of incident recovery is declared based on criteria, and incident-related documentation is completed; Incident Analysis; Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved; Incident Response Reporting and Communication; Internal and external stakeholders are notified of incidents; Information is shared with designated internal and external stakeholders; Incident Management; The incident response plan is executed in coordination with relevant third parties once an incident is declared; Incident reports are triaged and validated; Incidents are escalated or elevated as needed; Incident Mitigation; Incidents are contained; Incidents are eradicated"
+        },
+        "pci-dss": {
+          "controlId": "10.1;10.2;10.4;10.4.1;10.4.1.1;10.4.3;10.7;10.7.1;10.7.2;10.7.3;12.10;12.10.5;A3.3.1;A3.3.1.2;A3.5"
+        },
+        "soc2": {
+          "controlId": "A1.2-POF5;CC2.2-POF10;CC2.2-POF3;CC2.2-POF6;CC2.3-POF8;CC7.2;CC7.2-POF1;CC7.2-POF2;CC7.3;CC7.3-POF1;CC7.3-POF3;CC7.3-POF4;CC7.3-POF5;CC7.3-POF6;CC7.3-POF7;CC7.4;CC7.4-POF1;CC7.4-POF10;CC7.4-POF11;CC7.4-POF12;CC7.4-POF13;CC7.4-POF2;CC7.4-POF3;CC7.4-POF4;CC7.4-POF5;CC7.4-POF6;CC7.4-POF7;CC7.4-POF8;CC7.4-POF9",
+          "title": "Monitoring System Components for Anomalies; Evaluation of Identified Security Events; Response to Identified Security Incidents"
+        },
+        "iso-27002": {
+          "controlId": "5.24;5.25;5.26;6.8;8.15;8.16"
+        },
+        "cis-m365-v7": {
+          "controlId": "2.4.5",
+          "title": "Ensure 'AIR' remediation is enabled",
+          "profiles": [
+            "E5-L1"
+          ],
+          "sectionNumber": 2,
+          "assessmentStatus": "Manual",
+          "defaultValue": "By default automatic remediation for message clusters is disabled.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "9.7"
+              ],
+              "applicableIGs": [
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "7"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/defender-office-365/air-auto-remediation"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/defender-office-365/air-about"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Threats found by automated investigation wait for manual approval, giving attackers more time.",
+        "scfWeighting": 7
+      },
+      "effort": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Defender portal > Settings > Endpoints > Device groups > Automation level = Full - remediate threats automatically",
+          "steps": [
+            "Defender portal",
+            "Settings",
+            "Endpoints",
+            "Device groups",
+            "Automation level = Full - remediate threats automatically"
+          ]
+        },
+        "notes": "The automation level has no Microsoft Graph read API, so the check is manual for tenants with Defender for Office 365 Plan 2."
+      },
+      "impact": "Threats found by automated investigation wait for manual approval, giving attackers more time.",
+      "rationale": "Automated remediation contains threats found by automated investigations in minutes instead of waiting for an analyst to approve each action.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/defender-xdr/m365d-autoir",
+          "title": "Microsoft Learn — Automated investigation and response in Microsoft Defender XDR"
+        }
+      ],
+      "tags": [
+        "continuous-monitoring",
+        "defender",
+        "email"
       ]
     },
     {
@@ -105540,6 +109133,517 @@
         {
           "url": "https://maester.dev/docs/tests/EIDSCA",
           "title": "Maester — MT.1066 CA policy references valid named locations"
+        }
+      ],
+      "tags": [
+        "conditional-access",
+        "identity",
+        "network-security"
+      ]
+    },
+    {
+      "checkId": "CA-NAMEDLOC-003",
+      "name": "Ensure trusted named locations are defined",
+      "category": "NAMEDLOC",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "NET-01.1",
+        "additionalControlIds": [
+          "IAC-06",
+          "NET-04"
+        ],
+        "domain": "Network Security",
+        "controlName": "Does the organization treat all users and devices as potential threats and prevent access to data and resources until the users can be properly authenticated and their access authorized?",
+        "controlDescription": "Does the organization treat all users and devices as potential threats and prevent access to data and resources until the users can be properly authenticated and their access authorized?",
+        "relativeWeighting": 8,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "NET-01.1_A01",
+            "text": "all users are treated as potential threats and prevent access to data and resources until the user can be properly authenticated and their access authorized."
+          },
+          {
+            "aoId": "NET-01.1_A02",
+            "text": "all devices are treated as potential threats and prevent access to data and resources until the device can be properly authenticated and its access authorized."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "12.0;12.1;12.2;12.3;12.6;13.4;13.5;3.3;4.6;6.3;6.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.3;AC.L3-3.1.3E;IA.L2-3.5.3;MA.L2-3.7.5;SC.L1-B.1.X;SC.L2-3.13.1",
+          "profiles": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P3;ML2-P3;ML3-P3"
+        },
+        "fedramp": {
+          "controlId": "AC-04;IA-02(01);IA-02(02);SC-01"
+        },
+        "hipaa": {
+          "controlId": "164.312(e)(1);164.312(e)(2)(i)"
+        },
+        "iso-27001": {
+          "controlId": "5.14;8.12;8.2;8.21;8.3"
+        },
+        "iso-27017": {
+          "controlId": "13.1.1;13.1.2;13.2.1;9.4.1"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.005;T1003.006;T1008;T1020.001;T1021.001;T1021.002;T1021.003;T1021.005;T1021.006;T1029;T1030;T1041;T1046;T1048;T1048.001;T1048.002;T1048.003;T1068;T1070.008;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1071.005;T1072;T1090;T1090.001;T1090.002;T1090.003;T1095;T1098;T1098.001;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1114;T1114.001;T1114.002;T1114.003;T1132;T1132.001;T1132.002;T1133;T1134.005;T1136;T1136.002;T1136.003;T1187;T1189;T1190;T1197;T1199;T1203;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1205.002;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1218;T1218.012;T1219;T1482;T1484;T1489;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505.004;T1528;T1530;T1537;T1547.003;T1552;T1552.001;T1552.005;T1552.007;T1552.008;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1559;T1559.001;T1559.002;T1563;T1563.002;T1564.008;T1565;T1565.003;T1566;T1566.001;T1566.002;T1566.003;T1567;T1567.001;T1567.002;T1567.003;T1567.004;T1568;T1568.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1590.002;T1598;T1598.001;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1611;T1622;T1654;T1659"
+        },
+        "nis2": {
+          "controlId": "Article 21.2(e);Article 21.2(j);Article 21.5"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.3;3.13.1;3.5.3;3.7.5;NFO - SC-1"
+        },
+        "nist-800-53": {
+          "controlId": "AC-04;IA-02(01);IA-02(02);SC-01",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.IR-01",
+          "title": "Networks and environments are protected from unauthorized logical access and usage"
+        },
+        "pci-dss": {
+          "controlId": "1.1;1.2;1.3;1.3.1;1.3.2;1.4.2;1.4.3;11.2.1;8.2.3;8.4;8.4.2;8.4.3;8.5.1"
+        },
+        "soc2": {
+          "controlId": "CC6.1;CC6.1-POF5;CC6.1-POF6;CC6.6;CC6.6-POF1;CC6.6-POF2;CC6.6-POF3;CC6.6-POF4",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures; Restriction of Access to System Boundaries"
+        },
+        "iso-27002": {
+          "controlId": "5.14;8.12;8.2;8.21;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.2.14",
+          "title": "Ensure trusted 'named locations' are defined",
+          "profiles": [
+            "E3-L2",
+            "E5-L2"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "Named locations are not configured by default.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "6.7"
+              ],
+              "ig2": [
+                "12.2"
+              ],
+              "ig3": [
+                "13.5"
+              ],
+              "applicableIGs": [
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/id-protection/concept-risk-detection-types#locations"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy?view=graph-rest-1.0"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Without trusted locations, location-based policies and risk signals have no baseline of known corporate networks.",
+        "scfWeighting": 8
+      },
+      "effort": {
+        "complexity": 2,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > Named locations > Mark as trusted location",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "Named locations",
+            "Mark as trusted location"
+          ]
+        },
+        "notes": "Passes when at least one named location has isTrusted = true. Prefer compliant network or country locations over spoofable IP ranges (see CA-NAMEDLOC-001)."
+      },
+      "impact": "Without trusted locations, location-based policies and risk signals have no baseline of known corporate networks.",
+      "rationale": "Trusted named locations give Conditional Access and Identity Protection a known-good network baseline, which lowers false risk detections and lets location conditions be used deliberately.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network",
+          "title": "Microsoft Learn — Network assignment in Conditional Access"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
+        }
+      ],
+      "tags": [
+        "conditional-access",
+        "identity",
+        "network-security"
+      ]
+    },
+    {
+      "checkId": "CA-GEOBLOCK-001",
+      "name": "Ensure exclusionary geographic access controls are used",
+      "category": "GEOBLOCK",
+      "collector": "CAEvaluator",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "NET-01.1",
+        "additionalControlIds": [
+          "IAC-06",
+          "NET-04"
+        ],
+        "domain": "Network Security",
+        "controlName": "Does the organization treat all users and devices as potential threats and prevent access to data and resources until the users can be properly authenticated and their access authorized?",
+        "controlDescription": "Does the organization treat all users and devices as potential threats and prevent access to data and resources until the users can be properly authenticated and their access authorized?",
+        "relativeWeighting": 8,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "NET-01.1_A01",
+            "text": "all users are treated as potential threats and prevent access to data and resources until the user can be properly authenticated and their access authorized."
+          },
+          {
+            "aoId": "NET-01.1_A02",
+            "text": "all devices are treated as potential threats and prevent access to data and resources until the device can be properly authenticated and its access authorized."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "12.0;12.1;12.2;12.3;12.6;13.4;13.5;3.3;4.6;6.3;6.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.3;AC.L3-3.1.3E;IA.L2-3.5.3;MA.L2-3.7.5;SC.L1-B.1.X;SC.L2-3.13.1",
+          "profiles": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P3;ML2-P3;ML3-P3"
+        },
+        "fedramp": {
+          "controlId": "AC-04;IA-02(01);IA-02(02);SC-01"
+        },
+        "hipaa": {
+          "controlId": "164.312(e)(1);164.312(e)(2)(i)"
+        },
+        "iso-27001": {
+          "controlId": "5.14;8.12;8.2;8.21;8.3"
+        },
+        "iso-27017": {
+          "controlId": "13.1.1;13.1.2;13.2.1;9.4.1"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.005;T1003.006;T1008;T1020.001;T1021.001;T1021.002;T1021.003;T1021.005;T1021.006;T1029;T1030;T1041;T1046;T1048;T1048.001;T1048.002;T1048.003;T1068;T1070.008;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1071.005;T1072;T1090;T1090.001;T1090.002;T1090.003;T1095;T1098;T1098.001;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1114;T1114.001;T1114.002;T1114.003;T1132;T1132.001;T1132.002;T1133;T1134.005;T1136;T1136.002;T1136.003;T1187;T1189;T1190;T1197;T1199;T1203;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1205.002;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1218;T1218.012;T1219;T1482;T1484;T1489;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505.004;T1528;T1530;T1537;T1547.003;T1552;T1552.001;T1552.005;T1552.007;T1552.008;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1559;T1559.001;T1559.002;T1563;T1563.002;T1564.008;T1565;T1565.003;T1566;T1566.001;T1566.002;T1566.003;T1567;T1567.001;T1567.002;T1567.003;T1567.004;T1568;T1568.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1590.002;T1598;T1598.001;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1611;T1622;T1654;T1659"
+        },
+        "nis2": {
+          "controlId": "Article 21.2(e);Article 21.2(j);Article 21.5"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.3;3.13.1;3.5.3;3.7.5;NFO - SC-1"
+        },
+        "nist-800-53": {
+          "controlId": "AC-04;IA-02(01);IA-02(02);SC-01",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.IR-01",
+          "title": "Networks and environments are protected from unauthorized logical access and usage"
+        },
+        "pci-dss": {
+          "controlId": "1.1;1.2;1.3;1.3.1;1.3.2;1.4.2;1.4.3;11.2.1;8.2.3;8.4;8.4.2;8.4.3;8.5.1"
+        },
+        "soc2": {
+          "controlId": "CC6.1;CC6.1-POF5;CC6.1-POF6;CC6.6;CC6.6-POF1;CC6.6-POF2;CC6.6-POF3;CC6.6-POF4",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures; Restriction of Access to System Boundaries"
+        },
+        "iso-27002": {
+          "controlId": "5.14;8.12;8.2;8.21;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.2.2.15",
+          "title": "Ensure exclusionary geographic access controls are utilized",
+          "profiles": [
+            "E3-L2",
+            "E5-L2"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "This policy does not exist by default.",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "6.7"
+              ],
+              "applicableIGs": [
+                "IG2",
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "12.1"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-by-location"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Sign-ins from any country are evaluated the same way, so attacks from regions the organisation never operates in are not filtered out.",
+        "scfWeighting": 8
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Entra admin center > Protection > Conditional Access > New policy > Conditions > Locations (countries) > Grant > Block access",
+          "steps": [
+            "Entra admin center",
+            "Protection",
+            "Conditional Access",
+            "New policy",
+            "Conditions",
+            "Locations (countries)",
+            "Grant",
+            "Block access"
+          ]
+        },
+        "notes": "Passes when an enabled block policy references a countryNamedLocation in its include or exclude locations."
+      },
+      "impact": "Sign-ins from any country are evaluated the same way, so attacks from regions the organisation never operates in are not filtered out.",
+      "rationale": "Blocking sign-in from countries the organisation does not operate in removes a large share of password spray and credential stuffing attempts before MFA is even reached.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-by-location",
+          "title": "Microsoft Learn — Block access by location"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "title": "Microsoft Learn — What is Conditional Access?"
         }
       ],
       "tags": [
@@ -122211,6 +126315,741 @@
         {
           "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
           "title": "Microsoft Learn — Configure how users consent to applications"
+        }
+      ],
+      "tags": [
+        "endpoint-security",
+        "entra-id",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-GROUP-007",
+      "name": "Ensure user access to groups features in My Groups is restricted",
+      "category": "GROUP",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "END-03.2",
+        "additionalControlIds": [
+          "IAC-21.5",
+          "CHG-04"
+        ],
+        "domain": "Endpoint Security",
+        "controlName": "Does the organization define, document, approve and enforce access restrictions associated with changes to Technology Assets, Applications and/or Services (TAAS)?",
+        "controlDescription": "Does the organization define, document, approve and enforce access restrictions associated with changes to Technology Assets, Applications and/or Services (TAAS)?",
+        "relativeWeighting": 8,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "END-03.2_A01",
+            "text": "physical access restrictions associated with changes to the system are defined and documented."
+          },
+          {
+            "aoId": "END-03.2_A02",
+            "text": "physical access restrictions associated with changes to the system are approved."
+          },
+          {
+            "aoId": "END-03.2_A03",
+            "text": "physical access restrictions associated with changes to the system are enforced."
+          },
+          {
+            "aoId": "END-03.2_A04",
+            "text": "logical access restrictions associated with changes to the system are defined and documented."
+          },
+          {
+            "aoId": "END-03.2_A05",
+            "text": "logical access restrictions associated with changes to the system are approved."
+          },
+          {
+            "aoId": "END-03.2_A06",
+            "text": "logical access restrictions associated with changes to the system are enforced."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "5.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.5;AC.L2-3.1.7;CM.L2-3.4.5;CM.L2-3.4.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P4;ML2-P4;ML3-P4"
+        },
+        "fedramp": {
+          "controlId": "AC-06;AC-06(10);CM-05;CM-11;CM-11(02)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(3)(i);164.312(a)(1)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.18;8.12;8.19;8.3"
+        },
+        "iso-27017": {
+          "controlId": "12.5.1;12.6.2;9.1.1;9.1.2;9.2.1;9.2.2"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1025;T1036;T1036.003;T1036.005;T1041;T1047;T1048;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1087.004;T1091;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.006;T1098.007;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1112;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1189;T1190;T1195;T1195.001;T1195.003;T1197;T1199;T1200;T1203;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1218.015;T1222;T1222.001;T1222.002;T1484;T1485;T1485.001;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546;T1546.003;T1546.004;T1546.011;T1546.013;T1546.016;T1547.003;T1547.004;T1547.006;T1547.007;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1548.005;T1548.006;T1550;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.006;T1552.007;T1553;T1553.003;T1553.006;T1554;T1555;T1555.002;T1555.006;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.008;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.005;T1559;T1559.001;T1559.002;T1559.003;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.008;T1566.003;T1567;T1569;T1569.001;T1569.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.011;T1574.012;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1578.005;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1606;T1606.001;T1606.002;T1609;T1610;T1611;T1612;T1613;T1619;T1621;T1647;T1648;T1651;T1654;T1657"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.5;3.1.7;3.4.5;3.4.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-06;AC-06(10);CM-05;CM-11;CM-11(02);SA-08(14)",
+          "title": "User-installed Software",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "ID.RA-07;PR.AA-05;PR.DS-10;PR.PS-05",
+          "title": "Changes and exceptions are managed, assessed for risk impact, recorded, and tracked; Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-in-use are protected; Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.2.8;1.3;3.4;3.4.2;7.1;7.2;7.2.1;7.2.2;7.2.6;7.3;7.3.1;7.3.2;7.3.3;8.6;8.6.1"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF12;CC6.1-POF13;CC6.1-POF7;CC6.8-POF1;CC8.1-POF2;CC8.1-POF9",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.18;8.12;8.19;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.1.3.2",
+          "title": "Ensure that 'Restrict user ability to access groups features in My Groups' is set to 'Yes'",
+          "profiles": [
+            "E3-L2",
+            "E5-L2"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Manual",
+          "defaultValue": "`No`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "6.8"
+              ],
+              "applicableIGs": [
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "14.6"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Users can browse groups and their members and manage group settings through My Groups.",
+        "scfWeighting": 8
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Groups > General > Restrict user ability to access groups features in My Groups = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Groups",
+            "General",
+            "Restrict user ability to access groups features in My Groups = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this setting, so the check is manual."
+      },
+      "impact": "Users can browse groups and their members and manage group settings through My Groups.",
+      "rationale": "Restricting My Groups stops ordinary users from browsing and managing groups through the self-service portal, which narrows group sprawl and discovery of group membership.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+          "title": "Microsoft Learn — Set up self-service group management"
+        }
+      ],
+      "tags": [
+        "endpoint-security",
+        "entra-id",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-GROUP-008",
+      "name": "Ensure owners cannot manage group membership requests in My Groups",
+      "category": "GROUP",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "END-03.2",
+        "additionalControlIds": [
+          "IAC-21.5",
+          "CHG-04"
+        ],
+        "domain": "Endpoint Security",
+        "controlName": "Does the organization define, document, approve and enforce access restrictions associated with changes to Technology Assets, Applications and/or Services (TAAS)?",
+        "controlDescription": "Does the organization define, document, approve and enforce access restrictions associated with changes to Technology Assets, Applications and/or Services (TAAS)?",
+        "relativeWeighting": 8,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "END-03.2_A01",
+            "text": "physical access restrictions associated with changes to the system are defined and documented."
+          },
+          {
+            "aoId": "END-03.2_A02",
+            "text": "physical access restrictions associated with changes to the system are approved."
+          },
+          {
+            "aoId": "END-03.2_A03",
+            "text": "physical access restrictions associated with changes to the system are enforced."
+          },
+          {
+            "aoId": "END-03.2_A04",
+            "text": "logical access restrictions associated with changes to the system are defined and documented."
+          },
+          {
+            "aoId": "END-03.2_A05",
+            "text": "logical access restrictions associated with changes to the system are approved."
+          },
+          {
+            "aoId": "END-03.2_A06",
+            "text": "logical access restrictions associated with changes to the system are enforced."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "5.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.5;AC.L2-3.1.7;CM.L2-3.4.5;CM.L2-3.4.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P4;ML2-P4;ML3-P4"
+        },
+        "fedramp": {
+          "controlId": "AC-06;AC-06(10);CM-05;CM-11;CM-11(02)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(3)(i);164.312(a)(1)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.18;8.12;8.19;8.3"
+        },
+        "iso-27017": {
+          "controlId": "12.5.1;12.6.2;9.1.1;9.1.2;9.2.1;9.2.2"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1025;T1036;T1036.003;T1036.005;T1041;T1047;T1048;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1087.004;T1091;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.006;T1098.007;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1112;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1189;T1190;T1195;T1195.001;T1195.003;T1197;T1199;T1200;T1203;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1218.015;T1222;T1222.001;T1222.002;T1484;T1485;T1485.001;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546;T1546.003;T1546.004;T1546.011;T1546.013;T1546.016;T1547.003;T1547.004;T1547.006;T1547.007;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1548.005;T1548.006;T1550;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.006;T1552.007;T1553;T1553.003;T1553.006;T1554;T1555;T1555.002;T1555.006;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.008;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.005;T1559;T1559.001;T1559.002;T1559.003;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.008;T1566.003;T1567;T1569;T1569.001;T1569.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.011;T1574.012;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1578.005;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1606;T1606.001;T1606.002;T1609;T1610;T1611;T1612;T1613;T1619;T1621;T1647;T1648;T1651;T1654;T1657"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.5;3.1.7;3.4.5;3.4.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-06;AC-06(10);CM-05;CM-11;CM-11(02);SA-08(14)",
+          "title": "User-installed Software",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "ID.RA-07;PR.AA-05;PR.DS-10;PR.PS-05",
+          "title": "Changes and exceptions are managed, assessed for risk impact, recorded, and tracked; Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-in-use are protected; Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.2.8;1.3;3.4;3.4.2;7.1;7.2;7.2.1;7.2.2;7.2.6;7.3;7.3.1;7.3.2;7.3.3;8.6;8.6.1"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF12;CC6.1-POF13;CC6.1-POF7;CC6.8-POF1;CC8.1-POF2;CC8.1-POF9",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.18;8.12;8.19;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.1.3.3",
+          "title": "Ensure that 'Owners can manage group membership requests in My Groups' is set to 'No'",
+          "profiles": [
+            "E3-L1",
+            "E5-L1"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Manual",
+          "defaultValue": "`No`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "6.8"
+              ],
+              "applicableIGs": [
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "14.6"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management#making-a-group-available-for-end-user-self-service"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Group owners can approve membership requests themselves, granting whatever access the group carries.",
+        "scfWeighting": 8
+      },
+      "effort": {
+        "complexity": 3,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Groups > General > Owners can manage group membership requests in My Groups = No",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Groups",
+            "General",
+            "Owners can manage group membership requests in My Groups = No"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this setting, so the check is manual."
+      },
+      "impact": "Group owners can approve membership requests themselves, granting whatever access the group carries.",
+      "rationale": "Keeping membership approvals with administrators means access granted through group membership follows the organisation's access process rather than each owner's judgement.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+          "title": "Microsoft Learn — Set up self-service group management"
+        }
+      ],
+      "tags": [
+        "endpoint-security",
+        "entra-id",
+        "identity"
+      ]
+    },
+    {
+      "checkId": "ENTRA-GROUP-009",
+      "name": "Ensure users cannot create Microsoft 365 groups",
+      "category": "GROUP",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "END-03.2",
+        "additionalControlIds": [
+          "IAC-21.5",
+          "CHG-04"
+        ],
+        "domain": "Endpoint Security",
+        "controlName": "Does the organization define, document, approve and enforce access restrictions associated with changes to Technology Assets, Applications and/or Services (TAAS)?",
+        "controlDescription": "Does the organization define, document, approve and enforce access restrictions associated with changes to Technology Assets, Applications and/or Services (TAAS)?",
+        "relativeWeighting": 8,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "END-03.2_A01",
+            "text": "physical access restrictions associated with changes to the system are defined and documented."
+          },
+          {
+            "aoId": "END-03.2_A02",
+            "text": "physical access restrictions associated with changes to the system are approved."
+          },
+          {
+            "aoId": "END-03.2_A03",
+            "text": "physical access restrictions associated with changes to the system are enforced."
+          },
+          {
+            "aoId": "END-03.2_A04",
+            "text": "logical access restrictions associated with changes to the system are defined and documented."
+          },
+          {
+            "aoId": "END-03.2_A05",
+            "text": "logical access restrictions associated with changes to the system are approved."
+          },
+          {
+            "aoId": "END-03.2_A06",
+            "text": "logical access restrictions associated with changes to the system are enforced."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-7"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "5.4"
+        },
+        "cmmc": {
+          "controlId": "AC.L2-3.1.5;AC.L2-3.1.7;CM.L2-3.4.5;CM.L2-3.4.9",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P4;ML2-P4;ML3-P4"
+        },
+        "fedramp": {
+          "controlId": "AC-06;AC-06(10);CM-05;CM-11;CM-11(02)"
+        },
+        "hipaa": {
+          "controlId": "164.308(a)(3)(i);164.312(a)(1)"
+        },
+        "iso-27001": {
+          "controlId": "5.15;5.18;8.12;8.19;8.3"
+        },
+        "iso-27017": {
+          "controlId": "12.5.1;12.6.2;9.1.1;9.1.2;9.2.1;9.2.2"
+        },
+        "mitre-attack": {
+          "controlId": "T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1005;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.007;T1021.008;T1025;T1036;T1036.003;T1036.005;T1041;T1047;T1048;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1053.007;T1055;T1055.001;T1055.002;T1055.003;T1055.004;T1055.005;T1055.008;T1055.009;T1055.011;T1055.012;T1055.013;T1055.014;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.009;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1072;T1078;T1078.001;T1078.002;T1078.003;T1078.004;T1087.004;T1091;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.006;T1098.007;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1112;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1189;T1190;T1195;T1195.001;T1195.003;T1197;T1199;T1200;T1203;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.003;T1213.004;T1213.005;T1218;T1218.007;T1218.015;T1222;T1222.001;T1222.002;T1484;T1485;T1485.001;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1505;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1538;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1543.005;T1546;T1546.003;T1546.004;T1546.011;T1546.013;T1546.016;T1547.003;T1547.004;T1547.006;T1547.007;T1547.009;T1547.012;T1547.013;T1548;T1548.002;T1548.003;T1548.005;T1548.006;T1550;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.006;T1552.007;T1553;T1553.003;T1553.006;T1554;T1555;T1555.002;T1555.006;T1556;T1556.001;T1556.003;T1556.004;T1556.005;T1556.006;T1556.007;T1556.008;T1556.009;T1558;T1558.001;T1558.002;T1558.003;T1558.005;T1559;T1559.001;T1559.002;T1559.003;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.004;T1562.006;T1562.007;T1562.008;T1562.009;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.008;T1566.003;T1567;T1569;T1569.001;T1569.002;T1574;T1574.004;T1574.005;T1574.007;T1574.008;T1574.009;T1574.010;T1574.011;T1574.012;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1578.005;T1580;T1599;T1599.001;T1601;T1601.001;T1601.002;T1606;T1606.001;T1606.002;T1609;T1610;T1611;T1612;T1613;T1619;T1621;T1647;T1648;T1651;T1654;T1657"
+        },
+        "nist-800-171": {
+          "controlId": "3.1.5;3.1.7;3.4.5;3.4.9"
+        },
+        "nist-800-53": {
+          "controlId": "AC-06;AC-06(10);CM-05;CM-11;CM-11(02);SA-08(14)",
+          "title": "User-installed Software",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "ID.RA-07;PR.AA-05;PR.DS-10;PR.PS-05",
+          "title": "Changes and exceptions are managed, assessed for risk impact, recorded, and tracked; Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties; The confidentiality, integrity, and availability of data-in-use are protected; Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.2.8;1.3;3.4;3.4.2;7.1;7.2;7.2.1;7.2.2;7.2.6;7.3;7.3.1;7.3.2;7.3.3;8.6;8.6.1"
+        },
+        "soc2": {
+          "controlId": "CC5.2-POF3;CC6.1;CC6.1-POF12;CC6.1-POF13;CC6.1-POF7;CC6.8-POF1;CC8.1-POF2;CC8.1-POF9",
+          "title": "Logical Access Security Software, Infrastructure, and Architectures"
+        },
+        "iso-27002": {
+          "controlId": "5.15;5.18;8.12;8.19;8.3"
+        },
+        "cis-m365-v7": {
+          "controlId": "5.1.3.4",
+          "title": "Ensure that 'Users can create Microsoft 365 groups in Azure portals, API or PowerShell' is set to 'No'",
+          "profiles": [
+            "E3-L2",
+            "E5-L2"
+          ],
+          "sectionNumber": 5,
+          "assessmentStatus": "Automated",
+          "defaultValue": "`Yes`",
+          "cisSafeguardsByVersion": {
+            "v8": {
+              "ig1": [
+                "6.8"
+              ],
+              "applicableIGs": [
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "14.6"
+              ],
+              "applicableIGs": [
+                "IG1",
+                "IG2",
+                "IG3"
+              ]
+            }
+          },
+          "references": [
+            {
+              "url": "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/group-list-settings?view=graph-rest-1.0&tabs=http"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/graph/api/groupsetting-update?view=graph-rest-1.0&tabs=http"
+            }
+          ]
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Any user can create Microsoft 365 groups, each with a team, site and mailbox outside governance.",
+        "scfWeighting": 8
+      },
+      "effort": {
+        "complexity": 2,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": false
+      },
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgBetaDirectorySetting (Group.Unified template) with EnableGroupCreation = false and GroupCreationAllowedGroupId = <allowed group id>"
+        },
+        "portal": {
+          "path": "Microsoft Entra admin center > Groups > General > Users can create Microsoft 365 groups in Azure portals, API or PowerShell = No",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Groups",
+            "General",
+            "Users can create Microsoft 365 groups in Azure portals, API or PowerShell = No"
+          ]
+        },
+        "notes": "Reads EnableGroupCreation from the Group.Unified directory setting; an absent setting means everyone can create groups."
+      },
+      "impact": "Any user can create Microsoft 365 groups, each with a team, site and mailbox outside governance.",
+      "rationale": "Restricting Microsoft 365 group creation to an approved group keeps Teams, SharePoint sites and mailboxes from being created without governance such as naming, expiry and sensitivity labels.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups",
+          "title": "Microsoft Learn — Manage who can create Microsoft 365 groups"
         }
       ],
       "tags": [
