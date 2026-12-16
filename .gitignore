@@ -46,6 +46,9 @@ _tmp.ps1
 # verbatim. The local files stay on the consumer's machine; CheckID itself
 # never carries the prose. See LICENSES/CIS-CONSUMER-SIDE.md.
 *.local.json
+# Licensed benchmark documents (CIS PDFs/xlsx, build kits) and downloaded STIG
+# archives kept on the maintainer's machine. Never commit.
+/local/
 data/cis-m365-v6-authored.local.json
 data/registry.local.json
 
