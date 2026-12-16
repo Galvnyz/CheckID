@@ -1523,7 +1523,8 @@
           "controlId": "MS.AAD.3.6v1"
         },
         "stig": {
-          "controlId": "V-260339"
+          "controlId": "V-270233",
+          "title": "Entra ID must use multifactor authentication"
         }
       },
       "impactRating": {
@@ -4993,7 +4994,8 @@
           ]
         },
         "stig": {
-          "controlId": "V-260337"
+          "controlId": "V-270233",
+          "title": "Entra ID must use multifactor authentication"
         },
         "nist-csf": {
           "controlId": "PR.AA-03",
@@ -5280,7 +5282,8 @@
           "controlId": "MS.AAD.3.2v2"
         },
         "stig": {
-          "controlId": "V-260337"
+          "controlId": "V-270233",
+          "title": "Entra ID must use multifactor authentication"
         },
         "nist-csf": {
           "controlId": "PR.AA-03",
@@ -8071,6 +8074,10 @@
               "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-identity-management#im-6-use-strong-authentication-controls"
             }
           ]
+        },
+        "stig": {
+          "controlId": "V-270475",
+          "title": "Entra ID must check new or changed passwords against a list of commonly used, expected or compromised passwords"
         },
         "nist-csf": {
           "controlId": "PR.AA-01",
@@ -12041,6 +12048,10 @@
         "iso-27002": {
           "controlId": "5.17;5.18"
         },
+        "stig": {
+          "controlId": "V-270475",
+          "title": "Entra ID must check new or changed passwords against a list of commonly used, expected or compromised passwords"
+        },
         "nist-csf": {
           "controlId": "PR.AA-01",
           "title": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
@@ -15516,7 +15527,8 @@
           "controlId": "MS.AAD.7.4v1;MS.AAD.7.5v1"
         },
         "stig": {
-          "controlId": "V-260336"
+          "controlId": "V-270335",
+          "title": "Entra ID must use Privileged Identity Management"
         }
       },
       "impactRating": {
@@ -18005,9 +18017,6 @@
               "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication#accounts"
             }
           ]
-        },
-        "stig": {
-          "controlId": "V-260334"
         },
         "nist-csf": {
           "controlId": "PR.AA-01;PR.AA-05",
@@ -24181,9 +24190,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.8.1v1"
-        },
-        "stig": {
-          "controlId": "V-260342"
         },
         "eidsca": {
           "controlId": "EIDSCA.AP14",
@@ -39858,9 +39864,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.7.3v1"
-        },
-        "stig": {
-          "controlId": "V-260333"
         }
       },
       "impactRating": {
@@ -40457,9 +40460,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.7.1v1"
-        },
-        "stig": {
-          "controlId": "V-260335"
         }
       },
       "impactRating": {
@@ -46922,6 +46922,10 @@
             }
           ]
         },
+        "stig": {
+          "controlId": "V-270208",
+          "title": "Entra ID must enforce a limit of three consecutive invalid logon attempts in 15 minutes"
+        },
         "soc2": {
           "controlId": "CC6.1",
           "title": "Logical Access Security Software, Infrastructure, and Architectures",
@@ -47411,6 +47415,10 @@
               "url": "https://learn.microsoft.com/en-us/graph/api/group-list-settings?view=graph-rest-1.0"
             }
           ]
+        },
+        "stig": {
+          "controlId": "V-270208",
+          "title": "Entra ID must enforce a limit of three consecutive invalid logon attempts in 15 minutes"
         },
         "soc2": {
           "controlId": "CC6.1",
@@ -48741,9 +48749,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.2.1v1"
-        },
-        "stig": {
-          "controlId": "V-260341"
         }
       },
       "impactRating": {
@@ -49049,9 +49054,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.2.3v2;MS.AAD.2.4v1"
-        },
-        "stig": {
-          "controlId": "V-260340"
         }
       },
       "impactRating": {
@@ -49327,9 +49329,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.2.3v2;MS.AAD.2.4v1"
-        },
-        "stig": {
-          "controlId": "V-260340"
         }
       },
       "impactRating": {
@@ -77855,9 +77854,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.1.1v1"
-        },
-        "stig": {
-          "controlId": "V-260338"
         }
       },
       "impactRating": {
@@ -78173,9 +78169,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.1.1v1"
-        },
-        "stig": {
-          "controlId": "V-260338"
         }
       },
       "impactRating": {
@@ -104055,6 +104048,10 @@
         },
         "cisa-scuba": {
           "controlId": "MS.AAD.7.8v1;MS.AAD.7.9v1"
+        },
+        "stig": {
+          "controlId": "V-270255",
+          "title": "Entra ID must notify system administrators and the ISSO when privileges are requested"
         }
       },
       "impactRating": {
@@ -107162,6 +107159,10 @@
             "Moderate",
             "High"
           ]
+        },
+        "stig": {
+          "controlId": "V-270209",
+          "title": "Entra ID must display the Standard Mandatory DoD Notice and Consent Banner before granting access"
         },
         "soc2": {
           "controlId": "CC5",

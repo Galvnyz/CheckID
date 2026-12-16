@@ -18,6 +18,7 @@ BeforeDiscovery {
             RegistryKey = $json.registryKey
             Strategy    = $json.groupBy
             GroupKeys   = if ($map) { @($map.PSObject.Properties.Name) } else { @() }
+            Lookup      = if ($json.PSObject.Properties.Name -contains 'controlGroups') { $json.controlGroups } else { $null }
         }
     }
 }
@@ -28,8 +29,12 @@ Describe 'Framework Group Coverage' {
         # Parser per groupBy strategy: controlId -> group key. Mirrors the consumer
         # contract documented on `groupBy` in data/frameworks.schema.json.
         function Get-GroupKey {
-            param([string]$Strategy, [string]$ControlId)
+            param([string]$Strategy, [string]$ControlId, [object]$Lookup)
             switch ($Strategy) {
+                'control-lookup' {
+                    if ($Lookup -and $Lookup.PSObject.Properties.Name -contains $ControlId) { return [string]$Lookup.$ControlId }
+                    return $ControlId
+                }
                 'section-prefix'           { return ($ControlId -split '\.')[0] }
                 'dot-prefix'               { return ($ControlId -split '\.')[0] }
                 'family-letter-prefix'     { return [regex]::Match($ControlId, '^[A-Za-z]+').Value }
@@ -75,6 +80,12 @@ Describe 'Framework Group Coverage' {
 
     Context '<Name>' -ForEach $groupedFrameworks {
 
+        It 'maps every controlGroups value to a declared group' -Skip:($null -eq $Lookup) {
+            $declared = [System.Collections.Generic.HashSet[string]]::new([string[]]$GroupKeys)
+            $bad = @($Lookup.PSObject.Properties | Where-Object { -not $declared.Contains([string]$_.Value) } | ForEach-Object { $_.Name })
+            $bad | Should -BeNullOrEmpty
+        }
+
         It 'declares a non-empty group map' {
             $GroupKeys.Count | Should -BeGreaterThan 0 `
                 -Because "framework '$Name' declares groupBy '$Strategy' so it must declare a groups/sections/controls map"
@@ -86,7 +97,7 @@ Describe 'Framework Group Coverage' {
 
             $uncovered = [System.Collections.Generic.HashSet[string]]::new()
             foreach ($cid in $ids) {
-                $key = Get-GroupKey -Strategy $Strategy -ControlId $cid
+                $key = Get-GroupKey -Strategy $Strategy -ControlId $cid -Lookup $Lookup
                 if (-not $declared.Contains($key)) { [void]$uncovered.Add($key) }
             }
 

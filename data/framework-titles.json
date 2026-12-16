@@ -1917,5 +1917,17 @@
     "CC9": "Risk Mitigation",
     "CC9.1": "Risk Mitigation Identification and Selection",
     "CC9.2": "Vendor and Business Partner Risk Management"
+  },
+  "stig": {
+    "V-270200": "Entra ID must initiate a session lock after 15 minutes of inactivity",
+    "V-270204": "Entra ID must automatically disable accounts after 35 days of inactivity",
+    "V-270208": "Entra ID must enforce a limit of three consecutive invalid logon attempts in 15 minutes",
+    "V-270209": "Entra ID must display the Standard Mandatory DoD Notice and Consent Banner before granting access",
+    "V-270227": "Entra ID must off-load audit records to a different system for storage, analysis and reporting",
+    "V-270233": "Entra ID must use multifactor authentication",
+    "V-270239": "Entra ID must enforce a 180-day maximum password lifetime",
+    "V-270255": "Entra ID must notify system administrators and the ISSO when privileges are requested",
+    "V-270335": "Entra ID must use Privileged Identity Management",
+    "V-270475": "Entra ID must check new or changed passwords against a list of commonly used, expected or compromised passwords"
   }
 }

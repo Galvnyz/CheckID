@@ -106,7 +106,8 @@
         "scuba-service",
         "hipaa-section",
         "article-prefix",
-        "nist-800-171-family"
+        "nist-800-171-family",
+        "control-lookup"
       ],
       "description": "Render-taxonomy strategy: names the parser a consumer applies to a controlId to derive its group key. Pairs with 'groups' (or the 'sections'/'controls' variants). Omit when the framework has no native grouping axis and declare 'taxonomyDecision' instead."
     },
@@ -126,6 +127,11 @@
     "controls": {
       "$ref": "#/definitions/groupMap",
       "description": "Variant of 'groups' used by CIS Controls v8 (top-level control families). Same shape and coverage contract."
+    },
+    "controlGroups": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "description": "For groupBy 'control-lookup': controlId -> group key, for frameworks whose IDs are opaque (DISA STIG V-numbers grouped by CAT). Every value must be a key of 'groups'."
     },
     "taxonomyDecision": {
       "type": "string",
