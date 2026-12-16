@@ -12526,6 +12526,369 @@
           "title": "Microsoft Learn — How to create or delete users in Microsoft Entra ID"
         }
       ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-001",
+      "name": "Password (client secret) addition blocked for applications",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.6",
+      "scfAdditional": [
+        "CRY-01",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Applications can keep adding client secrets, which are easy to copy and reuse from outside the tenant if leaked.",
+      "cisM365V7ControlId": "5.1.5.3",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'passwordAddition'; State = 'enabled' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[passwordAddition] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "Client secrets are bearer credentials that are easy to leak in code, pipelines and configuration files. Blocking new secrets tenant-wide pushes app owners to certificates or federated credentials.",
+      "impact": "Applications can keep adding client secrets, which are easy to copy and reuse from outside the tenant if leaked.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-002",
+      "name": "Application password lifetime limited to 180 days or less",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.13",
+      "scfAdditional": [
+        "IAC-10.6",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Client secrets can be created with long or unlimited lifetimes, so a leaked secret can stay valid for years.",
+      "cisM365V7ControlId": "5.1.5.4",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'passwordLifetime'; State = 'enabled'; MaxLifetime = 'P180D' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[passwordLifetime] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "A maximum secret lifetime limits how long a leaked client secret stays usable and forces regular rotation.",
+      "impact": "Client secrets can be created with long or unlimited lifetimes, so a leaked secret can stay valid for years.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-003",
+      "name": "New application passwords must be system-generated",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.6",
+      "scfAdditional": [
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "App owners can set their own client secret values, which may be weak or reused.",
+      "cisM365V7ControlId": "5.1.5.5",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ PasswordCredentials = @(@{ RestrictionType = 'customPasswordAddition'; State = 'enabled' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.passwordCredentials[customPasswordAddition] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "Custom client secrets chosen by people tend to be weaker and reused across systems. Requiring system-generated secrets guarantees their strength.",
+      "impact": "App owners can set their own client secret values, which may be weak or reused.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-APPMGMT-004",
+      "name": "Application certificate lifetime limited to 180 days or less",
+      "category": "APPMGMT",
+      "collector": "Entra",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-10.13",
+      "scfAdditional": [
+        "CRY-01",
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Application certificates can be uploaded with long lifetimes, so a copied private key stays usable for years.",
+      "cisM365V7ControlId": "5.1.5.6",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "powershell": {
+          "command": "Update-MgPolicyDefaultAppManagementPolicy -IsEnabled:$true -ApplicationRestrictions @{ KeyCredentials = @(@{ RestrictionType = 'asymmetricKeyLifetime'; State = 'enabled'; MaxLifetime = 'P180D' }) }"
+        },
+        "portal": {
+          "path": "Microsoft Graph > PATCH /policies/defaultAppManagementPolicy (applicationRestrictions)",
+          "steps": [
+            "Microsoft Graph Explorer or PowerShell",
+            "PATCH /v1.0/policies/defaultAppManagementPolicy",
+            "Set isEnabled = true and the applicationRestrictions restriction"
+          ]
+        },
+        "notes": "Reads applicationRestrictions.keyCredentials[asymmetricKeyLifetime] of the tenant default app management policy. Enforcement needs Microsoft Entra Workload ID licensing; the check reports the configured state."
+      },
+      "rationale": "A maximum certificate lifetime keeps application key material rotating and limits exposure if a private key is copied.",
+      "impact": "Application certificates can be uploaded with long lifetimes, so a copied private key stays usable for years.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/graph/api/resources/tenantappmanagementpolicy",
+          "title": "Microsoft Graph — tenantAppManagementPolicy resource type"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards",
+          "title": "Microsoft Learn — Enforce secret and certificate standards"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-004",
+      "name": "Two authentication methods required to reset a password",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "An attacker who controls a single registered method can reset the user's password.",
+      "cisM365V7ControlId": "5.2.4.2",
+      "cisM365Profiles": [
+        "E3-L2",
+        "E5-L2"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Authentication methods > Number of methods required to reset = 2",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Authentication methods",
+            "Number of methods required to reset = 2"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "Requiring two methods for a reset means one compromised method (for example a SIM-swapped phone) is not enough to take over an account.",
+      "impact": "An attacker who controls a single registered method can reset the user's password.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-005",
+      "name": "Users must register and periodically re-confirm SSPR methods",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Out-of-date recovery methods can block legitimate resets or let someone who now owns an old number or mailbox reset the password.",
+      "cisM365V7ControlId": "5.2.4.3",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Registration > Require users to register when signing in = Yes; Number of days before users are asked to re-confirm = 180 or less",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Registration",
+            "Require users to register when signing in = Yes; Number of days before users are asked to re-confirm = 180 or less"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "Registration at sign-in and periodic re-confirmation keep recovery methods current, so stale phone numbers or mailboxes cannot be used for a reset.",
+      "impact": "Out-of-date recovery methods can block legitimate resets or let someone who now owns an old number or mailbox reset the password.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-006",
+      "name": "Users notified when their password is reset",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "A user whose password was reset by someone else may not notice until the account has been misused.",
+      "cisM365V7ControlId": "5.2.4.4",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify users on password resets = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Notifications",
+            "Notify users on password resets = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "A reset notification tells the user straight away when their password changes, so an unauthorised reset is noticed quickly.",
+      "impact": "A user whose password was reset by someone else may not notice until the account has been misused.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
+    },
+    {
+      "checkId": "ENTRA-SSPR-007",
+      "name": "All admins notified when another admin resets their password",
+      "category": "SSPR",
+      "collector": "Entra",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21.3",
+      "scfAdditional": [
+        "IAC-10.8",
+        "IAC-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "A privileged account reset by an attacker can go unnoticed by the rest of the admin team.",
+      "cisM365V7ControlId": "5.2.4.5",
+      "cisM365Profiles": [
+        "E3-L1",
+        "E5-L1"
+      ],
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify all admins when other admins reset their password = Yes",
+          "steps": [
+            "Microsoft Entra admin center",
+            "Entra ID",
+            "Password reset",
+            "Notifications",
+            "Notify all admins when other admins reset their password = Yes"
+          ]
+        },
+        "notes": "No Microsoft Graph read API exposes this SSPR setting (the portal uses an internal endpoint), so the check is manual."
+      },
+      "rationale": "Notifying all administrators of an admin password reset gives quick visibility of possible takeover of a privileged account.",
+      "impact": "A privileged account reset by an attacker can go unnoticed by the rest of the admin team.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks",
+          "title": "Microsoft Learn — How Microsoft Entra self-service password reset works"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+          "title": "Microsoft Learn — Enable Microsoft Entra self-service password reset"
+        }
+      ]
     }
   ]
 }
