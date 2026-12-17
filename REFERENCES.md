@@ -48,6 +48,8 @@ Beyond `registry.json` and `frameworks/*.json`, CheckID is the single source of 
 |------|---------|-------------|
 | `data/microsoft-first-party-appids.json` | Microsoft first-party AppId + owner-tenant allowlist | `ENTRA-ENTAPP-020` (exclude legitimate Microsoft SPs from foreign-app impersonation checks) |
 | `data/mitre-technique-map.json` | ATT&CK technique-to-tactic lookup (technique IDs do not encode the tactic) | `mitre-attack` framework grouping by tactic |
+| `data/role-tiers.json` | Entra ID directory-role tier classification (Enterprise Access Model) | PIM / privileged-access detection (`ENTRA-PIM-*`) |
+| `data/tier0-permissions.json` | Graph application permissions with documented attack paths to Global Admin | app / service-principal privilege detection |
 
 Each canonical data file has a sibling `*.schema.json` and Pester coverage under `tests/`.
 
