@@ -16,6 +16,9 @@ import sqlite3
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cis_derived_description import description_from_title  # noqa: E402
+
 REPO_ROOT = Path(__file__).parent.parent
 SECTION_MAP_PATH = REPO_ROOT / "data" / "cis-azure-section-map.json"
 AZ_CHECKS_PATH = REPO_ROOT / "data" / "az-assess-source-checks.json"
@@ -246,7 +249,9 @@ def build_candidates(
                         "primaryControlId": scf_primary,
                         "domain": scf_meta["domain"],
                         "controlName": scf_meta["controlName"],
-                        "controlDescription": rec["description"] or scf_meta["controlDescription"],
+                        # CIS-authored description prose is never copied into the public
+                        # repo (LICENSES/CIS-CONSUMER-SIDE.md); derive it from the title.
+                        "controlDescription": description_from_title(rec["title"]) or "TODO",
                         "csfFunction": scf_meta.get("csfFunction", "TODO"),
                     },
                     "frameworks": {},

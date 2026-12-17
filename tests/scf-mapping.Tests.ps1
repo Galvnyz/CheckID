@@ -73,6 +73,10 @@ Describe 'SCF Mapping Consistency' {
                     -Because "$($check.checkId) has CIS mapping in source and should appear in registry"
                 $check.frameworks.'cis-m365-v6'.controlId | Should -Be $mc.cisM365ControlId
             }
+            if ($mc.cisM365V7ControlId) {
+                $check.frameworks.'cis-m365-v7'.controlId | Should -Be $mc.cisM365V7ControlId `
+                    -Because "$($check.checkId) pins a CIS M365 v7 recommendation in source"
+            }
             if ($mc.cisaScubaControlId) {
                 $check.frameworks.PSObject.Properties.Name | Should -Contain 'cisa-scuba' `
                     -Because "$($check.checkId) has CISA ScuBA mapping in source"
