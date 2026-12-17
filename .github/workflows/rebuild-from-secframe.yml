@@ -20,9 +20,19 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Mint GitHub App token to read SecFrame
+        id: secframe-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DISPATCH_APP_ID }}
+          private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: SecFrame
+          permission-contents: read
+
       - name: Fetch latest SCF database
         env:
-          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GH_TOKEN: ${{ steps.secframe-token.outputs.token }}
           DISPATCH_FRAMEWORKS: ${{ github.event.client_payload.frameworks }}
         run: |
           echo "SecFrame update triggered: $DISPATCH_FRAMEWORKS"
@@ -90,10 +100,22 @@ jobs:
           git diff --quiet data/ && echo "changed=false" >> "$GITHUB_OUTPUT" \
             || echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Mint GitHub App token to open the PR
+        if: steps.diff.outputs.changed == 'true'
+        id: pr-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DISPATCH_APP_ID }}
+          private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: CheckID
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Create PR if changed
         if: steps.diff.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GH_TOKEN: ${{ steps.pr-token.outputs.token }}
           DISPATCH_FRAMEWORKS: ${{ github.event.client_payload.frameworks }}
         run: |
           BRANCH="chore/secframe-sync-$(date +%Y%m%d)"

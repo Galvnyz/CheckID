@@ -24,9 +24,19 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements-ci.txt 2>/dev/null || true
 
+      - name: Mint GitHub App token to read SecFrame
+        id: secframe-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DISPATCH_APP_ID }}
+          private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: SecFrame
+          permission-contents: read
+
       - name: Fetch CIS Azure CSV exports from SecFrame
         env:
-          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GH_TOKEN: ${{ steps.secframe-token.outputs.token }}
         run: |
           mkdir -p /tmp/cis-azure
           BENCHMARKS=(
@@ -54,7 +64,7 @@ jobs:
 
       - name: Fetch SCF database from SecFrame
         env:
-          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GH_TOKEN: ${{ steps.secframe-token.outputs.token }}
         run: |
           gh api repos/Galvnyz/SecFrame/contents/SCF/scf.db \
             --jq '.content' | base64 -d > /tmp/scf.db || true
@@ -76,10 +86,22 @@ jobs:
           git diff --quiet candidates/ && echo "changed=false" >> "$GITHUB_OUTPUT" \
             || echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Mint GitHub App token to open the PR
+        if: steps.diff.outputs.changed == 'true'
+        id: pr-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DISPATCH_APP_ID }}
+          private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: CheckID
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Open PR with updated candidates
         if: steps.diff.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          GH_TOKEN: ${{ steps.pr-token.outputs.token }}
         run: |
           BRANCH="chore/cis-azure-candidates-$(date +%Y%m%d)"
           git checkout -b "$BRANCH"

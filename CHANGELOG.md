@@ -7,6 +7,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **CIS Benchmark prose removed from `WIN-*` and `AZ-*` descriptions** ([#420](https://github.com/Galvnyz/CheckID/issues/420)). 758 checks (all 454 `WIN-*` from the Windows Server 2025 benchmark and 304 of 360 `AZ-*` from the Azure benchmarks) carried benchmark Description text in `scf.controlDescription`, against `LICENSES/CIS-CONSUMER-SIDE.md`. Each is now a short CheckID-authored sentence written from the recommendation title by the new `scripts/cis_derived_description.py`, in `data/az-assess-source-checks.json`, `data/registry.json` and `candidates/az-candidates.json`. `Build-CisAzureCandidates.py` no longer copies the benchmark description into new candidates. Consumers that showed the long description will now show one sentence; licensed users can layer the original text back locally once the importer handles more benchmarks ([#421](https://github.com/Galvnyz/CheckID/issues/421)).
+
+### Added
+
+- `scripts/Validate-NoCisProse.py`, run in CI: fails when a check description, impact rationale or remediation note carries phrases typical of copied CIS prose, or when an `AzAssess` description runs past 300 characters.
+
+## [3.7.0] - 2026-12-17
+
+### Changed
+
+- **ISO/IEC 27001 view labelled as Annex A reference controls** ([Galvnyz/CheckID#356](https://github.com/Galvnyz/CheckID/issues/356), [Galvnyz/M365-Assess#871](https://github.com/Galvnyz/M365-Assess/issues/871)). `iso-27001.json` keeps the same control IDs as `iso-27002.json` (Annex A mirrors 27002's controls), and its label and description now say it is an Annex A reference view, not a certification verdict. `/local/` is git-ignored for licensed source documents.
+- **STIG mappings rebased on the DISA Microsoft Entra ID STIG V1R2** ([Galvnyz/M365-Assess#1098](https://github.com/Galvnyz/M365-Assess/issues/1098)). The previous `V-2603xx` IDs are not in the current DISA library. Ten checks now map to six of the ten Entra ID STIG rules: MFA `V-270233` (CAT I), lockout `V-270208`, consent banner via Terms of Use `V-270209`, privilege request notification `V-270255`, PIM `V-270335` and banned passwords `V-270475`. Checks mapped only to the retired IDs lose their `stig` entry. Not mapped: session lock (`V-270200`), 35-day inactive accounts (`V-270204`), audit off-loading (`V-270227`), and the 180-day password lifetime (`V-270239`), which conflicts with the CIS never-expire recommendation that `ENTRA-PASSWORD-001` checks. The registry's `stig` mapping count drops from 13 to 10 as a result; downstream mapping-count checks should expect it.
+- **`stig` framework groups by CAT.** New `groupBy: control-lookup` strategy with a `controlGroups` map (controlId to group key), for frameworks whose IDs are opaque. `stig.json` declares CAT I/II/III, scopes `totalControls` to the 10 Entra ID rules, and its description notes that DISA publishes no STIG for Exchange Online, SharePoint Online or Teams, while the Office 365 ProPlus STIG covers desktop apps configured on endpoints. STIG rule titles added to `framework-titles.json`.
+
+## [3.6.0] - 2026-12-16
+
+### Added
+
+- **CIS M365 v7 gap checks** (from [Galvnyz/M365-Assess#1148](https://github.com/Galvnyz/M365-Assess/issues/1148) to [#1152](https://github.com/Galvnyz/M365-Assess/issues/1152)). Twenty new checks, each pinned to its v7 recommendation with `cisM365V7ControlId`: app management policy `ENTRA-APPMGMT-001` to `-004` (5.1.5.3 to 5.1.5.6); SSPR manual checks `ENTRA-SSPR-004` to `-007` (5.2.4.2 to 5.2.4.5); Conditional Access `CA-SIGNIN-FREQ-002`, `CA-NAMEDLOC-003`, `CA-GEOBLOCK-001`, `CA-TOKENPROT-001`, `CA-AUTHTRANSFER-001` (5.2.2.13 to 5.2.2.17); groups `ENTRA-GROUP-007` to `-009` (5.1.3.2 to 5.1.3.4); `ENTRA-PASSWORD-006` lockout duration (5.2.3.9); `ENTRA-AUTHMETHOD-009` Authenticator on companion apps (5.2.3.10); `EXO-OWA-002` personal accounts and calendars (6.3.2); `DEFENDER-AIR-001` AIR remediation (2.4.5, manual).
+
+- **CIS Microsoft 365 Foundations v7.0.0 framework (`cis-m365-v7`)** (from [Galvnyz/M365-Assess#1096](https://github.com/Galvnyz/M365-Assess/issues/1096)). New `data/frameworks/cis-m365-v7.json` (160 recommendations, same E3/E5 L1/L2 profile scoring as v6) and `data/cis-m365-v7-crosswalk.json`, built by the new `scripts/Build-CisM365V7Crosswalk.py` from the licensed v7 spreadsheet. The crosswalk holds factual fields only (number, title, section, profiles, assessment status, safeguards, default value, reference URLs) plus the v6 -> v7 recommendation map: 138 v6.0.1 recommendations carry into v7 (all but one keep their number; 5.1.3.2 became 5.1.3.1), 2 were removed (5.1.3.1 guest dynamic group, 7.3.2 OneDrive sync on unmanaged devices), and 22 are new. `Build-Registry.py` now adds a `cis-m365-v7` mapping to every check whose v6 recommendation survived, and to checks that pin `cisM365V7ControlId` in `data/scf-check-mapping.json` (`ENTRA-APPREG-001` -> 5.1.2.2, `ENTRA-PASSWORD-003` -> 5.2.3.8). 167 checks now map to 139 of the 160 v7 recommendations.
+
+### Changed
+
+- `cis-m365-v6` is marked superseded in its catalog description and moves to the end of the display order; it stays available for engagements still benchmarked against v6.0.1.
+
+### Fixed
+
+- **HIPAA criteria keys are bare CFR numbers** (`164.308`, not `§164.308`) in `data/frameworks/hipaa.json`, so they match the registry `controlId` values. The section-sign keys made criteria-coverage grouping match nothing in M365-Assess.
+
+## [3.5.0] - 2026-12-16
+
+**Theme:** Framework catalogs as the source of truth. CISA SCuBA moves to the ScubaGear v2.0.0 baselines with a re-audited mapping, framework files carry their own grouping taxonomy so downstream syncs stop regressing it, and the Microsoft first-party AppId list becomes canonical reference data. Minor release: new optional framework fields and a new data file; no exported-function or registry-field change.
+
+### Added
+
+- **Framework grouping taxonomy owned upstream** ([#411](https://github.com/Galvnyz/CheckID/pull/411), closes the stopgap in [Galvnyz/M365-Assess#914](https://github.com/Galvnyz/M365-Assess/issues/914)). `data/frameworks/*.json` now carry `groupBy`, `groupLabel`, `groups`/`sections`, `taxonomyDecision` and `taxonomyReason`, which M365-Assess had added by hand and every sync overwrote. Native grouping axes added for ISO/IEC 27017, NIST 800-171, and the remaining frameworks without one; PCI-DSS appendices completed; 31 previously orphaned CIS M365 v6 checks relabelled under sections 4 (Intune) and 9 (Fabric / Power BI).
+- **`data/microsoft-first-party-appids.json`** ([#412](https://github.com/Galvnyz/CheckID/pull/412), closes [#361](https://github.com/Galvnyz/CheckID/issues/361)): 280 Microsoft first-party AppIds and 4 owner tenants, with a JSON schema and Pester coverage, so consumers stop keeping drifting copies.
+
+### Changed
+
+- **CISA SCuBA catalog moved to the ScubaGear v2.0 baselines** (from [Galvnyz/M365-Assess#1092](https://github.com/Galvnyz/M365-Assess/issues/1092)). ScubaGear v2.0.0 replaced the Defender baseline with Security Suite (`MS.SECURITYSUITE.*`), dropped the Intune baseline, and renumbered or retired several AAD and EXO policies. `data/frameworks/cisa-scuba.json` now lists the seven v2.0.0 products (AAD, EXO, Security Suite, SharePoint, Teams, Power BI, Power Platform) with `totalControls` 112, down from 134. The catalog follows ScubaGear's main branch after the v2.0.0 tag, which has 109 policies; main adds `MS.AAD.2.4v1` and `MS.SECURITYSUITE.9.1v1`/`9.2v1` and moves `MS.AAD.2.3` to `v2`, and four of the mapped IDs are among those. `scoring.products.<Product>` now carries `policyCount` and the full `policies` list, so consumers can report unmapped policies and stale IDs; `tests/cisa-scuba-catalog.Tests.ps1` checks the list against `totalControls` and the registry.
+- **`cisaScubaControlId` re-audited against the v2.0.0 policy text.** 52 checks mapped to 47 SCuBA IDs before; 84 checks now map to 76 of the 112 v2.0.0 policies, and every mapped ID exists in v2.0.0. Changes by product:
+  - **SharePoint, Teams, Power BI** (0 → 27 policies, refs [Galvnyz/M365-Assess#955](https://github.com/Galvnyz/M365-Assess/issues/955)): existing `SPO-*`, `TEAMS-*` and `POWERBI-*` checks mapped. Power BI maps 8 of 8.
+  - **Security Suite**: `MS.DEFENDER.*` re-homed and extended to the connection filter, anti-spam, outbound spam, alert policy, audit and DLP checks (15 policies).
+  - **Fixed mis-mappings**: the DNS checks were rotated (SPF → DKIM ID, DKIM → DMARC ID, DMARC → SPF ID); the guest invite pair (`ENTRA-GUEST-002`/`-004`) was swapped; the consent and app-registration checks were shifted by one policy; the device-compliance and phishing-resistant CA checks pointed at the neighbouring AAD 3.x policy; `ENTRA-CLOUDADMIN-001` pointed at 7.4 (permanent assignments) instead of 7.3 (cloud-only accounts).
+  - **Removed** where no v2.0.0 policy matches: the three `MS.INTUNE.*` mappings, access-review checks (`ENTRA-PIM-002`/`-003`), `ENTRA-BREAKGLASS-001`, `CA-EXCLUSION-001`, `CA-SIGNIN-FREQ-001`, `CA-INTUNE-001`, `CA-MFA-ADMIN-001`, `ENTRA-STALEADMIN-001`, `ENTRA-ROLEGROUP-001`, `ENTRA-APPS-002`, `ENTRA-PIM-005`.
+  - **Full registry rebuild** with `Build-Registry.py` against SCF `scf.db` 2026.1. Apart from `schemaVersion`/`dataVersion`, the only change from the in-place edit is the NIST 800-53 enrichment that is derived from SCuBA IDs via `scuba-nist-mapping.json`: 69 checks' `nist-800-53` mappings follow their new SCuBA policies (62 control IDs added, 37 removed). Every other field rebuilds byte-identical, which confirms the in-place `cisa-scuba` edit.
+
 ## [3.4.1] - 2026-06-13
 
 **Theme:** Maintenance & data hygiene. Corrects a false-automation claim (`ENTRA-SSPR-002`), restores CIS M365 v6 §5.2.4.1 coverage as `ENTRA-SSPR-003`, de-jargons the `StrykerReadiness` collector to `CriticalExposure` (M365-Assess [#968](https://github.com/Galvnyz/M365-Assess/issues/968)), materializes the deferred [#347](https://github.com/Galvnyz/CheckID/issues/347) CIS M365 v6 phase-1 enrichment fields, and adopts the initial ADR set ([#399](https://github.com/Galvnyz/CheckID/issues/399)). Patch release — data corrections only; no schema, registry-field, or module-API shape change (the collector value rename is downstream-coordinated and non-breaking).
