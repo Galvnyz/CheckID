@@ -5,10 +5,11 @@ All notable changes to the CheckID module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.7.0] - 2026-12-17
 
 ### Changed
 
+- **ISO/IEC 27001 view labelled as Annex A reference controls** ([Galvnyz/CheckID#356](https://github.com/Galvnyz/CheckID/issues/356), [Galvnyz/M365-Assess#871](https://github.com/Galvnyz/M365-Assess/issues/871)). `iso-27001.json` keeps the same control IDs as `iso-27002.json` (Annex A mirrors 27002's controls), and its label and description now say it is an Annex A reference view, not a certification verdict. `/local/` is git-ignored for licensed source documents.
 - **STIG mappings rebased on the DISA Microsoft Entra ID STIG V1R2** ([Galvnyz/M365-Assess#1098](https://github.com/Galvnyz/M365-Assess/issues/1098)). The previous `V-2603xx` IDs are not in the current DISA library. Ten checks now map to six of the ten Entra ID STIG rules: MFA `V-270233` (CAT I), lockout `V-270208`, consent banner via Terms of Use `V-270209`, privilege request notification `V-270255`, PIM `V-270335` and banned passwords `V-270475`. Checks mapped only to the retired IDs lose their `stig` entry. Not mapped: session lock (`V-270200`), 35-day inactive accounts (`V-270204`), audit off-loading (`V-270227`), and the 180-day password lifetime (`V-270239`), which conflicts with the CIS never-expire recommendation that `ENTRA-PASSWORD-001` checks. The registry's `stig` mapping count drops from 13 to 10 as a result; downstream mapping-count checks should expect it.
 - **`stig` framework groups by CAT.** New `groupBy: control-lookup` strategy with a `controlGroups` map (controlId to group key), for frameworks whose IDs are opaque. `stig.json` declares CAT I/II/III, scopes `totalControls` to the 10 Entra ID rules, and its description notes that DISA publishes no STIG for Exchange Online, SharePoint Online or Teams, while the Office 365 ProPlus STIG covers desktop apps configured on endpoints. STIG rule titles added to `framework-titles.json`.
 
