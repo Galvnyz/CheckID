@@ -5,6 +5,16 @@ All notable changes to the CheckID module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **CIS Benchmark prose removed from `WIN-*` and `AZ-*` descriptions** ([#420](https://github.com/Galvnyz/CheckID/issues/420)). 758 checks (all 454 `WIN-*` from the Windows Server 2025 benchmark and 304 of 360 `AZ-*` from the Azure benchmarks) carried benchmark Description text in `scf.controlDescription`, against `LICENSES/CIS-CONSUMER-SIDE.md`. Each is now a short CheckID-authored sentence written from the recommendation title by the new `scripts/cis_derived_description.py`, in `data/az-assess-source-checks.json`, `data/registry.json` and `candidates/az-candidates.json`. `Build-CisAzureCandidates.py` no longer copies the benchmark description into new candidates. Consumers that showed the long description will now show one sentence; licensed users can layer the original text back locally once the importer handles more benchmarks ([#421](https://github.com/Galvnyz/CheckID/issues/421)).
+
+### Added
+
+- `scripts/Validate-NoCisProse.py`, run in CI: fails when a check description, impact rationale or remediation note carries phrases typical of copied CIS prose, or when an `AzAssess` description runs past 300 characters.
+
 ## [3.7.0] - 2026-12-17
 
 ### Changed
