@@ -47,6 +47,7 @@ Beyond `registry.json` and `frameworks/*.json`, CheckID is the single source of 
 | File | Purpose | Consumed by |
 |------|---------|-------------|
 | `data/microsoft-first-party-appids.json` | Microsoft first-party AppId + owner-tenant allowlist | `ENTRA-ENTAPP-020` (exclude legitimate Microsoft SPs from foreign-app impersonation checks) |
+| `data/mitre-technique-map.json` | ATT&CK technique-to-tactic lookup (technique IDs do not encode the tactic) | `mitre-attack` framework grouping by tactic |
 
 Each canonical data file has a sibling `*.schema.json` and Pester coverage under `tests/`.
 
