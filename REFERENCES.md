@@ -81,4 +81,11 @@ git submodule add https://github.com/Galvnyz/CheckID.git lib/CheckID
 
 ### Secrets Required
 
-Cross-repo dispatch requires a `CROSS_REPO_TOKEN` secret (classic GitHub PAT with `repo` + `workflow` scopes) configured in CheckID, SecFrame, and each consumer repo.
+CheckID's cross-repo workflows (`notify-downstream*.yml`, `rebuild-*.yml`) mint short-lived tokens from a GitHub App with `actions/create-github-app-token`. Configure in CheckID:
+
+- Actions **variable** `DISPATCH_APP_ID`: the App's Client ID (or its numeric App ID)
+- Actions **secret** `DISPATCH_APP_PRIVATE_KEY`: the full contents of the App's `.pem` private key
+
+The App needs repository permissions **Contents: Read and write** and **Pull requests: Read and write** (Metadata: Read is automatic), and must be installed on CheckID, SecFrame, and every downstream repo the workflows dispatch to (M365-Assess, M365-Remediate, StrykerScan, EZ-CMMC). If any listed repo is missing from the installation, token creation fails for the whole job.
+
+SecFrame's `notify-checkid*.yml` still uses a `CROSS_REPO_TOKEN` PAT until it is moved to the same App.
