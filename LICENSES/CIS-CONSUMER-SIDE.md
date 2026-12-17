@@ -78,7 +78,8 @@ The "don't accidentally commit the prose" outcome is enforced at multiple layers
 4. **`tools/README.md`** — documents the constraint at the tool docs.
 5. **Importer stdout** — the script prints a licensing notice to stdout on every run.
 6. **Pester invariant guard** — `tests/registry-integrity.Tests.ps1` fails CI if `data/registry.json` ever contains a `cisAuthored` block. Unconditional — fires regardless of consumer state, since the canonical registry should never carry prose.
-7. **This file** — the canonical reference for the licensing posture.
+7. **Description guard** — `scripts/Validate-NoCisProse.py` (CI) fails when a check's `scf.controlDescription`, `impactRating.rationale` or `remediation.notes` carries phrases typical of benchmark prose, or when an `AzAssess` description exceeds 300 characters. Descriptions of CIS-sourced checks are written from the recommendation title by `scripts/cis_derived_description.py`.
+8. **This file** — the canonical reference for the licensing posture.
 
 If you discover a CheckID branch or PR that has accidentally committed `*.local.json` content, file an issue immediately (label `licensing`); the file should be removed from history.
 
