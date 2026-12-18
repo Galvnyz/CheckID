@@ -9,7 +9,7 @@
       "name": "Ensure Administrative accounts are cloud-only",
       "category": "CLOUDADMIN",
       "collector": "Entra",
-      "hasAutomatedCheck": false,
+      "hasAutomatedCheck": true,
       "licensing": "E3",
       "scfPrimary": "IAC-21.3",
       "scfAdditional": [
@@ -794,7 +794,7 @@
       "checkId": "ENTRA-ORGSETTING-004",
       "name": "Ensure shared bookings pages are restricted to select users",
       "category": "ORGSETTING",
-      "collector": "Entra",
+      "collector": "ExchangeOnline",
       "hasAutomatedCheck": true,
       "licensing": "E3",
       "scfPrimary": "IAC-21",
@@ -8254,7 +8254,7 @@
       "name": "SSPR enabled for admin accounts",
       "category": "SSPR",
       "collector": "Entra",
-      "hasAutomatedCheck": false,
+      "hasAutomatedCheck": true,
       "licensing": "E3",
       "scfPrimary": "IAC-21.3",
       "scfAdditional": [
