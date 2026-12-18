@@ -23045,7 +23045,7 @@
       "checkId": "ENTRA-ORGSETTING-004",
       "name": "Ensure shared bookings pages are restricted to select users",
       "category": "ORGSETTING",
-      "collector": "Entra",
+      "collector": "ExchangeOnline",
       "hasAutomatedCheck": true,
       "licensing": {
         "minimum": "E3"
@@ -39599,7 +39599,7 @@
       "name": "Ensure Administrative accounts are cloud-only",
       "category": "CLOUDADMIN",
       "collector": "Entra",
-      "hasAutomatedCheck": false,
+      "hasAutomatedCheck": true,
       "licensing": {
         "minimum": "E3"
       },
@@ -42591,7 +42591,7 @@
       "name": "SSPR enabled for admin accounts",
       "category": "SSPR",
       "collector": "Entra",
-      "hasAutomatedCheck": false,
+      "hasAutomatedCheck": true,
       "licensing": {
         "minimum": "E3"
       },

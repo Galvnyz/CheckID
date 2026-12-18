@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **`ENTRA-CLOUDADMIN-001` and `ENTRA-SSPR-002` are now marked automated.** Both carried `hasAutomatedCheck: false`, but M365-Assess evaluates them from Graph (cloud-only Global Admins from `onPremisesSyncEnabled`; admin SSPR from `authorizationPolicy.allowedToUseSSPR`). `registry.json` was edited in place, so the derived effort `complexity` for these two drops by one on the next full `Build-Registry.py` run.
+- **`ENTRA-ORGSETTING-004` (CIS 1.3.9 shared Bookings) moved to the `ExchangeOnline` collector.** Its only read path is Exchange (`Get-OrganizationConfig` `BookingsEnabled` and `Get-OwaMailboxPolicy` `BookingsMailboxCreationEnabled`), so M365-Assess emits it from the Exchange collector.
 - **CIS Benchmark prose removed from `WIN-*` and `AZ-*` descriptions** ([#420](https://github.com/Galvnyz/CheckID/issues/420)). 758 checks (all 454 `WIN-*` from the Windows Server 2025 benchmark and 304 of 360 `AZ-*` from the Azure benchmarks) carried benchmark Description text in `scf.controlDescription`, against `LICENSES/CIS-CONSUMER-SIDE.md`. Each is now a short CheckID-authored sentence written from the recommendation title by the new `scripts/cis_derived_description.py`, in `data/az-assess-source-checks.json`, `data/registry.json` and `candidates/az-candidates.json`. `Build-CisAzureCandidates.py` no longer copies the benchmark description into new candidates. Consumers that showed the long description will now show one sentence; licensed users can layer the original text back locally once the importer handles more benchmarks ([#421](https://github.com/Galvnyz/CheckID/issues/421)).
 
 ### Added
