@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **`DNS-SPF-002` SPF enforcement** (Medium). `DNS-SPF-001` only checks that an SPF record exists; this check scores what the record does: Fail on `+all`, `?all`, no `all` mechanism, more than 10 DNS lookups, or two `v=spf1` records (the last two are RFC 7208 PermError); Warning on `~all` when the domain's DMARC is missing or at `p=none`; Pass on `-all`, or on `~all` behind DMARC `p=quarantine`/`p=reject` (matches CISA SCuBA MS.EXO.2.2v3, which accepts either fail qualifier). Mapped to SCF END-08 + NET-10 and SCuBA MS.EXO.2.2v3. A separate ID keeps CIS 2.1.8 (record published) unchanged on `DNS-SPF-001`.
+- **`DNS-MTASTS-001` MTA-STS** (Low). Fails when a mail-receiving domain has no `_mta-sts` record, the HTTPS policy can't be fetched, or the policy is `mode: none`, or when an `enforce` policy's `mx:` lines miss a live MX host; Warning on `mode: testing`. Mapped to SCF NET-12 + CRY-03.
+
 ### Fixed
 
 - **CIS Benchmark prose removed from `WIN-*` and `AZ-*` descriptions** ([#420](https://github.com/Galvnyz/CheckID/issues/420)). 758 checks (all 454 `WIN-*` from the Windows Server 2025 benchmark and 304 of 360 `AZ-*` from the Azure benchmarks) carried benchmark Description text in `scf.controlDescription`, against `LICENSES/CIS-CONSUMER-SIDE.md`. Each is now a short CheckID-authored sentence written from the recommendation title by the new `scripts/cis_derived_description.py`, in `data/az-assess-source-checks.json`, `data/registry.json` and `candidates/az-candidates.json`. `Build-CisAzureCandidates.py` no longer copies the benchmark description into new candidates. Consumers that showed the long description will now show one sentence; licensed users can layer the original text back locally once the importer handles more benchmarks ([#421](https://github.com/Galvnyz/CheckID/issues/421)).

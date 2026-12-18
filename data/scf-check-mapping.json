@@ -1312,6 +1312,102 @@
       }
     },
     {
+      "checkId": "DNS-SPF-002",
+      "name": "Ensure SPF records fail unauthorized senders and stay within the DNS lookup limit",
+      "category": "SPF",
+      "collector": "DNS",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "END-08",
+      "scfAdditional": [
+        "NET-10"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Failure to make SPF fail unauthorized senders (+all, ?all, no all, PermError from too many lookups or duplicate records) exposes the tenant to: spoofed mail that SPF does not fail. Medium, not High: enforcing DMARC with DKIM still blocks exact-domain spoofing.",
+      "cisaScubaControlId": "MS.EXO.2.2v3",
+      "remediation": {
+        "notes": "End each sending domain's SPF record in -all (or ~all when DMARC is at p=quarantine or p=reject), publish exactly one v=spf1 record per domain, and flatten or remove include: chains that push the record past 10 DNS lookups."
+      },
+      "rationale": "Publishing an SPF record is not enough on its own: the record's final all mechanism decides what happens to mail from servers it does not list. +all authorizes every server on the internet, ?all and a missing all mechanism return neutral, and a record that needs more than 10 DNS lookups or is published twice returns PermError, which most receivers treat as no SPF at all.",
+      "impact": "Receivers cannot fail spoofed mail on SPF for the affected domains. Where DMARC is also missing or at p=none, phishing mail that impersonates the domain is delivered with no authentication failure.",
+      "references": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc7208#section-4.6.4",
+          "title": "RFC 7208 §4.6.4 — DNS lookup limits"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure",
+          "title": "Microsoft Learn — Set up SPF to help prevent spoofing"
+        },
+        {
+          "url": "https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/exo.md#msexo22v3",
+          "title": "CISA SCuBA MS.EXO.2.2v3 — SPF policy fails all non-approved senders"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.DS-02"
+        },
+        "soc2": {
+          "controlId": "CC6.6"
+        }
+      },
+      "effortOverride": {
+        "complexity": 2,
+        "isPhased": false,
+        "phaseCount": 1,
+        "disruptionRisk": true,
+        "disruptionScope": "service",
+        "rationale": "Changing the all qualifier or flattening includes is a single DNS edit, but moving to -all before every legitimate sender is listed can cause third-party mail to be rejected."
+      }
+    },
+    {
+      "checkId": "DNS-MTASTS-001",
+      "name": "Ensure MTA-STS is published in enforce mode for all mail-receiving domains",
+      "category": "MTA-STS",
+      "collector": "DNS",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "NET-12",
+      "scfAdditional": [
+        "CRY-03"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Failure to enforce MTA-STS exposes the tenant to: TLS downgrade or MX redirection of inbound mail by an attacker on the SMTP path. Low, not Medium: it needs an active man-in-the-middle position, and Exchange Online already offers TLS on every connection.",
+      "remediation": {
+        "notes": "Publish a _mta-sts TXT record (v=STSv1; id=...) and a policy file at https://mta-sts.<domain>/.well-known/mta-sts.txt whose mx: lines cover the domain's MX hosts, run it in mode: testing with TLS-RPT reporting, then move to mode: enforce."
+      },
+      "rationale": "MTA-STS (RFC 8461) lets a domain tell sending servers to require TLS with a valid certificate when delivering to its MX hosts, and to refuse delivery rather than fall back to plaintext. Exchange Online honours MTA-STS for outbound mail and supports it for inbound domains whose MX points to Exchange Online.",
+      "impact": "Inbound mail can be downgraded to plaintext or redirected to an attacker-controlled server by anyone able to tamper with SMTP traffic or DNS responses between the sender and the domain, exposing message contents in transit.",
+      "references": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8461",
+          "title": "RFC 8461 — SMTP MTA Strict Transport Security (MTA-STS)"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/purview/enhancing-mail-flow-with-mta-sts",
+          "title": "Microsoft Learn — Enhancing mail flow with MTA-STS"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8460",
+          "title": "RFC 8460 — SMTP TLS Reporting (TLS-RPT)"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.DS-02"
+        }
+      },
+      "effortOverride": {
+        "complexity": 3,
+        "isPhased": true,
+        "phaseCount": 2,
+        "disruptionRisk": true,
+        "disruptionScope": "service",
+        "rationale": "Needs a DNS record plus an HTTPS-hosted policy file with a valid certificate. Run testing mode with TLS-RPT first: an enforce policy whose mx: lines miss a real MX host makes compliant senders refuse delivery."
+      }
+    },
+    {
       "checkId": "DEFENDER-MALWARE-002",
       "name": "Ensure comprehensive attachment filtering is applied",
       "category": "MALWARE",
