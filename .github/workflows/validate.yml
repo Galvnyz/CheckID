@@ -291,6 +291,7 @@ jobs:
           python -m py_compile scripts/Validate-NoDuplicateKeys.py
           python -m py_compile scripts/Validate-NoCisProse.py
           python -m py_compile scripts/cis_derived_description.py
+          python -m py_compile tools/import-cis-prose.py
           echo "All Python scripts compile clean"
 
       - name: Validate no duplicate JSON keys
@@ -300,10 +301,10 @@ jobs:
         run: python scripts/Validate-NoCisProse.py
 
       - name: Install Python test dependencies
-        run: pip install pytest
+        run: pip install pytest openpyxl
 
       - name: Run Python tests
-        run: python -m pytest tests/test_generate_rationale.py -v
+        run: python -m pytest tests -v
 
       - name: Validate all data/ JSON files are valid UTF-8
         run: |

@@ -373,38 +373,17 @@ Describe 'Control Registry Integrity' {
         }
     }
 
-    It '#347 phase 2 — cisAuthored, when present, has only allowed fields with non-empty strings' {
-        $cisMapped = $checks | Where-Object { $_.frameworks.PSObject.Properties.Name -contains 'cis-m365-v6' }
-        $allowedFields = @('description','rationale','impact','remediation','audit','additionalInfo')
-        foreach ($check in $cisMapped) {
-            $cis = $check.frameworks.'cis-m365-v6'
-            if ($cis.PSObject.Properties.Name -contains 'cisAuthored') {
-                $authored = $cis.cisAuthored
-                $authoredFields = $authored.PSObject.Properties.Name
-                $authoredFields.Count | Should -BeGreaterThan 0 `
-                    -Because "$($check.checkId).frameworks.cis-m365-v6.cisAuthored, when present, must contain at least one field"
-                foreach ($f in $authoredFields) {
-                    $f | Should -BeIn $allowedFields `
-                        -Because "$($check.checkId) cisAuthored field '$f' must be one of: $($allowedFields -join ', ')"
-                    $authored.$f | Should -Not -BeNullOrEmpty `
-                        -Because "$($check.checkId) cisAuthored.$f must be a non-empty string"
-                }
-            }
-        }
-    }
-
     It '#347 phase 2 — public registry.json must NEVER carry cisAuthored prose (CC BY-NC-SA + CIS member terms)' {
         # Under #347 phase-2 architecture (output separation), the canonical
-        # data/registry.json is built WITHOUT prose regardless of whether the
+        # data/registry.json is built WITHOUT prose regardless of whether any
         # local consumer artifact exists. Prose merging happens to a separate
         # data/registry.local.json file. This invariant therefore fires
-        # unconditionally — no skip path. See LICENSES/CIS-CONSUMER-SIDE.md.
+        # unconditionally, for every framework. See LICENSES/CIS-CONSUMER-SIDE.md.
         $offenders = @()
         foreach ($check in $checks) {
-            if ($check.frameworks.PSObject.Properties.Name -contains 'cis-m365-v6') {
-                $cis = $check.frameworks.'cis-m365-v6'
-                if ($cis.PSObject.Properties.Name -contains 'cisAuthored') {
-                    $offenders += $check.checkId
+            foreach ($framework in $check.frameworks.PSObject.Properties) {
+                if ($framework.Value.PSObject.Properties.Name -contains 'cisAuthored') {
+                    $offenders += "$($check.checkId) ($($framework.Name))"
                 }
             }
         }

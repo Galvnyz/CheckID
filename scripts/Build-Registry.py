@@ -198,22 +198,49 @@ def load_scuba_nist_mapping(repo_root: Path) -> dict:
     return data.get("controls", {})
 
 
-def load_cis_authored_local(repo_root: Path) -> dict:
-    """Phase 2 of #347 (Path A consumer-side) — load CIS-authored prose from a
-    consumer's local artifact when present.
+CIS_AUTHORED_SUFFIX = "-authored.local.json"
+CIS_AUTHORED_FIELDS = ("description", "rationale", "impact",
+                       "remediation", "audit", "additionalInfo")
 
-    Returns {cisId: {description, rationale, impact, remediation, audit,
-    additionalInfo}} or {} when the artifact is absent (the public CheckID flow).
 
-    The artifact is gitignored — public registries built by CI never have prose;
+def load_cis_authored_local(repo_root: Path) -> dict[str, dict]:
+    """Load CIS-authored prose from a consumer's local artifacts when present
+    (#347 phase 2, #421).
+
+    Returns {frameworkKey: {cisId: {description, rationale, impact, remediation,
+    audit, additionalInfo}}}, one entry per data/<frameworkKey>-authored.local.json,
+    or {} when there are none (the public CheckID flow).
+
+    The artifacts are gitignored — public registries built by CI never have prose;
     only consumer-local builds run by members against their licensed XLSX do.
     See LICENSES/CIS-CONSUMER-SIDE.md.
     """
-    path = repo_root / "data" / "cis-m365-v6-authored.local.json"
-    if not path.exists():
-        return {}
-    data = _strict_load_json(path)
-    return data.get("controls", {})
+    authored = {}
+    for path in sorted((repo_root / "data").glob(f"cis-*{CIS_AUTHORED_SUFFIX}")):
+        controls = _strict_load_json(path).get("controls", {})
+        if controls:
+            authored[path.name[:-len(CIS_AUTHORED_SUFFIX)]] = controls
+    return authored
+
+
+def merge_cis_authored(checks: list[dict], authored: dict[str, dict]) -> dict[str, int]:
+    """Add cisAuthored prose to each check's matching CIS framework block.
+
+    Edits `checks` in place and returns {frameworkKey: checks merged}, with a zero
+    for an artifact whose framework no check maps to.
+    """
+    merged = {key: 0 for key in authored}
+    for chk in checks:
+        for key, controls in authored.items():
+            block = chk.get("frameworks", {}).get(key)
+            if not block:
+                continue
+            prose = controls.get(block.get("controlId"), {})
+            cleaned = {k: v for k, v in prose.items() if k in CIS_AUTHORED_FIELDS and v}
+            if cleaned:
+                block["cisAuthored"] = cleaned
+                merged[key] += 1
+    return merged
 
 
 def merge_control_ids(primary: list[str], secondary_str: str) -> str:
@@ -893,8 +920,9 @@ def main():
         print(f"Loaded SCuBA NIST mapping ({len(scuba_nist)} policies)")
     cis_authored_local = load_cis_authored_local(REPO_ROOT)
     if cis_authored_local:
-        print(f"Loaded LOCAL CIS-authored prose ({len(cis_authored_local)} recommendations) "
-              f"— consumer-side artifact, not committed.")
+        for key, controls in cis_authored_local.items():
+            print(f"Loaded LOCAL CIS-authored prose for {key} ({len(controls)} recommendations) "
+                  f"— consumer-side artifact, not committed.")
 
     # Connect to SCF database
     print(f"Connecting to SCF database at {args.scf_db}")
@@ -1191,7 +1219,7 @@ def main():
         json.dump(registry, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
-    # Phase 2 of #347 (Path A consumer-side): when the local CIS-authored prose
+    # Phase 2 of #347 (Path A consumer-side): when a local CIS-authored prose
     # artifact is present, ALSO write a separate prose-merged registry to
     # data/registry.local.json. This stays gitignored. The consumer's downstream
     # tooling reads the .local.json when it exists, falls back to registry.json.
@@ -1207,26 +1235,14 @@ def main():
         # gate guards `json.load*` calls that read input files, which a
         # roundtrip on an in-memory dict isn't.
         local_registry = copy.deepcopy(registry)
-        valid_fields = ("description", "rationale", "impact",
-                        "remediation", "audit", "additionalInfo")
-        merged_count = 0
-        for chk in local_registry.get("checks", []):
-            cis_block = chk.get("frameworks", {}).get("cis-m365-v6")
-            if not cis_block:
-                continue
-            cid = cis_block.get("controlId")
-            authored = cis_authored_local.get(cid, {}) if cid else {}
-            cleaned = {k: v for k, v in authored.items()
-                       if k in valid_fields and v}
-            if cleaned:
-                cis_block["cisAuthored"] = cleaned
-                merged_count += 1
+        merged = merge_cis_authored(local_registry.get("checks", []), cis_authored_local)
         with open(local_out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(local_registry, f, indent=2, ensure_ascii=False)
             f.write("\n")
         print(f"Writing prose-enriched LOCAL registry to {local_out}")
-        print(f"  Merged cisAuthored prose into {merged_count} CIS-mapped checks. "
-              f"This file is gitignored and must NOT be committed.")
+        for key, count in merged.items():
+            print(f"  Merged cisAuthored prose into {count} checks mapped to {key}.")
+        print("  This file is gitignored and must NOT be committed.")
 
     # Summary
     fw_counts = defaultdict(int)

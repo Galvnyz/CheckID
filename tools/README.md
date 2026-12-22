@@ -4,36 +4,55 @@ Consumer-side scripts that don't ship as part of the registry build pipeline. Ea
 
 ## `import-cis-prose.py`
 
-**Purpose.** Imports CIS-authored prose (Description, Rationale Statement, Impact Statement, Remediation Procedure, Audit Procedure, Additional Information) from your licensed copy of the CIS M365 v6 spreadsheet into a gitignored local artifact at `data/cis-m365-v6-authored.local.json`. Once present, `scripts/Build-Registry.py` merges this prose into each check's `frameworks.cis-m365-v6.cisAuthored` block during build.
+**Purpose.** Imports CIS-authored prose (Description, Rationale Statement, Impact Statement, Remediation Procedure, Audit Procedure, Additional Information) from your licensed copy of any CIS Benchmark spreadsheet into a gitignored local artifact, `data/<framework-key>-authored.local.json`. Once present, `scripts/Build-Registry.py` merges the prose into the `frameworks.<framework-key>.cisAuthored` block of every check mapped to that benchmark.
 
 **Why it's here, not in `scripts/`.** The CIS SecureSuite membership agreement permits members to use CIS Benchmark content for internal use within the member organization but does not permit public redistribution. CheckID respects this constraint: the public repository ships the *structure* (the `cisAuthored` schema block) and the *importer*, but never the prose itself. Each consumer populates their local artifact from their own licensed copy. See [`LICENSES/CIS-CONSUMER-SIDE.md`](../LICENSES/CIS-CONSUMER-SIDE.md) for the full posture.
 
 **Prerequisites.**
 
-- A licensed copy of `CIS_Microsoft_365_Foundations_Benchmark_v6.0.1.xlsx` (CIS SecureSuite membership grants this)
+- A licensed copy of the benchmark spreadsheet (CIS SecureSuite membership grants this)
 - Python 3.11+ with `openpyxl` (`pip install openpyxl`)
 
-**Default location for the XLSX.** `../SecFrame/CIS/CIS_Microsoft_365_Foundations_Benchmark_v6.0.1.xlsx` (matches the existing `scripts/Build-CisM365Crosswalk.py` convention). Override with `--cis-dir`.
+**Which benchmark.** The framework key comes from the spreadsheet's file name, so keep the name CIS gives it. The major version ends the key.
+
+| Spreadsheet | Framework key |
+|---|---|
+| `CIS_Microsoft_365_Foundations_Benchmark_v7.0.0.xlsx` | `cis-m365-v7` |
+| `CIS_Microsoft_365_Foundations_Benchmark_v6.0.1.xlsx` | `cis-m365-v6` |
+| `CIS_Microsoft_Dynamics_365_Power_Platform_v1.0.1.xlsx` | `cis-power-platform-v1` |
+| `CIS_Microsoft_Intune_for_Windows_11_Benchmark_v5.0.1.xlsx` | `cis-intune-win11-v5` |
+| `CIS_Microsoft_Intune_for_Microsoft_Defender_Antivirus_Benchmark_v1.0.1.xlsx` | `cis-intune-defender-av-v1` |
+| `CIS_Microsoft_Edge_Benchmark_v5.0.1.xlsx` | `cis-edge-v5` |
+| `CIS_Microsoft_Office_Enterprise_Benchmark_v2.0.0.xlsx` | `cis-office-enterprise-v2` |
+| `CIS_Microsoft_Windows_Server_2025_Benchmark_v2.0.0.xlsx` | `cis-windows-server-2025-v2` |
+
+Any other CIS benchmark gets a key built from its name. When a folder holds two releases of the same major version, the newer one is used. `Certification` spreadsheets are skipped.
+
+**Default location.** `../SecFrame/CIS/`. Override with `--cis-dir`, or name one spreadsheet with `--file`.
 
 **Usage.**
 
 ```bash
-# All fields
+# Every benchmark found in the default folder
 python tools/import-cis-prose.py
 
-# Custom XLSX location
-python tools/import-cis-prose.py --cis-dir /path/to/cis-files
+# See what a folder holds, then import one benchmark from it
+python tools/import-cis-prose.py --cis-dir /path/to/cis-files --list
+python tools/import-cis-prose.py --cis-dir /path/to/cis-files --benchmark cis-m365-v7
+
+# One spreadsheet by path
+python tools/import-cis-prose.py --file /path/to/CIS_Microsoft_Edge_Benchmark_v5.0.1.xlsx
 
 # Subset of fields (e.g., audit procedure only for verifier UX)
-python tools/import-cis-prose.py --include description,rationale
+python tools/import-cis-prose.py --include audit
 
-# Then rebuild the registry to merge the prose into your local registry.json
+# Then rebuild the registry to merge the prose into your local registry
 python scripts/Build-Registry.py
 ```
 
-**Output.** `data/cis-m365-v6-authored.local.json` — gitignored. Contains a `_warning` field reminding consumers not to commit or redistribute.
+**Output.** One `data/<framework-key>-authored.local.json` per benchmark, all gitignored. Each contains a `_warning` field reminding consumers not to commit or redistribute.
 
-**Build-Registry consumption.** When this local artifact is present, `scripts/Build-Registry.py` writes **two** files:
+**Build-Registry consumption.** When at least one local artifact is present, `scripts/Build-Registry.py` writes **two** files:
 - `data/registry.json` — canonical, NEVER contains CIS-authored prose (always safe to commit)
 - `data/registry.local.json` — prose-enriched variant, gitignored
 

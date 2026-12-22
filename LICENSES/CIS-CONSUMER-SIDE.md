@@ -2,7 +2,7 @@
 
 ## Summary
 
-CheckID does **not** redistribute CIS-authored Benchmark prose (Description, Rationale Statement, Impact Statement, Remediation Procedure, Audit Procedure, Additional Information). The public repository ships the **structure** to accept this content (the `frameworks.cis-m365-v6.cisAuthored` block in `data/registry.schema.json`) and a **consumer-side importer** ([`tools/import-cis-prose.py`](../tools/import-cis-prose.py)) that imports prose from a consumer's own licensed CIS spreadsheet into a gitignored local artifact (`data/cis-m365-v6-authored.local.json`).
+CheckID does **not** redistribute CIS-authored Benchmark prose (Description, Rationale Statement, Impact Statement, Remediation Procedure, Audit Procedure, Additional Information). The public repository ships the **structure** to accept this content (the `frameworks.<framework-key>.cisAuthored` block in `data/registry.schema.json`) and a **consumer-side importer** ([`tools/import-cis-prose.py`](../tools/import-cis-prose.py)) that imports prose from a consumer's own licensed CIS spreadsheet into gitignored local artifacts (`data/<framework-key>-authored.local.json`, one per benchmark).
 
 This document records *why* — what the relevant CIS terms say, what they permit, and what they forbid — and *how* — the technical mechanism that respects the constraint.
 
@@ -51,9 +51,9 @@ By placing the importer in `tools/` and gitignoring the output, CheckID:
 |---|---|---|
 | `tools/import-cis-prose.py` | Consumer-side importer (reads licensed XLSX, emits local prose JSON) | ✅ Public |
 | `data/registry.schema.json` `$defs.cisAuthoredProse` | Schema for the prose block | ✅ Public |
-| `data/cis-m365-v6-authored.local.json` | Local prose artifact populated by the importer | ❌ Gitignored |
+| `data/<framework-key>-authored.local.json` | Local prose artifacts populated by the importer, one per benchmark (e.g. `cis-m365-v7`) | ❌ Gitignored |
 | `data/registry.json` | Canonical registry — **never** carries CIS prose, regardless of whether the local artifact is present | ✅ Public |
-| `data/registry.local.json` | Prose-enriched registry built alongside `registry.json` when the local artifact is present | ❌ Gitignored |
+| `data/registry.local.json` | Prose-enriched registry built alongside `registry.json` when a local artifact is present | ❌ Gitignored |
 | `scripts/Build-Registry.py` | Always writes the canonical `registry.json` prose-free; additionally writes `registry.local.json` with prose merged when consumer artifact is present | ✅ Public |
 | `.gitignore` | Excludes `*.local.json` and both specific paths | ✅ Public |
 
@@ -62,7 +62,7 @@ By placing the importer in `tools/` and gitignoring the output, CheckID:
 `scripts/Build-Registry.py` always writes two files when the consumer artifact is present:
 
 1. **`data/registry.json`** — canonical registry. **Never** contains CIS-authored prose, regardless of consumer state. This is what gets committed and what CI validates against.
-2. **`data/registry.local.json`** — prose-enriched variant. Same shape, but every CIS-mapped check that has matching prose in the local artifact gets a populated `frameworks.cis-m365-v6.cisAuthored` block. Gitignored.
+2. **`data/registry.local.json`** — prose-enriched variant. Same shape, but every CIS-mapped check that has matching prose in the local artifact gets a populated `cisAuthored` block under that benchmark's framework key. Gitignored.
 
 When the consumer artifact is absent (the normal CI flow, or any consumer who hasn't run the importer), `Build-Registry.py` writes only `registry.json`. The architecture means **a developer can rebuild locally without contaminating their committable diff** — `registry.json` always reflects what's safe to commit.
 
@@ -73,11 +73,11 @@ Downstream consumers who want the prose layer load `data/registry.local.json` if
 The "don't accidentally commit the prose" outcome is enforced at multiple layers:
 
 1. **Output separation** — `Build-Registry.py` writes prose to `registry.local.json`, never to `registry.json`. The committable artifact is structurally separate from the prose-bearing artifact.
-2. **`.gitignore`** — `*.local.json`, `data/cis-m365-v6-authored.local.json`, and `data/registry.local.json` are explicitly excluded.
+2. **`.gitignore`** — `*.local.json`, `data/cis-*-authored.local.json`, and `data/registry.local.json` are explicitly excluded.
 3. **Output `_warning` field** — every generated artifact carries a `_warning` reminding the consumer of the constraint at the data layer.
 4. **`tools/README.md`** — documents the constraint at the tool docs.
 5. **Importer stdout** — the script prints a licensing notice to stdout on every run.
-6. **Pester invariant guard** — `tests/registry-integrity.Tests.ps1` fails CI if `data/registry.json` ever contains a `cisAuthored` block. Unconditional — fires regardless of consumer state, since the canonical registry should never carry prose.
+6. **Pester invariant guard** — `tests/registry-integrity.Tests.ps1` fails CI if `data/registry.json` ever contains a `cisAuthored` block under any framework. Unconditional — fires regardless of consumer state, since the canonical registry should never carry prose.
 7. **Description guard** — `scripts/Validate-NoCisProse.py` (CI) fails when a check's `scf.controlDescription`, `impactRating.rationale` or `remediation.notes` carries phrases typical of benchmark prose, or when an `AzAssess` description exceeds 300 characters. Descriptions of CIS-sourced checks are written from the recommendation title by `scripts/cis_derived_description.py`.
 8. **This file** — the canonical reference for the licensing posture.
 
@@ -87,7 +87,7 @@ If you discover a CheckID branch or PR that has accidentally committed `*.local.
 
 When downstream tooling renders the prose from `cisAuthored` blocks, the rendering surface should display:
 
-1. CIS attribution: *"Source: CIS Microsoft 365 Foundations Benchmark v6.0.1 (© Center for Internet Security, Inc.)."*
+1. CIS attribution naming the benchmark and version, for example: *"Source: CIS Microsoft 365 Foundations Benchmark v7.0.0 (© Center for Internet Security, Inc.)."* The artifact's `source` field holds the spreadsheet name.
 2. Link to the CIS Benchmarks page: `https://www.cisecurity.org/cis-benchmarks/`
 3. License notice when the consumer is a non-member rendering content for a non-internal audience.
 
@@ -97,7 +97,7 @@ Member consumers rendering for internal use have less stringent attribution requ
 
 If CIS grants CheckID explicit per-project redistribution permission, the central-data swap requires:
 
-1. Replace the `*.local.json` consumer-side workflow with a centrally-shipped `data/cis-m365-v6-authored.json` artifact.
+1. Replace the `*.local.json` consumer-side workflow with centrally-shipped `data/<framework-key>-authored.json` artifacts.
 2. Update `scripts/Build-Registry.py` to read from the central path.
 3. Document attribution requirements in this file.
 4. Coordinate with downstream consumers on the migration.
