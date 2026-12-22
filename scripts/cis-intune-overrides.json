@@ -1,0 +1,647 @@
+{
+  "cis-intune-win11-v5": {
+    "setting": {
+      "4.5.1": "device_vendor_msft_policy_config_admx_mss-legacy_pol_mss_autoadminlogon",
+      "4.5.6": "device_vendor_msft_policy_config_admx_mss-legacy_pol_mss_keepalivetime_keepalivetime",
+      "4.5.11": "device_vendor_msft_policy_config_admx_mss-legacy_pol_mss_tcpmaxdataretransmissions_tcpmaxdataretransmissions",
+      "4.6.4.1": "device_vendor_msft_policy_config_admx_dnsclient_turn_off_multicast",
+      "4.6.17.1": "device_vendor_msft_policy_config_admx_windowsconnectnow_wcn_enableregistrar",
+      "4.6.18.1": "device_vendor_msft_policy_config_admx_wcm_wcm_minimizeconnections_wcm_minimizeconnections_options",
+      "4.7.3": "device_vendor_msft_policy_config_printers_configurerpcconnectionpolicy_rpcconnectionprotocol_enum",
+      "4.7.4": "device_vendor_msft_policy_config_printers_configurerpcconnectionpolicy_rpcconnectionauthentication_enum",
+      "4.7.5": "device_vendor_msft_policy_config_printers_configurerpclistenerpolicy_rpcauthenticationprotocol_enum",
+      "4.7.6": "device_vendor_msft_policy_config_printers_configurerpclistenerpolicy_rpclistenerprotocols_enum",
+      "4.7.9": "device_vendor_msft_policy_config_printers_configurecopyfilespolicy_copyfilespolicy_enum",
+      "4.7.11": "device_vendor_msft_policy_config_printers_pointandprintrestrictions_pointandprint_nowarningnoelevationonupdate_enum",
+      "4.10.4.1": "device_vendor_msft_policy_config_admx_auditsettings_includecmdline",
+      "4.10.5.1": "device_vendor_msft_policy_config_admx_credssp_allowencryptionoracle_allowencryptionoracledrop",
+      "4.10.9.1.2": "device_vendor_msft_policy_config_deviceinstallation_preventinstallationofmatchingdevicesetupclasses_deviceinstall_classes_deny_retroactive",
+      "4.10.19.1": "device_vendor_msft_policy_config_admx_grouppolicy_enablecdp",
+      "4.10.20.1.3": "user_vendor_msft_policy_config_admx_helpandsupport_hpimplicitfeedback",
+      "4.10.20.1.4": "device_vendor_msft_policy_config_admx_icm_nc_exitonisp",
+      "4.10.20.1.9": "device_vendor_msft_policy_config_admx_icm_shellremoveorderprints_2",
+      "4.10.20.1.10": "device_vendor_msft_policy_config_admx_icm_shellremovepublishtoweb_2",
+      "4.10.20.1.11": "device_vendor_msft_policy_config_admx_icm_winmsg_noinstrumentation_2",
+      "4.10.20.1.12": "device_vendor_msft_policy_config_admx_icm_ceipenable",
+      "4.10.20.1.13": "device_vendor_msft_policy_config_admx_icm_pch_donotreport",
+      "4.10.23.1": "device_vendor_msft_policy_config_admx_kerberos_devicepkinitenabled_devicepkinitbehavior",
+      "4.10.26.7": "device_vendor_msft_policy_config_credentialproviders_allowpinlogon",
+      "4.10.30.1": "device_vendor_msft_policy_config_remoteassistance_unsolicitedremoteassistance",
+      "4.10.40.5.1": "device_vendor_msft_policy_config_admx_msdt_msdtsupportprovider",
+      "4.10.44.1.1": "device_vendor_msft_policy_config_admx_w32time_w32time_policy_enable_ntpclient",
+      "4.10.44.1.2": "device_vendor_msft_policy_config_admx_w32time_w32time_policy_enable_ntpserver",
+      "4.11.5.1": "user_vendor_msft_policy_config_attachmentmanager_donotpreservezoneinformation",
+      "4.11.5.2": "user_vendor_msft_policy_config_attachmentmanager_notifyantivirusprograms",
+      "4.11.6.3": "device_vendor_msft_policy_config_autoplay_turnoffautoplay_autorun_box",
+      "4.11.7.1.1": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions",
+      "4.11.7.1.4": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvallowdra_name",
+      "4.11.7.1.5": "device_vendor_msft_bitlocker_fixeddrivesrecoveryoptions_fdvactivedirectorybackupdropdown_name",
+      "4.11.7.2.1": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions",
+      "4.11.7.2.4": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osallowdra_name",
+      "4.11.7.2.5": "device_vendor_msft_bitlocker_systemdrivesrecoveryoptions_osactivedirectorybackupdropdown_name",
+      "4.11.7.3.1": "device_vendor_msft_bitlocker_removabledrivesrequireencryption",
+      "4.11.7.3.2": "device_vendor_msft_bitlocker_removabledrivesrequireencryption_rdvcrossorg",
+      "4.11.15.1.1": "device_vendor_msft_policy_config_eventlogservice_controleventlogbehavior",
+      "4.11.15.1.2": "device_vendor_msft_policy_config_eventlogservice_specifymaximumfilesizeapplicationlog_channel_logmaxsize",
+      "4.11.15.2.2": "device_vendor_msft_policy_config_eventlogservice_specifymaximumfilesizesecuritylog_channel_logmaxsize",
+      "4.11.15.3.2": "device_vendor_msft_policy_config_admx_eventlog_channel_logmaxsize_3_channel_logmaxsize",
+      "4.11.15.4.2": "device_vendor_msft_policy_config_eventlogservice_specifymaximumfilesizesystemlog_channel_logmaxsize",
+      "4.11.18.1": "device_vendor_msft_policy_config_admx_windowsexplorer_enablesmartscreen_enablesmartscreendropdown",
+      "4.11.30.1": "user_vendor_msft_policy_config_admx_sharing_noinplacesharing",
+      "4.11.35.4.3.1": "device_vendor_msft_policy_config_admx_terminalserver_ts_client_com",
+      "4.11.35.4.3.3": "device_vendor_msft_policy_config_admx_terminalserver_ts_client_lpt",
+      "4.11.35.4.3.4": "device_vendor_msft_policy_config_admx_terminalserver_ts_client_pnp",
+      "4.11.35.4.9.3": "device_vendor_msft_policy_config_admx_terminalserver_ts_security_layer_policy_ts_security_layer",
+      "4.11.35.4.9.5": "device_vendor_msft_policy_config_remotedesktopservices_clientconnectionencryptionlevel_ts_encryption_level",
+      "4.11.35.4.10.1": "device_vendor_msft_policy_config_admx_terminalserver_ts_sessions_idle_limit_2_ts_sessions_idlelimittext",
+      "4.11.35.4.11.1": "device_vendor_msft_policy_config_admx_terminalserver_ts_temp_delete",
+      "4.11.48.1": "device_vendor_msft_policy_config_admx_msi_safeforscripting",
+      "4.11.49.2": "device_vendor_msft_policy_config_windowslogon_allowautomaticrestartsignon",
+      "4.11.51.2.1": "user_vendor_msft_policy_config_admx_windowsmediaplayer_policycodecupdate",
+      "4.11.53.1": "device_vendor_msft_policy_config_windowspowershell_turnonpowershellscriptblocklogging",
+      "4.11.54.2.2": "device_vendor_msft_policy_config_remotemanagement_allowremoteservermanagement",
+      "95.1": "device_vendor_msft_policy_config_newsandinterests_allownewsandinterests"
+    },
+    "accept": {
+      "4.5.12": {
+        "op": "in",
+        "values": [
+          "50",
+          "60",
+          "70",
+          "80",
+          "90"
+        ]
+      },
+      "4.7.5": {
+        "op": "in",
+        "values": [
+          "0",
+          "1"
+        ]
+      },
+      "4.10.9.1.3": {
+        "op": "includes",
+        "items": [
+          [
+            "{d48179be-ec20-11d1-b6b8-00c04fa372a7}"
+          ],
+          [
+            "{7ebefbc0-3200-11d2-b4c2-00a0C9697d07}"
+          ],
+          [
+            "{c06ff265-ae09-48f0-812c-16753d7cba83}"
+          ],
+          [
+            "{6bdd1fc1-810f-11d0-bec7-08002be2092f}"
+          ]
+        ]
+      },
+      "4.11.7.2.9": {
+        "op": "in",
+        "values": [
+          "1",
+          "2"
+        ]
+      },
+      "4.11.7.4": {
+        "op": "in",
+        "values": [
+          "6",
+          "7"
+        ]
+      },
+      "4.11.7.5": {
+        "op": "in",
+        "values": [
+          "6",
+          "7"
+        ]
+      },
+      "4.11.7.6": {
+        "op": "in",
+        "values": [
+          "6",
+          "7"
+        ]
+      },
+      "4.11.35.4.10.1": {
+        "op": "in",
+        "values": [
+          "60000",
+          "300000",
+          "600000",
+          "900000"
+        ]
+      },
+      "6.3": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.4": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.7": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.8": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.9": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.12": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.13": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.14": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.16": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.17": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.26": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "6.2": {
+        "op": "in",
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "6.18": {
+        "op": "in",
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "6.22": {
+        "op": "in",
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "22.1": {
+        "op": "notIn",
+        "values": [
+          "3"
+        ]
+      },
+      "23.4": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "49.3": {
+        "op": "notEmpty",
+        "except": [
+          "Administrator"
+        ]
+      },
+      "49.4": {
+        "op": "notEmpty",
+        "except": [
+          "Guest"
+        ]
+      },
+      "49.11": {
+        "op": "in",
+        "values": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "49.25": {
+        "op": "in",
+        "values": [
+          "1",
+          "2"
+        ]
+      },
+      "81.3": {
+        "op": "in",
+        "values": [
+          "0",
+          "1"
+        ]
+      },
+      "99.2": {
+        "op": "in",
+        "values": [
+          "0",
+          "1"
+        ]
+      },
+      "104.1": {
+        "op": "notIn",
+        "values": [
+          "5"
+        ]
+      },
+      "105.1": {
+        "op": "in",
+        "values": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    "rule": {
+      "4.6.11.1": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_policy_config_connectivity_hardeneduncpaths_pol_hardenedpaths",
+        "valueType": "group",
+        "test": {
+          "op": "keyedIncludes",
+          "keySettingDefinitionId": "device_vendor_msft_policy_config_connectivity_hardeneduncpaths_pol_hardenedpaths_key",
+          "valueSettingDefinitionId": "device_vendor_msft_policy_config_connectivity_hardeneduncpaths_pol_hardenedpaths_value",
+          "keys": [
+            "\\\\*\\NETLOGON",
+            "\\\\*\\SYSVOL"
+          ],
+          "include": [
+            "RequireMutualAuthentication=1",
+            "RequireIntegrity=1",
+            "RequirePrivacy=1"
+          ]
+        }
+      },
+      "82.37": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_policy_config_systemservices_configurexboxaccessorymanagementservicestartupmode",
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "4"
+          ]
+        }
+      },
+      "82.38": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_policy_config_systemservices_configurexboxliveauthmanagerservicestartupmode",
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "4"
+          ]
+        }
+      },
+      "82.39": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_policy_config_systemservices_configurexboxlivegamesaveservicestartupmode",
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "4"
+          ]
+        }
+      },
+      "82.40": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_policy_config_systemservices_configurexboxlivenetworkingservicestartupmode",
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "4"
+          ]
+        }
+      },
+      "98.4": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_passportforwork_{tenantid}_policies_requiresecuritydevice",
+        "alternateSettingDefinitionIds": [
+          "user_vendor_msft_passportforwork_{tenantid}_policies_requiresecuritydevice"
+        ],
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "106.1.1": {
+        "evaluation": "compliancePolicy",
+        "compliancePolicyProperty": "bitLockerEnabled",
+        "valueType": "boolean",
+        "test": {
+          "op": "equals",
+          "value": true
+        }
+      },
+      "106.1.2": {
+        "evaluation": "compliancePolicy",
+        "compliancePolicyProperty": "secureBootEnabled",
+        "valueType": "boolean",
+        "test": {
+          "op": "equals",
+          "value": true
+        }
+      },
+      "106.1.3": {
+        "evaluation": "compliancePolicy",
+        "compliancePolicyProperty": "codeIntegrityEnabled",
+        "valueType": "boolean",
+        "test": {
+          "op": "equals",
+          "value": true
+        }
+      },
+      "106.2.1.1": {
+        "evaluation": "compliancePolicy",
+        "compliancePolicyProperty": "activeFirewallRequired",
+        "valueType": "boolean",
+        "test": {
+          "op": "equals",
+          "value": true
+        }
+      },
+      "106.2.1.2": {
+        "evaluation": "compliancePolicy",
+        "compliancePolicyProperty": "tpmRequired",
+        "valueType": "boolean",
+        "test": {
+          "op": "equals",
+          "value": true
+        }
+      },
+      "106.2.1.3": {
+        "evaluation": "compliancePolicy",
+        "compliancePolicyProperty": "antivirusRequired",
+        "valueType": "boolean",
+        "test": {
+          "op": "equals",
+          "value": true
+        }
+      },
+      "106.2.1.4": {
+        "evaluation": "compliancePolicy",
+        "compliancePolicyProperty": "antiSpywareRequired",
+        "valueType": "boolean",
+        "test": {
+          "op": "equals",
+          "value": true
+        }
+      },
+      "107.1": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_laps_policies_backupdirectory",
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "1"
+          ]
+        }
+      },
+      "107.2": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_laps_policies_passwordagedays_aad",
+        "alternateSettingDefinitionIds": [
+          "device_vendor_msft_laps_policies_passwordagedays"
+        ],
+        "valueType": "integer",
+        "test": {
+          "op": "range",
+          "min": 1,
+          "max": 30
+        }
+      },
+      "107.3": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_laps_policies_passwordcomplexity",
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      },
+      "107.4": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_laps_policies_passwordlength",
+        "valueType": "integer",
+        "test": {
+          "op": "range",
+          "min": 15
+        }
+      },
+      "107.5": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_laps_policies_postauthenticationactions",
+        "valueType": "choice",
+        "test": {
+          "op": "in",
+          "values": [
+            "3",
+            "5",
+            "11"
+          ]
+        }
+      },
+      "107.6": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_laps_policies_postauthenticationresetdelay",
+        "valueType": "integer",
+        "test": {
+          "op": "range",
+          "min": 1,
+          "max": 8
+        }
+      }
+    },
+    "manual": {
+      "82.": "Windows services are disabled with a PowerShell script or remediation, not with an Intune policy setting. Confirm on a managed device or in the script assigned in Intune."
+    }
+  },
+  "cis-intune-defender-av-v1": {
+    "setting": {
+      "1.10.1": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_reporting_disablegenericreports",
+      "2.8": "device_vendor_msft_policy_config_defender_allowioavprotection",
+      "2.50": "device_vendor_msft_policy_config_defender_threatseveritydefaultaction_severethreats"
+    },
+    "accept": {
+      "2.12": {
+        "op": "in",
+        "values": [
+          "audit",
+          "warn",
+          "block"
+        ]
+      },
+      "2.15": {
+        "op": "in",
+        "values": [
+          "audit",
+          "warn",
+          "block"
+        ]
+      },
+      "2.16": {
+        "op": "in",
+        "values": [
+          "audit",
+          "warn",
+          "block"
+        ]
+      },
+      "2.20": {
+        "op": "in",
+        "values": [
+          "audit",
+          "warn",
+          "block"
+        ]
+      },
+      "2.22": {
+        "op": "in",
+        "values": [
+          "audit",
+          "warn",
+          "block"
+        ]
+      },
+      "2.26": {
+        "op": "in",
+        "values": [
+          "audit",
+          "warn",
+          "block"
+        ]
+      },
+      "2.28": {
+        "op": "in",
+        "values": [
+          "2",
+          "4",
+          "6"
+        ]
+      },
+      "2.40": {
+        "op": "in",
+        "values": [
+          "1",
+          "2"
+        ]
+      },
+      "2.41": {
+        "op": "in",
+        "values": [
+          "1",
+          "2"
+        ]
+      },
+      "2.42": {
+        "op": "in",
+        "values": [
+          "1",
+          "2"
+        ]
+      },
+      "2.45": {
+        "op": "in",
+        "values": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "2.47": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      },
+      "2.48": {
+        "op": "in",
+        "values": [
+          "quarantine",
+          "remove"
+        ]
+      },
+      "2.49": {
+        "op": "in",
+        "values": [
+          "quarantine",
+          "remove"
+        ]
+      },
+      "2.50": {
+        "op": "in",
+        "values": [
+          "quarantine",
+          "remove"
+        ]
+      }
+    }
+  }
+}

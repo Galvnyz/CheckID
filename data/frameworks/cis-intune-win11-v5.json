@@ -1,0 +1,103 @@
+{
+  "frameworkId": "cis-intune-win11-v5",
+  "label": "CIS Microsoft Intune for Windows 11 Benchmark v5.0.1",
+  "version": "5.0.1",
+  "description": "Windows 11 hardening settings deployed through Intune, organized into L1, L2 and BitLocker (BL) profiles. Scored one recommendation at a time from the rule catalog named in baselineCatalog, not from registry checks. Maintained by the Center for Internet Security.",
+  "homepageUrl": "https://www.cisecurity.org/cis-benchmarks",
+  "css": "fw-cis",
+  "totalControls": 419,
+  "baselineCatalog": "data/baselines/cis-intune-win11-v5.json",
+  "registryKey": "cis-intune-win11-v5",
+  "csvColumn": "CisIntuneWin11V5",
+  "displayOrder": 23,
+  "scoring": {
+    "method": "profile-compliance",
+    "profiles": {
+      "L1": {
+        "label": "CIS Intune Windows 11 Level 1",
+        "css": "fw-cis",
+        "profileKey": "L1"
+      },
+      "L2": {
+        "label": "CIS Intune Windows 11 Level 2",
+        "css": "fw-cis-l2",
+        "profileKey": "L2",
+        "colors": {
+          "light": {
+            "background": "#dbeafe",
+            "color": "#1e40af"
+          },
+          "dark": {
+            "background": "#1E3A5F",
+            "color": "#60A5FA"
+          }
+        }
+      },
+      "BL": {
+        "label": "CIS Intune Windows 11 BitLocker",
+        "css": "fw-cis-bl",
+        "profileKey": "BL",
+        "colors": {
+          "light": {
+            "background": "#ede9fe",
+            "color": "#5b21b6"
+          },
+          "dark": {
+            "background": "#2E1065",
+            "color": "#C4B5FD"
+          }
+        }
+      }
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#e8f0fe",
+      "color": "#1a56db"
+    },
+    "dark": {
+      "background": "#1E3A5F",
+      "color": "#93C5FD"
+    }
+  },
+  "groupBy": "section-prefix",
+  "sections": {
+    "1": "Above Lock",
+    "4": "Administrative Templates",
+    "6": "Auditing",
+    "8": "BitLocker",
+    "12": "Camera",
+    "15": "Config Refresh",
+    "22": "Delivery Optimization",
+    "23": "Device Guard",
+    "27": "Dma Guard",
+    "33": "Experience",
+    "37": "Firewall",
+    "45": "Lanman Server",
+    "46": "Lanman Workstation",
+    "47": "Licensing",
+    "49": "Local Policies Security Options",
+    "50": "Local Security Authority",
+    "54": "Messaging",
+    "55": "Microsoft App Store",
+    "68": "Printers",
+    "69": "Privacy",
+    "73": "Search",
+    "75": "Settings",
+    "77": "Smart Screen",
+    "80": "Sudo",
+    "81": "System",
+    "82": "System Services",
+    "90": "User Rights",
+    "91": "Virtualization Based Technology",
+    "94": "Wi-Fi Settings",
+    "95": "Widgets",
+    "98": "Windows Hello For Business",
+    "99": "Windows Ink Workspace",
+    "102": "Windows Sandbox",
+    "104": "Windows Update For Business",
+    "105": "Wireless Display",
+    "106": "Device Compliance Policy",
+    "107": "Windows LAPS"
+  }
+}

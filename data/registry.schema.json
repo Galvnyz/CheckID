@@ -186,6 +186,22 @@
           "$ref": "#/$defs/remediation",
           "description": "Actionable guidance for resolving a failing check, broken into typed channels: powershell, portal, graph, cli. Free-text caveats go in notes. v3.0+: structured object (was a single string in v2.x)."
         },
+        "baseline": {
+          "type": "object",
+          "required": ["frameworkId", "profile"],
+          "additionalProperties": false,
+          "description": "Set on roll-up checks that score one profile of a device configuration benchmark. The rules are in data/baselines/<frameworkId>.json.",
+          "properties": {
+            "frameworkId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$"
+            },
+            "profile": {
+              "type": "string",
+              "enum": ["L1", "L2", "BL"]
+            }
+          }
+        },
         "impact": {
           "type": "string",
           "description": "What an attacker or auditor observes when this check fails. Distinct from remediation (fix) and rationale (why it matters)."

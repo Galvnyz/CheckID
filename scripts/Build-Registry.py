@@ -214,6 +214,17 @@ def build_cis_benchmark_entry(check_id: str, key: str, control_id: str,
     return entry
 
 
+def resolve_baseline(check_id: str, baseline: dict, repo_root: Path) -> OrderedDict:
+    """The baseline pointer of a roll-up check, once its catalog and profile are known to exist."""
+    key, profile = baseline["frameworkId"], baseline["profile"]
+    path = repo_root / "data" / "baselines" / f"{key}.json"
+    if not path.exists():
+        raise SystemExit(f"ERROR: {check_id} rolls up '{key}' but data/baselines/{path.name} does not exist")
+    if not any(rule["profile"] == profile for rule in _strict_load_json(path)["rules"]):
+        raise SystemExit(f"ERROR: {check_id} rolls up profile {profile}, which {path.name} has no rules for")
+    return OrderedDict([("frameworkId", key), ("profile", profile)])
+
+
 def load_scuba_nist_mapping(repo_root: Path) -> dict:
     """{base_scuba_id: [nist_ids]} or {} if absent.
 
@@ -1147,6 +1158,9 @@ def main():
         remediation = cm.get("remediation", "")
         if remediation:
             check_obj["remediation"] = remediation
+
+        if cm.get("baseline"):
+            check_obj["baseline"] = resolve_baseline(check_id, cm["baseline"], REPO_ROOT)
 
         impact = cm.get("impact", "")
         if impact:

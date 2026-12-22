@@ -111,6 +111,8 @@ All framework mappings are derived from the SCF database, supplemented by manual
 | MITRE ATT&CK v10 | `mitre-attack` | 863 checks | SCF | |
 | CIS Microsoft 365 v6.0.1 | `cis-m365-v6` | 178 checks | Manual | E3-L1, E3-L2, E5-L1, E5-L2 |
 | CIS Power Platform v1.0.1 | `cis-power-platform-v1` | 19 checks | Manual | L1, L2 |
+| CIS Intune for Windows 11 v5.0.1 | `cis-intune-win11-v5` | 419 rules | [Rule catalog](docs/BASELINE-CATALOGS.md) | L1, L2, BL |
+| CIS Intune for Defender Antivirus v1.0.1 | `cis-intune-defender-av-v1` | 55 rules | [Rule catalog](docs/BASELINE-CATALOGS.md) | L1, L2 |
 | CISA SCuBA | `cisa-scuba` | 54 checks | Manual | |
 | DISA STIG | `stig` | 13 checks | Manual | |
 | EU GDPR | `gdpr` | 11 checks | SCF | |
