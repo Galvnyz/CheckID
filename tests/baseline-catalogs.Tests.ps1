@@ -40,7 +40,10 @@ Describe 'Baseline catalog <Key>' -ForEach $catalogs {
         $scored = @($framework.scoring.profiles.PSObject.Properties.Name)
         ($scored | Sort-Object) | Should -Be $usedProfiles
         $sections = @($framework.sections.PSObject.Properties.Name)
-        $rules | Where-Object { ($_.controlId -split '\.')[0] -notin $sections } | Should -BeNullOrEmpty
+        foreach ($id in $rules.controlId) {
+            # A section key is a number of one or more parts, such as 2 or 2.11.
+            $sections | Where-Object { $id.StartsWith("$_.") } | Should -HaveCount 1 -Because "$id needs one section"
+        }
     }
 
     It 'Has exactly one roll-up check per profile' {

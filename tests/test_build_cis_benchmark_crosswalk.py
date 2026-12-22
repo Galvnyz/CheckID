@@ -55,6 +55,18 @@ def test_reads_recommendations_sections_and_profiles(controls):
     assert controls["2.10.3"]["sectionNumber"] == 2
 
 
+def test_section_comes_from_the_number_not_the_heading_above(builder, tmp_path):
+    path = tmp_path / "bench.xlsx"
+    write_workbook(path, [
+        ["1", None, None, "Browser", None, None, None, None, None, None, None],
+        ["1.1", None, None, "Downloads", None, None, None, None, None, None, None],
+        ["1.1", "1.1.1", "Level 1", "Ensure 'A'", "Automated", None, None, None, None, None, None],
+        ["1", "1.2", "Level 1", "Ensure 'B'", "Automated", None, None, None, None, None, None],
+    ])
+    found = builder.build_controls(path, {}, builder._load_v6_builder())
+    assert {rec: c["section"] for rec, c in found.items()} == {"1.1.1": "Downloads", "1.2": "Browser"}
+
+
 def test_separates_urls_from_cited_controls(controls):
     assert controls["1.1"]["references"] == [{"url": "https://example.com/a"}, {"url": "https://example.com/b"}]
     assert controls["1.1"]["nist800_53"] == ["AC-6(10)", "AC-3"]

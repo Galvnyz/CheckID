@@ -979,7 +979,7 @@
     {
       "controlId": "4.10.9.2",
       "title": "Ensure 'Prevent automatic download of applications associated with device metadata' is set to 'Enabled'",
-      "section": "Device Installation Restrictions",
+      "section": "Device Installation",
       "profile": "L1",
       "evaluation": "settingsCatalog",
       "settingDefinitionId": "device_vendor_msft_policy_config_deviceinstallation_preventdevicemetadatafromnetwork",
@@ -2275,7 +2275,7 @@
     {
       "controlId": "4.11.7.4",
       "title": "Ensure 'Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later): Select the encryption method for fixed data drives' is set to 'XTS-AES 128-bit (default)' or 'XTS-AES 256-bit'",
-      "section": "Removable Data Drives",
+      "section": "BitLocker Drive Encryption",
       "profile": "BL",
       "evaluation": "settingsCatalog",
       "settingDefinitionId": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsfdvdropdown_name",
@@ -2298,7 +2298,7 @@
     {
       "controlId": "4.11.7.5",
       "title": "Ensure 'Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later): Select the encryption method for operating system drives' is set to 'XTS-AES 128-bit (default)' or 'XTS-AES 256-bit'",
-      "section": "Removable Data Drives",
+      "section": "BitLocker Drive Encryption",
       "profile": "BL",
       "evaluation": "settingsCatalog",
       "settingDefinitionId": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsosdropdown_name",
@@ -2321,7 +2321,7 @@
     {
       "controlId": "4.11.7.6",
       "title": "Ensure 'Choose drive encryption method and cipher strength (Windows 10 [Version 1511] and later): Select the encryption method for removable data drives' is set to 'XTS-AES 128-bit' or higher",
-      "section": "Removable Data Drives",
+      "section": "BitLocker Drive Encryption",
       "profile": "BL",
       "evaluation": "settingsCatalog",
       "settingDefinitionId": "device_vendor_msft_bitlocker_encryptionmethodbydrivetype_encryptionmethodwithxtsrdvdropdown_name",
@@ -2769,7 +2769,7 @@
     {
       "controlId": "4.11.35.3.2",
       "title": "Ensure 'Do not allow passwords to be saved' is set to 'Enabled'",
-      "section": "RemoteFX USB Device Redirection",
+      "section": "Remote Desktop Connection Client",
       "profile": "L1",
       "evaluation": "settingsCatalog",
       "settingDefinitionId": "device_vendor_msft_policy_config_remotedesktopservices_donotallowpasswordsaving",

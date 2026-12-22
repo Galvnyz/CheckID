@@ -1,0 +1,53 @@
+{
+  "frameworkId": "cis-edge-v5",
+  "label": "CIS Microsoft Edge Benchmark v5.0.1",
+  "version": "5.0.1",
+  "description": "Microsoft Edge browser hardening settings, organized into L1 and L2 profiles. The benchmark targets Group Policy; the rule catalog named in baselineCatalog holds the matching Intune settings and is scored one recommendation at a time, not from registry checks. Maintained by the Center for Internet Security.",
+  "homepageUrl": "https://www.cisecurity.org/cis-benchmarks",
+  "css": "fw-cis",
+  "totalControls": 147,
+  "baselineCatalog": "data/baselines/cis-edge-v5.json",
+  "registryKey": "cis-edge-v5",
+  "csvColumn": "CisEdgeV5",
+  "displayOrder": 25,
+  "scoring": {
+    "method": "profile-compliance",
+    "profiles": {
+      "L1": {
+        "label": "CIS Edge Level 1",
+        "css": "fw-cis",
+        "profileKey": "L1"
+      },
+      "L2": {
+        "label": "CIS Edge Level 2",
+        "css": "fw-cis-l2",
+        "profileKey": "L2",
+        "colors": {
+          "light": {
+            "background": "#dbeafe",
+            "color": "#1e40af"
+          },
+          "dark": {
+            "background": "#1E3A5F",
+            "color": "#60A5FA"
+          }
+        }
+      }
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#e8f0fe",
+      "color": "#1a56db"
+    },
+    "dark": {
+      "background": "#1E3A5F",
+      "color": "#93C5FD"
+    }
+  },
+  "groupBy": "section-prefix",
+  "sections": {
+    "1": "Microsoft Edge",
+    "3": "Microsoft Edge Update"
+  }
+}

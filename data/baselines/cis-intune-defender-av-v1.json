@@ -93,7 +93,7 @@
     {
       "controlId": "1.14",
       "title": "Ensure 'Turn off routine remediation' is set to 'Disabled'",
-      "section": "Threats",
+      "section": "Microsoft Defender Antivirus",
       "profile": "L1",
       "evaluation": "settingsCatalog",
       "settingDefinitionId": "device_vendor_msft_policy_config_admx_microsoftdefenderantivirus_disableroutinelytakingaction",

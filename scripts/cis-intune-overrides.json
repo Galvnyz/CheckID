@@ -646,9 +646,41 @@
   },
   "cis-edge-v5": {
     "setting": {
-      "1.79": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_synctypeslistdisabled_synctypeslistdisableddesc"
+      "1.4.11": "device_vendor_msft_policy_config_microsoft_edgev145~policy~microsoft_edge~contentsettings_defaultidledetectionsetting_defaultidledetectionsetting",
+      "1.15.1": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge~identity_nonmicrosoftaccountsigninenabled",
+      "1.22.1": "device_vendor_msft_policy_config_microsoft_edgev145~policy~microsoft_edge~passwordmanager_passwordmanagerpasskeysenabled",
+      "1.32.1": "device_vendor_msft_policy_config_microsoft_edgev134~policy~microsoft_edge~scarewareblocker_scarewareblockerprotectionenabled",
+      "1.32.2": "device_vendor_msft_policy_config_microsoft_edgev142~policy~microsoft_edge~scarewareblocker_scarewareblockerblocksdetectedsitesenabled",
+      "1.56": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_allowsocketpoolsizerandomizationforproxies",
+      "1.79": "device_vendor_msft_policy_config_microsoft_edgev83diff~policy~microsoft_edge_synctypeslistdisabled_synctypeslistdisableddesc",
+      "1.86": "device_vendor_msft_policy_config_microsoft_edgev148~policy~microsoft_edge_allowbrowsingwithcopilot",
+      "1.98": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_addressbarclipboardsuggestenabled",
+      "1.100": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_copilotaddressbarsuggestionsenabled",
+      "1.106": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_processisolationenabled",
+      "1.112": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_edgereadingmodeservicebasedextractionenabled",
+      "1.114": "device_vendor_msft_policy_config_microsoft_edge~policy~microsoft_edge_strictmimetypecheckforworkerscriptsenabled",
+      "1.116": "device_vendor_msft_policy_config_microsoft_edgev148~policy~microsoft_edge_copilotnewtabpageenabled",
+      "1.121": "device_vendor_msft_policy_config_microsoft_edgev145~policy~microsoft_edge_webappinstallbyuserenabled",
+      "3.1.1": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_applications_pol_defaultupdatepolicy_part_updatepolicy"
     },
     "accept": {
+      "1.4.11": {
+        "op": "in",
+        "values": [
+          "2",
+          "3"
+        ]
+      },
+      "1.11.2": {
+        "op": "jsonProperty",
+        "path": [
+          "*",
+          "installation_mode"
+        ],
+        "values": [
+          "blocked"
+        ]
+      },
       "1.69": {
         "op": "in",
         "values": [
@@ -670,6 +702,24 @@
           "1",
           "2"
         ]
+      },
+      "3.1.1": {
+        "op": "in",
+        "values": [
+          "1",
+          "3"
+        ]
+      }
+    },
+    "rule": {
+      "3.3.1": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "device_vendor_msft_policy_config_update~policy~cat_google~cat_googleupdate~cat_preferences_pol_autoupdatecheckperiod_part_autoupdatecheckperiod",
+        "valueType": "integer",
+        "test": {
+          "op": "range",
+          "min": 1
+        }
       }
     }
   },
@@ -726,7 +776,9 @@
       "2.3.24.2": "user_vendor_msft_policy_config_office16v2~policy~l_microsoftofficesystem~l_broadcast_l_disabledefaultservice",
       "2.5.14.3.4": "user_vendor_msft_policy_config_outlk16v2~policy~l_microsoftofficeoutlook~l_security~l_securityformsettings_l_outlooksecuritymode_l_outlooksecuritypolicy",
       "2.11.8.7.2.2.3": "user_vendor_msft_policy_config_word16v2~policy~l_microsoftofficeword~l_wordoptions~l_security~l_trustcenter~l_protectedview_l_setdocumentbehavioriffilevalidationfails_l_setdocumentbehavioriffilevalidationfailsdropid",
-      "2.11.8.7.2.2.4": "user_vendor_msft_policy_config_word16v2~policy~l_microsoftofficeword~l_wordoptions~l_security~l_trustcenter~l_protectedview_l_setdocumentbehavioriffilevalidationfails_l_setdocumentbehavioriffilevalidationfailsstr3"
+      "2.11.8.7.2.2.4": "user_vendor_msft_policy_config_word16v2~policy~l_microsoftofficeword~l_wordoptions~l_security~l_trustcenter~l_protectedview_l_setdocumentbehavioriffilevalidationfails_l_setdocumentbehavioriffilevalidationfailsstr3",
+      "2.3.27.20": "user_vendor_msft_policy_config_office16v2~policy~l_microsoftofficesystem~l_securitysettings_l_disableallactivex",
+      "2.6.6.6.8": "user_vendor_msft_policy_config_ppt16v5~policy~l_microsoftofficepowerpoint~l_powerpointoptions~l_security_l_oleactions_l_empty"
     },
     "accept": {
       "2.2.4.7.2.2.1": {
@@ -760,6 +812,32 @@
           "3"
         ]
       }
+    },
+    "rule": {
+      "2.5.14.3.1.5": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "user_vendor_msft_policy_config_outlk16v2~policy~l_microsoftofficeoutlook~l_security~l_securityformsettings~l_miscattachmentsettings_l_level1removefilepolicy_v2_l_removedextensions",
+        "valueType": "string",
+        "test": {
+          "op": "equals",
+          "value": ";"
+        }
+      },
+      "2.5.14.3.1.6": {
+        "evaluation": "settingsCatalog",
+        "settingDefinitionId": "user_vendor_msft_policy_config_outlk16v2~policy~l_microsoftofficeoutlook~l_security~l_securityformsettings~l_miscattachmentsettings_l_level2removefilepolicy_v2_l_removedextensions25",
+        "valueType": "string",
+        "test": {
+          "op": "equals",
+          "value": ";"
+        }
+      }
+    },
+    "manual": {
+      "2.2.4.7.2.9": "The Intune settings catalog has no setting for the trusted publisher requirement of the macro notification policy. Check the Group Policy or Cloud Policy that applies to the device.",
+      "2.6.6.6.2.9": "The Intune settings catalog has no setting for the trusted publisher requirement of the macro notification policy. Check the Group Policy or Cloud Policy that applies to the device.",
+      "2.8.4.1.5": "The Intune settings catalog has no setting for the trusted publisher requirement of the macro notification policy. Check the Group Policy or Cloud Policy that applies to the device.",
+      "2.11.8.7.2.11": "The Intune settings catalog has no setting for the trusted publisher requirement of the macro notification policy. Check the Group Policy or Cloud Policy that applies to the device."
     }
   }
 }

@@ -56648,6 +56648,700 @@
       ]
     },
     {
+      "checkId": "INTUNE-BASELINE-006",
+      "name": "Ensure Intune policies meet the CIS Microsoft Edge Level 1 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "CFG-02",
+        "additionalControlIds": [
+          "END-02"
+        ],
+        "domain": "Configuration Management",
+        "controlName": "Does the organization develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards?",
+        "controlDescription": "Does the organization develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "CFG-02_A01",
+            "text": "a current baseline configuration for systems, applications and services is developed and documented."
+          },
+          {
+            "aoId": "CFG-02_A02",
+            "text": "the baseline configuration includes hardware, software, firmware and documentation."
+          },
+          {
+            "aoId": "CFG-02_A03",
+            "text": "security configuration settings for information technology products employed in the system are enforced."
+          },
+          {
+            "aoId": "CFG-02_A04",
+            "text": "the baseline configuration is maintained (reviewed / updated) throughout the system development life cycle under configuration control."
+          },
+          {
+            "aoId": "CFG-02_A05",
+            "text": "configuration settings that reflect the most restrictive mode consistent with operational requirements are established and documented for components employed within the system using organization-defined common secure configurations."
+          },
+          {
+            "aoId": "CFG-02_A06",
+            "text": "thresholds to which attack surfaces are to be reduced are defined."
+          },
+          {
+            "aoId": "CFG-02_A07",
+            "text": "the developer of the system, system component or system service is required to reduce attack surfaces to organization-defined thresholds."
+          },
+          {
+            "aoId": "CFG-02_A08",
+            "text": "a control baseline for the system is selected."
+          },
+          {
+            "aoId": "CFG-02_A09",
+            "text": "approved authorizations are enforced for controlling the flow of CUI within the system."
+          },
+          {
+            "aoId": "CFG-02_A10",
+            "text": "configuration requirements are established for each type of wireless access to the system."
+          },
+          {
+            "aoId": "CFG-02_A11",
+            "text": "wireless networking capabilities not intended for use are disabled prior to issuance and deployment."
+          },
+          {
+            "aoId": "CFG-02_A12",
+            "text": "configuration requirements are established for mobile devices."
+          },
+          {
+            "aoId": "CFG-02_A13",
+            "text": "audit logging tools are protected from unauthorized access, modification, and deletion."
+          },
+          {
+            "aoId": "CFG-02_A14",
+            "text": "a current baseline configuration of the system is developed."
+          },
+          {
+            "aoId": "CFG-02_A15",
+            "text": "a current baseline configuration of the system is maintained under configuration control."
+          },
+          {
+            "aoId": "CFG-02_A16",
+            "text": "the following configuration settings for the system that reflect the most restrictive mode consistent with operational requirements are established and documented: <A.03.04.02.ODP[01]: configuration settings>."
+          },
+          {
+            "aoId": "CFG-02_A17",
+            "text": "the following configuration settings for the system are implemented: <A.03.04.02.ODP[01]: configuration settings>."
+          },
+          {
+            "aoId": "CFG-02_A18",
+            "text": "functions to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A19",
+            "text": "ports to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A20",
+            "text": "protocols to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A21",
+            "text": "connections to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A22",
+            "text": "services to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A23",
+            "text": "the use of the following functions is prohibited or restricted: <A.03.04.06.ODP[01]: functions>."
+          },
+          {
+            "aoId": "CFG-02_A24",
+            "text": "the use of the following ports is prohibited or restricted: <A.03.04.06.ODP[02]: ports>."
+          },
+          {
+            "aoId": "CFG-02_A25",
+            "text": "the use of the following protocols is prohibited or restricted: <A.03.04.06.ODP[03]: protocols>."
+          },
+          {
+            "aoId": "CFG-02_A26",
+            "text": "the use of the following connections is prohibited or restricted: <A.03.04.06.ODP[04]: connections>."
+          },
+          {
+            "aoId": "CFG-02_A27",
+            "text": "the use of the following services is prohibited or restricted: <A.03.04.06.ODP[05]: services>."
+          },
+          {
+            "aoId": "CFG-02_A28",
+            "text": "replay-resistant authentication mechanisms for access to privileged accounts are implemented."
+          },
+          {
+            "aoId": "CFG-02_A29",
+            "text": "replay-resistant authentication mechanisms for access to non-privileged accounts are implemented."
+          },
+          {
+            "aoId": "CFG-02_A30",
+            "text": "passwords are only transmitted over cryptographically protected channels."
+          },
+          {
+            "aoId": "CFG-02_A31",
+            "text": "passwords are stored in a cryptographically protected form."
+          },
+          {
+            "aoId": "CFG-02_A32",
+            "text": "a new password is selected upon first use after account recovery."
+          },
+          {
+            "aoId": "CFG-02_A33",
+            "text": "organization-defined composition and complexity rules for passwords are enforced."
+          },
+          {
+            "aoId": "CFG-02_A34",
+            "text": "replay resistance is implemented in the establishment of nonlocal maintenance and diagnostic sessions."
+          },
+          {
+            "aoId": "CFG-02_A35",
+            "text": "the following composition and complexity rules for passwords are enforced: <A.03.05.07.ODP[02]: rules>."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "10.0;10.3;10.4;10.5;11.0;16.7;4.1;4.2;4.3;4.4;4.5;4.6;4.7;4.8"
+        },
+        "cmmc": {
+          "controlId": "AU.L2-3.3.3;CM.L2-3.4.1;CM.L2-3.4.2;SC.L2-3.13.16",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P6;ML1-P7;ML2-P5;ML2-P6;ML2-P7;ML3-P4;ML3-P5;ML3-P6;ML3-P7"
+        },
+        "fedramp": {
+          "controlId": "CM-02;CM-06;PL-10;SA-08;SA-15(05);SC-28"
+        },
+        "hipaa": {
+          "controlId": "164.310(c);164.312(a)(2)(iii);164.312(e)(1);164.312(e)(2)(i);164.312(e)(2)(ii)"
+        },
+        "iso-27001": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        },
+        "iso-27017": {
+          "controlId": "14.1.1;9.4.1;9.4.2"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1008;T1011;T1011.001;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.008;T1027;T1027.010;T1029;T1030;T1036;T1036.001;T1036.003;T1036.005;T1036.007;T1036.010;T1037;T1037.002;T1037.003;T1037.004;T1037.005;T1046;T1047;T1048;T1048.001;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1055;T1055.008;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1072;T1078;T1078.002;T1078.003;T1078.004;T1080;T1087;T1087.001;T1087.002;T1090;T1090.001;T1090.002;T1090.003;T1091;T1092;T1095;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1114.003;T1119;T1127;T1127.001;T1127.002;T1129;T1132;T1132.001;T1132.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1135;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1187;T1189;T1190;T1195;T1195.001;T1195.003;T1197;T1199;T1201;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1216;T1216.001;T1216.002;T1218;T1218.001;T1218.002;T1218.003;T1218.004;T1218.005;T1218.007;T1218.008;T1218.009;T1218.012;T1218.013;T1218.014;T1218.015;T1219;T1220;T1221;T1222;T1222.001;T1222.002;T1482;T1484;T1485;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505;T1505.001;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1546;T1546.002;T1546.003;T1546.004;T1546.006;T1546.008;T1546.010;T1546.013;T1546.014;T1546.016;T1547.002;T1547.003;T1547.005;T1547.006;T1547.007;T1547.008;T1547.009;T1547.013;T1548;T1548.001;T1548.002;T1548.003;T1548.004;T1548.006;T1550;T1550.001;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.003;T1552.004;T1552.005;T1552.006;T1552.007;T1553;T1553.001;T1553.003;T1553.004;T1553.005;T1553.006;T1554;T1555.004;T1555.005;T1556;T1556.001;T1556.002;T1556.003;T1556.004;T1556.008;T1556.009;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1559;T1559.001;T1559.002;T1559.003;T1560;T1560.001;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.003;T1562.004;T1562.006;T1562.009;T1562.010;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.002;T1564.006;T1564.007;T1564.009;T1565;T1565.001;T1565.002;T1565.003;T1566;T1566.001;T1566.002;T1569;T1569.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.001;T1574.004;T1574.005;T1574.006;T1574.007;T1574.008;T1574.009;T1574.010;T1574.013;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1590.002;T1598;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1610;T1611;T1612;T1613;T1622;T1647;T1648;T1653"
+        },
+        "nis2": {
+          "controlId": "Article 21.5"
+        },
+        "nist-800-171": {
+          "controlId": "3.13.16;3.3.3;3.4.1;3.4.2"
+        },
+        "nist-800-53": {
+          "controlId": "CM-02;CM-06;PL-10;SA-08;SA-15(05);SC-28",
+          "title": "Baseline Selection; Protection of Information at Rest",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.DS-10;PR.PS;PR.PS-05",
+          "title": "The confidentiality, integrity, and availability of data-in-use are protected; Platform Security; Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.1;1.2.1;1.2.6;1.5;1.5.1;10.2;10.2.1;10.2.1.1;10.2.1.2;10.2.1.3;10.2.1.4;10.2.1.5;10.2.1.6;10.2.1.7;10.2.2;10.6;10.6.1;10.6.2;10.6.3;11.2;2.2;2.2.1;8.3.2;8.5"
+        },
+        "soc2": {
+          "controlId": "CC6.1-POF7;CC6.7-POF1;CC7.1;CC7.1-POF1;CC8.1;CC8.1-POF12;CC8.1-POF6",
+          "title": "Detection and Monitoring of New Vulnerabilities; Changes to Infrastructure, Data, Software, and Procedures"
+        },
+        "iso-27002": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "The browser handles most untrusted content and most sign-ins, and its defaults favor convenience over isolation, phishing protection and extension control.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "overrideReason": "More than a hundred browser settings that users notice: pilot, fix sites that break, then assign broadly."
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Create or update Settings Catalog policies for the Microsoft Edge recommendations listed as failing, assign them to a pilot group first, then widen the assignment. Settings that Group Policy already delivers show as not configured in Intune."
+      },
+      "baseline": {
+        "frameworkId": "cis-edge-v5",
+        "profile": "L1"
+      },
+      "impact": "A malicious site or extension can read session cookies, saved passwords and page content, which gives an attacker access to Microsoft 365 without a password.",
+      "rationale": "Browser hardening only holds when every setting is deployed and assigned. Scoring each recommendation shows which ones no policy covers and which ones a policy sets to a weaker value.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/deployedge/configure-edge-with-intune",
+          "title": "Microsoft Learn — Configure Microsoft Edge policy settings with Microsoft Intune"
+        }
+      ],
+      "tags": [
+        "configuration-management",
+        "endpoint",
+        "intune"
+      ]
+    },
+    {
+      "checkId": "INTUNE-BASELINE-008",
+      "name": "Ensure Intune policies meet the CIS Microsoft Office Level 1 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "CFG-02",
+        "additionalControlIds": [
+          "END-02"
+        ],
+        "domain": "Configuration Management",
+        "controlName": "Does the organization develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards?",
+        "controlDescription": "Does the organization develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards?",
+        "relativeWeighting": 10,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "CFG-02_A01",
+            "text": "a current baseline configuration for systems, applications and services is developed and documented."
+          },
+          {
+            "aoId": "CFG-02_A02",
+            "text": "the baseline configuration includes hardware, software, firmware and documentation."
+          },
+          {
+            "aoId": "CFG-02_A03",
+            "text": "security configuration settings for information technology products employed in the system are enforced."
+          },
+          {
+            "aoId": "CFG-02_A04",
+            "text": "the baseline configuration is maintained (reviewed / updated) throughout the system development life cycle under configuration control."
+          },
+          {
+            "aoId": "CFG-02_A05",
+            "text": "configuration settings that reflect the most restrictive mode consistent with operational requirements are established and documented for components employed within the system using organization-defined common secure configurations."
+          },
+          {
+            "aoId": "CFG-02_A06",
+            "text": "thresholds to which attack surfaces are to be reduced are defined."
+          },
+          {
+            "aoId": "CFG-02_A07",
+            "text": "the developer of the system, system component or system service is required to reduce attack surfaces to organization-defined thresholds."
+          },
+          {
+            "aoId": "CFG-02_A08",
+            "text": "a control baseline for the system is selected."
+          },
+          {
+            "aoId": "CFG-02_A09",
+            "text": "approved authorizations are enforced for controlling the flow of CUI within the system."
+          },
+          {
+            "aoId": "CFG-02_A10",
+            "text": "configuration requirements are established for each type of wireless access to the system."
+          },
+          {
+            "aoId": "CFG-02_A11",
+            "text": "wireless networking capabilities not intended for use are disabled prior to issuance and deployment."
+          },
+          {
+            "aoId": "CFG-02_A12",
+            "text": "configuration requirements are established for mobile devices."
+          },
+          {
+            "aoId": "CFG-02_A13",
+            "text": "audit logging tools are protected from unauthorized access, modification, and deletion."
+          },
+          {
+            "aoId": "CFG-02_A14",
+            "text": "a current baseline configuration of the system is developed."
+          },
+          {
+            "aoId": "CFG-02_A15",
+            "text": "a current baseline configuration of the system is maintained under configuration control."
+          },
+          {
+            "aoId": "CFG-02_A16",
+            "text": "the following configuration settings for the system that reflect the most restrictive mode consistent with operational requirements are established and documented: <A.03.04.02.ODP[01]: configuration settings>."
+          },
+          {
+            "aoId": "CFG-02_A17",
+            "text": "the following configuration settings for the system are implemented: <A.03.04.02.ODP[01]: configuration settings>."
+          },
+          {
+            "aoId": "CFG-02_A18",
+            "text": "functions to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A19",
+            "text": "ports to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A20",
+            "text": "protocols to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A21",
+            "text": "connections to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A22",
+            "text": "services to be prohibited or restricted are defined."
+          },
+          {
+            "aoId": "CFG-02_A23",
+            "text": "the use of the following functions is prohibited or restricted: <A.03.04.06.ODP[01]: functions>."
+          },
+          {
+            "aoId": "CFG-02_A24",
+            "text": "the use of the following ports is prohibited or restricted: <A.03.04.06.ODP[02]: ports>."
+          },
+          {
+            "aoId": "CFG-02_A25",
+            "text": "the use of the following protocols is prohibited or restricted: <A.03.04.06.ODP[03]: protocols>."
+          },
+          {
+            "aoId": "CFG-02_A26",
+            "text": "the use of the following connections is prohibited or restricted: <A.03.04.06.ODP[04]: connections>."
+          },
+          {
+            "aoId": "CFG-02_A27",
+            "text": "the use of the following services is prohibited or restricted: <A.03.04.06.ODP[05]: services>."
+          },
+          {
+            "aoId": "CFG-02_A28",
+            "text": "replay-resistant authentication mechanisms for access to privileged accounts are implemented."
+          },
+          {
+            "aoId": "CFG-02_A29",
+            "text": "replay-resistant authentication mechanisms for access to non-privileged accounts are implemented."
+          },
+          {
+            "aoId": "CFG-02_A30",
+            "text": "passwords are only transmitted over cryptographically protected channels."
+          },
+          {
+            "aoId": "CFG-02_A31",
+            "text": "passwords are stored in a cryptographically protected form."
+          },
+          {
+            "aoId": "CFG-02_A32",
+            "text": "a new password is selected upon first use after account recovery."
+          },
+          {
+            "aoId": "CFG-02_A33",
+            "text": "organization-defined composition and complexity rules for passwords are enforced."
+          },
+          {
+            "aoId": "CFG-02_A34",
+            "text": "replay resistance is implemented in the establishment of nonlocal maintenance and diagnostic sessions."
+          },
+          {
+            "aoId": "CFG-02_A35",
+            "text": "the following composition and complexity rules for passwords are enforced: <A.03.05.07.ODP[02]: rules>."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "10.0;10.3;10.4;10.5;11.0;16.7;4.1;4.2;4.3;4.4;4.5;4.6;4.7;4.8"
+        },
+        "cmmc": {
+          "controlId": "AU.L2-3.3.3;CM.L2-3.4.1;CM.L2-3.4.2;SC.L2-3.13.16",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P6;ML1-P7;ML2-P5;ML2-P6;ML2-P7;ML3-P4;ML3-P5;ML3-P6;ML3-P7"
+        },
+        "fedramp": {
+          "controlId": "CM-02;CM-06;PL-10;SA-08;SA-15(05);SC-28"
+        },
+        "hipaa": {
+          "controlId": "164.310(c);164.312(a)(2)(iii);164.312(e)(1);164.312(e)(2)(i);164.312(e)(2)(ii)"
+        },
+        "iso-27001": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        },
+        "iso-27017": {
+          "controlId": "14.1.1;9.4.1;9.4.2"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1008;T1011;T1011.001;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.008;T1027;T1027.010;T1029;T1030;T1036;T1036.001;T1036.003;T1036.005;T1036.007;T1036.010;T1037;T1037.002;T1037.003;T1037.004;T1037.005;T1046;T1047;T1048;T1048.001;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1055;T1055.008;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1072;T1078;T1078.002;T1078.003;T1078.004;T1080;T1087;T1087.001;T1087.002;T1090;T1090.001;T1090.002;T1090.003;T1091;T1092;T1095;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1114.003;T1119;T1127;T1127.001;T1127.002;T1129;T1132;T1132.001;T1132.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1135;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1187;T1189;T1190;T1195;T1195.001;T1195.003;T1197;T1199;T1201;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1216;T1216.001;T1216.002;T1218;T1218.001;T1218.002;T1218.003;T1218.004;T1218.005;T1218.007;T1218.008;T1218.009;T1218.012;T1218.013;T1218.014;T1218.015;T1219;T1220;T1221;T1222;T1222.001;T1222.002;T1482;T1484;T1485;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505;T1505.001;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1546;T1546.002;T1546.003;T1546.004;T1546.006;T1546.008;T1546.010;T1546.013;T1546.014;T1546.016;T1547.002;T1547.003;T1547.005;T1547.006;T1547.007;T1547.008;T1547.009;T1547.013;T1548;T1548.001;T1548.002;T1548.003;T1548.004;T1548.006;T1550;T1550.001;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.003;T1552.004;T1552.005;T1552.006;T1552.007;T1553;T1553.001;T1553.003;T1553.004;T1553.005;T1553.006;T1554;T1555.004;T1555.005;T1556;T1556.001;T1556.002;T1556.003;T1556.004;T1556.008;T1556.009;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1559;T1559.001;T1559.002;T1559.003;T1560;T1560.001;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.003;T1562.004;T1562.006;T1562.009;T1562.010;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.002;T1564.006;T1564.007;T1564.009;T1565;T1565.001;T1565.002;T1565.003;T1566;T1566.001;T1566.002;T1569;T1569.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.001;T1574.004;T1574.005;T1574.006;T1574.007;T1574.008;T1574.009;T1574.010;T1574.013;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1590.002;T1598;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1610;T1611;T1612;T1613;T1622;T1647;T1648;T1653"
+        },
+        "nis2": {
+          "controlId": "Article 21.5"
+        },
+        "nist-800-171": {
+          "controlId": "3.13.16;3.3.3;3.4.1;3.4.2"
+        },
+        "nist-800-53": {
+          "controlId": "CM-02;CM-06;PL-10;SA-08;SA-15(05);SC-28",
+          "title": "Baseline Selection; Protection of Information at Rest",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.DS-10;PR.PS;PR.PS-05",
+          "title": "The confidentiality, integrity, and availability of data-in-use are protected; Platform Security; Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.1;1.2.1;1.2.6;1.5;1.5.1;10.2;10.2.1;10.2.1.1;10.2.1.2;10.2.1.3;10.2.1.4;10.2.1.5;10.2.1.6;10.2.1.7;10.2.2;10.6;10.6.1;10.6.2;10.6.3;11.2;2.2;2.2.1;8.3.2;8.5"
+        },
+        "soc2": {
+          "controlId": "CC6.1-POF7;CC6.7-POF1;CC7.1;CC7.1-POF1;CC8.1;CC8.1-POF12;CC8.1-POF6",
+          "title": "Detection and Monitoring of New Vulnerabilities; Changes to Infrastructure, Data, Software, and Procedures"
+        },
+        "iso-27002": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        }
+      },
+      "impactRating": {
+        "severity": "Medium",
+        "rationale": "Office files are a common way to deliver malware. Defaults still allow signed-in users to enable active content, open legacy formats and trust documents from many locations.",
+        "scfWeighting": 10
+      },
+      "effort": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "overrideReason": "More than two hundred settings across the Office apps, including macro and file blocking rules that can stop business documents: pilot by department."
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Create or update Settings Catalog policies for the Office recommendations listed as failing, assign them to a pilot group of users first, then widen the assignment. Settings that Group Policy or Cloud Policy already delivers show as not configured in Intune."
+      },
+      "baseline": {
+        "frameworkId": "cis-office-enterprise-v2",
+        "profile": "L1"
+      },
+      "impact": "A user who opens an attachment can run a macro, an embedded object or an old file format parser, which gives an attacker code execution on the device.",
+      "rationale": "Macro, file block and Protected View settings work together, so one gap weakens the others. Scoring each recommendation shows which ones no policy covers and which ones a policy sets to a weaker value.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ],
+      "tags": [
+        "configuration-management",
+        "endpoint",
+        "intune"
+      ]
+    },
+    {
       "checkId": "AZ-GOVERNANCE-002",
       "name": "Resource Locks Present on Subscription",
       "category": "CONFIGURATION_MANAGEMENT",
@@ -76220,6 +76914,454 @@
         "profile": "L2"
       },
       "impact": "Optional Windows features and services stay available on devices where nobody needs them, which leaves more to attack.",
+      "rationale": "Level 2 adds defense in depth for high-risk users and devices. It is an addition to Level 1, not a replacement for it.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ],
+      "tags": [
+        "configuration-management",
+        "endpoint",
+        "intune"
+      ]
+    },
+    {
+      "checkId": "INTUNE-BASELINE-007",
+      "name": "Ensure Intune policies meet the CIS Microsoft Edge Level 2 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "CFG-02.5",
+        "additionalControlIds": [
+          "CFG-02",
+          "END-02"
+        ],
+        "domain": "Configuration Management",
+        "controlName": "Does the organization configure Technology Assets, Applications and/or Services (TAAS) utilized in high-risk areas with more restrictive baseline configurations?",
+        "controlDescription": "Does the organization configure Technology Assets, Applications and/or Services (TAAS) utilized in high-risk areas with more restrictive baseline configurations?",
+        "relativeWeighting": 8,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "CFG-02.5_A01",
+            "text": "security requirements to be applied to the system or system components when individuals return from travel are defined."
+          },
+          {
+            "aoId": "CFG-02.5_A02",
+            "text": "organization-defined systems or system components with organization-defined configurations are issued to individuals traveling to locations that the organization deems to be of significant risk."
+          },
+          {
+            "aoId": "CFG-02.5_A03",
+            "text": "organization-defined controls are applied to the systems or system components when the individuals return from travel."
+          },
+          {
+            "aoId": "CFG-02.5_A04",
+            "text": "configurations for systems or system components to be issued to individuals traveling to high-risk locations are defined."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "10.0;10.3;10.4;10.5;11.0;16.7;4.1;4.2;4.3;4.4;4.5;4.6;4.7;4.8"
+        },
+        "cmmc": {
+          "controlId": "AU.L2-3.3.3;CM.L2-3.4.1;CM.L2-3.4.2;SC.L2-3.13.16",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P6;ML1-P7;ML2-P5;ML2-P6;ML2-P7;ML3-P4;ML3-P5;ML3-P6;ML3-P7"
+        },
+        "fedramp": {
+          "controlId": "CM-02;CM-02(07);CM-06;PL-10;SA-08;SA-15(05);SC-28"
+        },
+        "hipaa": {
+          "controlId": "164.310(c);164.312(a)(2)(iii);164.312(e)(1);164.312(e)(2)(i);164.312(e)(2)(ii)"
+        },
+        "iso-27001": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        },
+        "iso-27017": {
+          "controlId": "14.1.1;9.4.1;9.4.2"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1008;T1011;T1011.001;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.008;T1027;T1027.010;T1029;T1030;T1036;T1036.001;T1036.003;T1036.005;T1036.007;T1036.010;T1037;T1037.002;T1037.003;T1037.004;T1037.005;T1046;T1047;T1048;T1048.001;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1055;T1055.008;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1072;T1078;T1078.002;T1078.003;T1078.004;T1080;T1087;T1087.001;T1087.002;T1090;T1090.001;T1090.002;T1090.003;T1091;T1092;T1095;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1114.003;T1119;T1127;T1127.001;T1127.002;T1129;T1132;T1132.001;T1132.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1135;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1187;T1189;T1190;T1195;T1195.001;T1195.003;T1197;T1199;T1201;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1216;T1216.001;T1216.002;T1218;T1218.001;T1218.002;T1218.003;T1218.004;T1218.005;T1218.007;T1218.008;T1218.009;T1218.012;T1218.013;T1218.014;T1218.015;T1219;T1220;T1221;T1222;T1222.001;T1222.002;T1482;T1484;T1485;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505;T1505.001;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1546;T1546.002;T1546.003;T1546.004;T1546.006;T1546.008;T1546.010;T1546.013;T1546.014;T1546.016;T1547.002;T1547.003;T1547.005;T1547.006;T1547.007;T1547.008;T1547.009;T1547.013;T1548;T1548.001;T1548.002;T1548.003;T1548.004;T1548.006;T1550;T1550.001;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.003;T1552.004;T1552.005;T1552.006;T1552.007;T1553;T1553.001;T1553.003;T1553.004;T1553.005;T1553.006;T1554;T1555.004;T1555.005;T1556;T1556.001;T1556.002;T1556.003;T1556.004;T1556.008;T1556.009;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1559;T1559.001;T1559.002;T1559.003;T1560;T1560.001;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.003;T1562.004;T1562.006;T1562.009;T1562.010;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.002;T1564.006;T1564.007;T1564.009;T1565;T1565.001;T1565.002;T1565.003;T1566;T1566.001;T1566.002;T1569;T1569.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.001;T1574.004;T1574.005;T1574.006;T1574.007;T1574.008;T1574.009;T1574.010;T1574.013;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1590.002;T1598;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1610;T1611;T1612;T1613;T1622;T1647;T1648;T1653"
+        },
+        "nis2": {
+          "controlId": "Article 21.5"
+        },
+        "nist-800-171": {
+          "controlId": "3.13.16;3.3.3;3.4.1;3.4.2;NFO - CM-2(7)"
+        },
+        "nist-800-53": {
+          "controlId": "CM-02;CM-02(07);CM-06;CM-07(06);CM-07(07);CM-07(09);PL-10;SA-08;SA-15(05);SC-28",
+          "title": "Baseline Selection; Protection of Information at Rest",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.DS-10;PR.PS;PR.PS-05",
+          "title": "The confidentiality, integrity, and availability of data-in-use are protected; Platform Security; Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.1;1.2.1;1.2.6;1.5;1.5.1;10.2;10.2.1;10.2.1.1;10.2.1.2;10.2.1.3;10.2.1.4;10.2.1.5;10.2.1.6;10.2.1.7;10.2.2;10.6;10.6.1;10.6.2;10.6.3;11.2;2.2;2.2.1;8.3.2;8.5"
+        },
+        "soc2": {
+          "controlId": "CC6.1-POF7;CC6.7-POF1;CC7.1;CC7.1-POF1;CC8.1;CC8.1-POF12;CC8.1-POF6",
+          "title": "Detection and Monitoring of New Vulnerabilities; Changes to Infrastructure, Data, Software, and Procedures"
+        },
+        "iso-27002": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Level 2 turns off browser features such as device access and script compilation. They matter most on devices that handle sensitive data.",
+        "scfWeighting": 8
+      },
+      "effort": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "overrideReason": "Level 2 turns browser features off, so it needs a pilot and a decision about which device groups get it."
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Decide which device groups need Level 2, then add its Microsoft Edge settings in separate Settings Catalog policies so that they can be assigned independently of Level 1."
+      },
+      "baseline": {
+        "frameworkId": "cis-edge-v5",
+        "profile": "L2"
+      },
+      "impact": "Browser features that few people need, such as Bluetooth and USB access for sites, stay available for a malicious page to use.",
+      "rationale": "Level 2 adds defense in depth for high-risk users and devices. It is an addition to Level 1, not a replacement for it.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/deployedge/configure-edge-with-intune",
+          "title": "Microsoft Learn — Configure Microsoft Edge policy settings with Microsoft Intune"
+        }
+      ],
+      "tags": [
+        "configuration-management",
+        "endpoint",
+        "intune"
+      ]
+    },
+    {
+      "checkId": "INTUNE-BASELINE-009",
+      "name": "Ensure Intune policies meet the CIS Microsoft Office Level 2 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": {
+        "minimum": "E3"
+      },
+      "scf": {
+        "primaryControlId": "CFG-02.5",
+        "additionalControlIds": [
+          "CFG-02",
+          "END-02"
+        ],
+        "domain": "Configuration Management",
+        "controlName": "Does the organization configure Technology Assets, Applications and/or Services (TAAS) utilized in high-risk areas with more restrictive baseline configurations?",
+        "controlDescription": "Does the organization configure Technology Assets, Applications and/or Services (TAAS) utilized in high-risk areas with more restrictive baseline configurations?",
+        "relativeWeighting": 8,
+        "csfFunction": "Protect",
+        "maturityLevels": {
+          "cmm0_notPerformed": false,
+          "cmm1_informal": false,
+          "cmm2_planned": false,
+          "cmm3_defined": false,
+          "cmm4_controlled": false,
+          "cmm5_improving": false
+        },
+        "assessmentObjectives": [
+          {
+            "aoId": "CFG-02.5_A01",
+            "text": "security requirements to be applied to the system or system components when individuals return from travel are defined."
+          },
+          {
+            "aoId": "CFG-02.5_A02",
+            "text": "organization-defined systems or system components with organization-defined configurations are issued to individuals traveling to locations that the organization deems to be of significant risk."
+          },
+          {
+            "aoId": "CFG-02.5_A03",
+            "text": "organization-defined controls are applied to the systems or system components when the individuals return from travel."
+          },
+          {
+            "aoId": "CFG-02.5_A04",
+            "text": "configurations for systems or system components to be issued to individuals traveling to high-risk locations are defined."
+          }
+        ],
+        "risks": [
+          "R-AC-1",
+          "R-AC-2",
+          "R-AC-3",
+          "R-AC-4",
+          "R-AM-1",
+          "R-AM-2",
+          "R-AM-3",
+          "R-BC-1",
+          "R-BC-2",
+          "R-BC-3",
+          "R-BC-4",
+          "R-BC-5",
+          "R-EX-1",
+          "R-EX-2",
+          "R-EX-3",
+          "R-EX-4",
+          "R-EX-5",
+          "R-EX-6",
+          "R-EX-7",
+          "R-GV-1",
+          "R-GV-2",
+          "R-GV-3",
+          "R-GV-4",
+          "R-GV-5",
+          "R-GV-6",
+          "R-GV-7",
+          "R-GV-8",
+          "R-IR-1",
+          "R-IR-2",
+          "R-IR-3",
+          "R-IR-4",
+          "R-SA-1",
+          "R-SA-2",
+          "R-SC-1",
+          "R-SC-2",
+          "R-SC-3",
+          "R-SC-4",
+          "R-SC-5",
+          "R-SC-6"
+        ],
+        "threats": [
+          "MT-1",
+          "MT-10",
+          "MT-11",
+          "MT-12",
+          "MT-13",
+          "MT-14",
+          "MT-15",
+          "MT-2",
+          "MT-24",
+          "MT-25",
+          "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
+          "MT-7",
+          "MT-8",
+          "MT-9",
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
+        ]
+      },
+      "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "10.0;10.3;10.4;10.5;11.0;16.7;4.1;4.2;4.3;4.4;4.5;4.6;4.7;4.8"
+        },
+        "cmmc": {
+          "controlId": "AU.L2-3.3.3;CM.L2-3.4.1;CM.L2-3.4.2;SC.L2-3.13.16",
+          "profiles": [
+            "L2"
+          ]
+        },
+        "essential-eight": {
+          "controlId": "ML1-P6;ML1-P7;ML2-P5;ML2-P6;ML2-P7;ML3-P4;ML3-P5;ML3-P6;ML3-P7"
+        },
+        "fedramp": {
+          "controlId": "CM-02;CM-02(07);CM-06;PL-10;SA-08;SA-15(05);SC-28"
+        },
+        "hipaa": {
+          "controlId": "164.310(c);164.312(a)(2)(iii);164.312(e)(1);164.312(e)(2)(i);164.312(e)(2)(ii)"
+        },
+        "iso-27001": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        },
+        "iso-27017": {
+          "controlId": "14.1.1;9.4.1;9.4.2"
+        },
+        "mitre-attack": {
+          "controlId": "T1001;T1001.001;T1001.002;T1001.003;T1003;T1003.001;T1003.002;T1003.003;T1003.004;T1003.005;T1003.006;T1003.007;T1003.008;T1008;T1011;T1011.001;T1020.001;T1021;T1021.001;T1021.002;T1021.003;T1021.004;T1021.005;T1021.006;T1021.008;T1027;T1027.010;T1029;T1030;T1036;T1036.001;T1036.003;T1036.005;T1036.007;T1036.010;T1037;T1037.002;T1037.003;T1037.004;T1037.005;T1046;T1047;T1048;T1048.001;T1048.002;T1048.003;T1052;T1052.001;T1053;T1053.002;T1053.003;T1053.005;T1053.006;T1055;T1055.008;T1056.003;T1059;T1059.001;T1059.002;T1059.003;T1059.004;T1059.005;T1059.006;T1059.007;T1059.008;T1059.010;T1059.011;T1068;T1070;T1070.001;T1070.002;T1070.003;T1070.007;T1070.008;T1070.009;T1071;T1071.001;T1071.002;T1071.003;T1071.004;T1072;T1078;T1078.002;T1078.003;T1078.004;T1080;T1087;T1087.001;T1087.002;T1090;T1090.001;T1090.002;T1090.003;T1091;T1092;T1095;T1098;T1098.001;T1098.002;T1098.003;T1098.004;T1098.005;T1098.007;T1102;T1102.001;T1102.002;T1102.003;T1104;T1105;T1106;T1110;T1110.001;T1110.002;T1110.003;T1110.004;T1111;T1114;T1114.002;T1114.003;T1119;T1127;T1127.001;T1127.002;T1129;T1132;T1132.001;T1132.002;T1133;T1134;T1134.001;T1134.002;T1134.003;T1134.005;T1135;T1136;T1136.001;T1136.002;T1136.003;T1137;T1137.001;T1137.002;T1137.003;T1137.004;T1137.005;T1137.006;T1176;T1185;T1187;T1189;T1190;T1195;T1195.001;T1195.003;T1197;T1199;T1201;T1204;T1204.001;T1204.002;T1204.003;T1205;T1205.001;T1210;T1211;T1212;T1213;T1213.001;T1213.002;T1213.004;T1213.005;T1216;T1216.001;T1216.002;T1218;T1218.001;T1218.002;T1218.003;T1218.004;T1218.005;T1218.007;T1218.008;T1218.009;T1218.012;T1218.013;T1218.014;T1218.015;T1219;T1220;T1221;T1222;T1222.001;T1222.002;T1482;T1484;T1485;T1486;T1489;T1490;T1491;T1491.001;T1491.002;T1495;T1498;T1498.001;T1498.002;T1499;T1499.001;T1499.002;T1499.003;T1499.004;T1505;T1505.001;T1505.002;T1505.003;T1505.004;T1505.005;T1525;T1528;T1530;T1537;T1539;T1542;T1542.001;T1542.003;T1542.004;T1542.005;T1543;T1543.001;T1543.002;T1543.003;T1543.004;T1546;T1546.002;T1546.003;T1546.004;T1546.006;T1546.008;T1546.010;T1546.013;T1546.014;T1546.016;T1547.002;T1547.003;T1547.005;T1547.006;T1547.007;T1547.008;T1547.009;T1547.013;T1548;T1548.001;T1548.002;T1548.003;T1548.004;T1548.006;T1550;T1550.001;T1550.002;T1550.003;T1552;T1552.001;T1552.002;T1552.003;T1552.004;T1552.005;T1552.006;T1552.007;T1553;T1553.001;T1553.003;T1553.004;T1553.005;T1553.006;T1554;T1555.004;T1555.005;T1556;T1556.001;T1556.002;T1556.003;T1556.004;T1556.008;T1556.009;T1557;T1557.001;T1557.002;T1557.003;T1557.004;T1558;T1558.001;T1558.002;T1558.003;T1558.004;T1559;T1559.001;T1559.002;T1559.003;T1560;T1560.001;T1561;T1561.001;T1561.002;T1562;T1562.001;T1562.002;T1562.003;T1562.004;T1562.006;T1562.009;T1562.010;T1562.011;T1562.012;T1563;T1563.001;T1563.002;T1564.002;T1564.006;T1564.007;T1564.009;T1565;T1565.001;T1565.002;T1565.003;T1566;T1566.001;T1566.002;T1569;T1569.002;T1570;T1571;T1572;T1573;T1573.001;T1573.002;T1574;T1574.001;T1574.004;T1574.005;T1574.006;T1574.007;T1574.008;T1574.009;T1574.010;T1574.013;T1574.014;T1578;T1578.001;T1578.002;T1578.003;T1590.002;T1598;T1598.002;T1598.003;T1599;T1599.001;T1601;T1601.001;T1601.002;T1602;T1602.001;T1602.002;T1609;T1610;T1611;T1612;T1613;T1622;T1647;T1648;T1653"
+        },
+        "nis2": {
+          "controlId": "Article 21.5"
+        },
+        "nist-800-171": {
+          "controlId": "3.13.16;3.3.3;3.4.1;3.4.2;NFO - CM-2(7)"
+        },
+        "nist-800-53": {
+          "controlId": "CM-02;CM-02(07);CM-06;CM-07(06);CM-07(07);CM-07(09);PL-10;SA-08;SA-15(05);SC-28",
+          "title": "Baseline Selection; Protection of Information at Rest",
+          "profiles": [
+            "Low",
+            "Moderate",
+            "High",
+            "Privacy"
+          ]
+        },
+        "nist-csf": {
+          "controlId": "PR.DS-10;PR.PS;PR.PS-05",
+          "title": "The confidentiality, integrity, and availability of data-in-use are protected; Platform Security; Installation and execution of unauthorized software are prevented"
+        },
+        "pci-dss": {
+          "controlId": "1.1;1.2.1;1.2.6;1.5;1.5.1;10.2;10.2.1;10.2.1.1;10.2.1.2;10.2.1.3;10.2.1.4;10.2.1.5;10.2.1.6;10.2.1.7;10.2.2;10.6;10.6.1;10.6.2;10.6.3;11.2;2.2;2.2.1;8.3.2;8.5"
+        },
+        "soc2": {
+          "controlId": "CC6.1-POF7;CC6.7-POF1;CC7.1;CC7.1-POF1;CC8.1;CC8.1-POF12;CC8.1-POF6",
+          "title": "Detection and Monitoring of New Vulnerabilities; Changes to Infrastructure, Data, Software, and Procedures"
+        },
+        "iso-27002": {
+          "controlId": "8.1;8.12;8.25;8.26;8.3;8.5;8.9"
+        }
+      },
+      "impactRating": {
+        "severity": "Low",
+        "rationale": "Level 2 turns off trusted locations and Office features that send content to online services. They matter most for users who handle sensitive data.",
+        "scfWeighting": 8
+      },
+      "effort": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "overrideReason": "Level 2 turns off trusted locations and connected features, so it needs a pilot and a decision about which user groups get it."
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Decide which user groups need Level 2, then add its Office settings in separate Settings Catalog policies so that they can be assigned independently of Level 1."
+      },
+      "baseline": {
+        "frameworkId": "cis-office-enterprise-v2",
+        "profile": "L2"
+      },
+      "impact": "Files in a trusted location skip macro and Protected View checks, and connected features can send document content to online services.",
       "rationale": "Level 2 adds defense in depth for high-risk users and devices. It is an addition to Level 1, not a replacement for it.",
       "references": [
         {

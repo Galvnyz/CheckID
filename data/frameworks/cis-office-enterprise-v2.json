@@ -1,0 +1,60 @@
+{
+  "frameworkId": "cis-office-enterprise-v2",
+  "label": "CIS Microsoft Office Enterprise Benchmark v2.0.0",
+  "version": "2.0.0",
+  "description": "Microsoft 365 Apps and Office hardening settings, organized into L1 and L2 profiles. The benchmark targets Group Policy; the rule catalog named in baselineCatalog holds the matching Intune settings and is scored one recommendation at a time, not from registry checks. Maintained by the Center for Internet Security.",
+  "homepageUrl": "https://www.cisecurity.org/cis-benchmarks",
+  "css": "fw-cis",
+  "totalControls": 240,
+  "baselineCatalog": "data/baselines/cis-office-enterprise-v2.json",
+  "registryKey": "cis-office-enterprise-v2",
+  "csvColumn": "CisOfficeEnterpriseV2",
+  "displayOrder": 26,
+  "scoring": {
+    "method": "profile-compliance",
+    "profiles": {
+      "L1": {
+        "label": "CIS Office Level 1",
+        "css": "fw-cis",
+        "profileKey": "L1"
+      },
+      "L2": {
+        "label": "CIS Office Level 2",
+        "css": "fw-cis-l2",
+        "profileKey": "L2",
+        "colors": {
+          "light": {
+            "background": "#dbeafe",
+            "color": "#1e40af"
+          },
+          "dark": {
+            "background": "#1E3A5F",
+            "color": "#60A5FA"
+          }
+        }
+      }
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#e8f0fe",
+      "color": "#1a56db"
+    },
+    "dark": {
+      "background": "#1E3A5F",
+      "color": "#93C5FD"
+    }
+  },
+  "groupBy": "section-prefix",
+  "sections": {
+    "1.1": "Microsoft Office 2016 (Machine)",
+    "1.3": "MS Security Guide",
+    "2.1": "Microsoft Access 2016",
+    "2.2": "Microsoft Excel 2016",
+    "2.3": "Microsoft Office 2016",
+    "2.5": "Microsoft Outlook 2016",
+    "2.6": "Microsoft PowerPoint 2016",
+    "2.8": "Microsoft Publisher 2016",
+    "2.11": "Microsoft Word 2016"
+  }
+}
