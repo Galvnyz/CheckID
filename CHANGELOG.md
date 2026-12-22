@@ -5,6 +5,26 @@ All notable changes to the CheckID module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.9.0] - 2026-12-22
+
+### Added
+
+- **The license map says whether a feature is in use** ([#442](https://github.com/Galvnyz/CheckID/issues/442)). `data/sku-feature-map.json` (now v2.2.0) gains three fields. `docs/REFERENCE-DATA.md` explains how to read them.
+  - `kind` separates a `feature` that a tenant can start using (15) from a `setting` of a service that is always on (13).
+  - `presenceChecks` lists the checks that show a feature is turned on. `detectionChecks` stays the full list.
+  - `presenceNote` says what to look at for the two features that no check shows, Intune and Defender for Endpoint.
+- Tests compare every plan name with Microsoft's published list, and check which features eight common products include.
+
+### Fixed
+
+- **Licensed features are found for every kind of plan** ([#442](https://github.com/Galvnyz/CheckID/issues/442)). The map only knew the plan names of commercial E3 and E5. It now covers small business, frontline, education and government plans too. Business Premium matches 22 of 28 features instead of 14, GCC G5 28 instead of 14, and F3 17 instead of 10.
+- Power BI needs a Power BI plan, not an Exchange one. Priority account protection needs Defender for Office 365 Plan 2, not Plan 1.
+- Conditional Access no longer waits for Intune and Identity Protection, which Entra ID P1 does not include.
+- `effortTier` and `quickWin` now agree with `estimatedEffort` for every feature. Conditional Access is Medium effort and anti-malware is Low.
+- `DEFENDER-SECURESCORE-001` moved from Defender for Endpoint to the tenant settings. Defender for Endpoint now lists `DEFENDER-VULNSCAN-001` and `DEFENDER-REALTIMESCAN-001`.
+- The E3 tier includes Defender for Office 365 Plan 1, which Microsoft added in summer 2026.
+- `data/sku-feature-map.schema.json` allows the fields that the map already had.
+
 ## [3.8.0] - 2026-12-22
 
 ### Added

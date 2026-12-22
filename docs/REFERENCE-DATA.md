@@ -173,3 +173,15 @@ These files also help collectors, but they have their own layouts because they m
 | [`data/tier0-permissions.json`](../data/tier0-permissions.json) | Microsoft Graph application permissions to the way each one leads to Global Administrator |
 | [`data/mitre-technique-map.json`](../data/mitre-technique-map.json) | Checks to MITRE ATT&CK techniques |
 | [`data/sku-feature-map.json`](../data/sku-feature-map.json) | Microsoft 365 licenses to the features they include |
+
+### Reading the license map
+
+`data/sku-feature-map.json` answers two questions for each feature: does the tenant own it, and is it turned on.
+
+- **Owned:** one enabled plan from `servicePlans` is enough. Compare with `servicePlanName` in `/subscribedSkus`. The names cover enterprise, small business, frontline, education and government plans.
+- **Turned on:** `presenceChecks` lists the few checks that show it. `detectionChecks` is the full list, and most of those checks measure hardening. A tenant can fail most of them and still use the feature.
+- **No check shows it:** `presenceChecks` is empty and `presenceNote` says what to look at. If you can't read that, report the feature as not verified, not as unused.
+- **`kind`:** `feature` is something a tenant can start using, such as Safe Links. `setting` is hardening of a service that is always on, such as SharePoint sharing, so don't list it as unused.
+- **Effort:** `effortTier` and `quickWin` follow `estimatedEffort`. Low is a Quick Win, High is Strategic.
+
+`tests/SkuFeatureMap.Tests.ps1` compares every plan name with Microsoft's [published list](https://learn.microsoft.com/en-us/entra/identity/users/licensing-service-plan-reference), and checks which features eight common products include.

@@ -12,11 +12,21 @@ Describe 'SKU Feature Map Integrity' {
         $featureGroups = $map.featureGroups
         $groupKeys = @($featureGroups.PSObject.Properties.Name)
         $skuTiers = $map.skuTiers
+        $features = @($groupKeys | Where-Object { $featureGroups.$_.kind -eq 'feature' })
+
+        # Service plan names from the list Microsoft publishes
+        $published = Get-Content -Path "$PSScriptRoot/fixtures/sku-feature-map/service-plans.json" -Raw | ConvertFrom-Json
     }
 
     # --- Structure ---
 
     Context 'Top-level structure' {
+        It 'Validates against its JSON Schema' {
+            Get-Content -Path $mapPath -Raw |
+                Test-Json -SchemaFile "$projectRoot/data/sku-feature-map.schema.json" -ErrorAction Stop |
+                Should -BeTrue
+        }
+
         It 'Has required top-level properties' {
             $props = $map.PSObject.Properties.Name
             $props | Should -Contain 'version' -Because 'version is required'
@@ -119,6 +129,81 @@ Describe 'SKU Feature Map Integrity' {
             }
             $missing | Should -BeNullOrEmpty `
                 -Because "all detection check references must exist in registry.json"
+        }
+    }
+
+    # --- Licensing ---
+
+    Context 'Service plans' {
+        It 'Every servicePlans and includedPlans name is one that Microsoft publishes' {
+            $used = @($groupKeys | ForEach-Object { $featureGroups.$_.servicePlans }) + $skuTiers.E3.includedPlans + $skuTiers.E5.includedPlans
+            $used | Sort-Object -Unique | Where-Object { $_ -cnotin $published.servicePlans } | Should -BeNullOrEmpty `
+                -Because 'a misspelled plan name never matches a tenant'
+        }
+
+        # Without: the features a product does not include. Everything else must match.
+        It '<Product> includes the expected features' -ForEach @(
+            @{ Product = 'Microsoft 365 E5'; Sku = 'SPE_E5'; Without = @() }
+            @{ Product = 'Microsoft 365 GCC G5'; Sku = 'M365_G5_GCC'; Without = @() }
+            @{ Product = 'Microsoft 365 E5 GCC High'; Sku = 'SPE_E5_USGOV_GCCHIGH'; Without = @() }
+            # The published list predates the summer 2026 change that added Defender for Office 365 Plan 1 to E3
+            @{ Product = 'Microsoft 365 E3'; Sku = 'SPE_E3'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security' }
+            @{ Product = 'Microsoft 365 A3'; Sku = 'M365EDU_A3_FACULTY'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security' }
+            @{ Product = 'Microsoft 365 G3 GCC'; Sku = 'M365_G3_GOV'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security' }
+            @{ Product = 'Microsoft 365 Business Premium'; Sku = 'SPB'; Without = 'privileged-identity-management', 'identity-protection', 'defender-priority-accounts', 'defender-cloud-apps', 'customer-lockbox', 'power-bi-security' }
+            @{ Product = 'Microsoft 365 F3'; Sku = 'SPE_F1'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'dlp-policies', 'customer-lockbox', 'power-bi-security' }
+        ) {
+            $plans = $published.products.$Sku
+            $plans | Should -Not -BeNullOrEmpty
+            $missing = @($groupKeys | Where-Object { -not @($featureGroups.$_.servicePlans | Where-Object { $_ -cin $plans }) })
+            $missing | Sort-Object | Should -Be ($Without | Sort-Object)
+        }
+
+        It 'The E3 tier includes Defender for Office 365 Plan 1' {
+            $skuTiers.E3.includedPlans | Should -Contain 'ATP_ENTERPRISE' -Because 'Microsoft added it to E3 in summer 2026'
+        }
+
+        It 'Power BI is licensed by a Power BI plan' {
+            $featureGroups.'power-bi-security'.servicePlans | Should -Match '^BI_AZURE_'
+        }
+    }
+
+    # --- Features and settings ---
+
+    Context 'Presence checks' {
+        It 'Every presenceChecks entry exists in registry.json' {
+            $features | ForEach-Object { $featureGroups.$_.presenceChecks } |
+                Where-Object { -not $registryCheckIds.Contains($_) } | Should -BeNullOrEmpty
+        }
+
+        It 'Every presenceChecks entry is also a detection check of the same feature' {
+            foreach ($key in $features) {
+                $featureGroups.$key.presenceChecks | Where-Object { $_ -notin $featureGroups.$key.detectionChecks } |
+                    Should -BeNullOrEmpty -Because "'$key' should list its presence checks in detectionChecks too"
+            }
+        }
+    }
+
+    Context 'Prerequisites' {
+        It 'Every license that includes a feature also includes its prerequisites' {
+            foreach ($key in $groupKeys) {
+                foreach ($prerequisite in $featureGroups.$key.prerequisites) {
+                    $groupKeys | Should -Contain $prerequisite
+                    $featureGroups.$key.servicePlans | Where-Object { $_ -notin $featureGroups.$prerequisite.servicePlans } |
+                        Should -BeNullOrEmpty -Because "'$key' must not wait for '$prerequisite' on a license without it"
+                }
+            }
+        }
+    }
+
+    Context 'Effort' {
+        It 'effortTier and quickWin agree with estimatedEffort' {
+            $tiers = @{ Low = 'Quick Win'; Medium = 'Medium'; High = 'Strategic' }
+            foreach ($key in $groupKeys) {
+                $group = $featureGroups.$key
+                $group.effortTier | Should -Be $tiers[$group.estimatedEffort] -Because "'$key' is $($group.estimatedEffort) effort"
+                $group.quickWin | Should -Be ($group.estimatedEffort -eq 'Low') -Because "'$key' is $($group.estimatedEffort) effort"
+            }
         }
     }
 
