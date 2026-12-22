@@ -7,6 +7,7 @@
       "description": "Policy-based access controls that evaluate sign-in conditions (location, device, risk) to enforce MFA, block access, or require compliant devices.",
       "category": "Identity",
       "kind": "feature",
+      "licenseName": "Microsoft Entra ID P1",
       "servicePlans": [
         "AAD_PREMIUM",
         "AAD_PREMIUM_P2"
@@ -40,6 +41,7 @@
       "description": "Enforce MFA for all users and administrators through Conditional Access policies and per-user MFA settings.",
       "category": "Identity",
       "kind": "feature",
+      "licenseName": "Microsoft Entra ID P1",
       "servicePlans": [
         "AAD_PREMIUM",
         "AAD_PREMIUM_P2",
@@ -99,6 +101,7 @@
       "description": "Just-in-time role activation, access reviews for privileged roles and guest users, and approval workflows for critical role assignments.",
       "category": "Identity",
       "kind": "feature",
+      "licenseName": "Microsoft Entra ID P2",
       "servicePlans": [
         "AAD_PREMIUM_P2",
         "Entra_Identity_Governance"
@@ -130,6 +133,7 @@
       "description": "Automated detection and remediation of identity-based risks using sign-in risk and user risk policies powered by Entra ID P2.",
       "category": "Identity",
       "kind": "feature",
+      "licenseName": "Microsoft Entra ID P2",
       "servicePlans": [
         "AAD_PREMIUM_P2"
       ],
@@ -244,6 +248,7 @@
       "description": "Intune device enrollment, compliance policies, encryption, update rings, and Entra device join restrictions.",
       "category": "Security",
       "kind": "feature",
+      "licenseName": "Microsoft Intune Plan 1",
       "servicePlans": [
         "INTUNE_A",
         "INTUNE_A_GOV",
@@ -311,6 +316,7 @@
       "description": "Defender for Office 365 Safe Attachments policies that scan email attachments and files in SharePoint, OneDrive, and Teams for malware.",
       "category": "Security",
       "kind": "feature",
+      "licenseName": "Microsoft Defender for Office 365 Plan 1",
       "servicePlans": [
         "ATP_ENTERPRISE",
         "ATP_ENTERPRISE_GOV",
@@ -336,6 +342,7 @@
       "description": "Defender for Office 365 Safe Links policies providing time-of-click URL scanning and rewriting for email messages and Office applications.",
       "category": "Security",
       "kind": "feature",
+      "licenseName": "Microsoft Defender for Office 365 Plan 1",
       "servicePlans": [
         "ATP_ENTERPRISE",
         "ATP_ENTERPRISE_GOV",
@@ -360,6 +367,7 @@
       "description": "Advanced anti-phishing policies including impersonation protection, mailbox intelligence, and spoof settings in Defender for Office 365.",
       "category": "Security",
       "kind": "feature",
+      "licenseName": "Microsoft Defender for Office 365 Plan 1",
       "servicePlans": [
         "ATP_ENTERPRISE",
         "ATP_ENTERPRISE_GOV",
@@ -386,6 +394,7 @@
       "description": "Enable priority account tagging and apply strict protection presets for high-value user accounts.",
       "category": "Security",
       "kind": "feature",
+      "licenseName": "Microsoft Defender for Office 365 Plan 2",
       "servicePlans": [
         "THREAT_INTELLIGENCE",
         "THREAT_INTELLIGENCE_GOV"
@@ -409,6 +418,7 @@
       "description": "Microsoft Defender for Cloud Apps providing visibility, data control, and threat protection across cloud services.",
       "category": "Security",
       "kind": "feature",
+      "licenseName": "Microsoft Defender for Cloud Apps",
       "servicePlans": [
         "ADALLOM_S_STANDALONE",
         "ADALLOM_S_STANDALONE_DOD"
@@ -431,6 +441,7 @@
       "description": "Microsoft Defender for Endpoint providing endpoint detection and response, threat hunting, and automated investigation and remediation.",
       "category": "Security",
       "kind": "feature",
+      "licenseName": "Microsoft Defender for Endpoint Plan 2 or Microsoft Defender for Business",
       "servicePlans": [
         "WINDEFATP",
         "MDE_SMB"
@@ -515,6 +526,7 @@
       "description": "DLP policies across Exchange, SharePoint, OneDrive, and Teams to detect and prevent sharing of sensitive information.",
       "category": "Compliance",
       "kind": "feature",
+      "licenseName": "Office 365 E3 or Microsoft 365 Business Premium",
       "servicePlans": [
         "MIP_S_CLP1",
         "EXCHANGE_S_ENTERPRISE",
@@ -541,6 +553,7 @@
       "description": "Publish sensitivity label policies for classifying and protecting documents and emails with encryption and access restrictions.",
       "category": "Compliance",
       "kind": "feature",
+      "licenseName": "Office 365 E3 or Microsoft 365 Business Premium",
       "servicePlans": [
         "MIP_S_CLP1",
         "MIP_S_CLP2",
@@ -595,6 +608,7 @@
       "description": "Require approval before Microsoft support engineers can access tenant data during service requests.",
       "category": "Compliance",
       "kind": "feature",
+      "licenseName": "Office 365 E5",
       "servicePlans": [
         "LOCKBOX_ENTERPRISE",
         "LOCKBOX_ENTERPRISE_GOV",
@@ -618,6 +632,7 @@
       "description": "Retention policies covering Exchange, Teams, and SharePoint/OneDrive to ensure compliance with data retention requirements.",
       "category": "Compliance",
       "kind": "feature",
+      "licenseName": "Office 365 E3 or Microsoft 365 Business Premium",
       "servicePlans": [
         "EXCHANGE_S_ENTERPRISE",
         "EXCHANGE_S_ENTERPRISE_GOV",
@@ -896,5 +911,5 @@
       ]
     }
   },
-  "$comment": "featureGroups schema v2.2.0: added kind, presenceChecks and presenceNote; servicePlans cover small business, frontline, education and government plans"
+  "$comment": "featureGroups schema v2.2.0: added kind, licenseName, presenceChecks and presenceNote; servicePlans cover small business, frontline, education and government plans"
 }

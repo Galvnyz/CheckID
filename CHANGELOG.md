@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- **The license map says whether a feature is in use** ([#442](https://github.com/Galvnyz/CheckID/issues/442)). `data/sku-feature-map.json` (now v2.2.0) gains three fields. `docs/REFERENCE-DATA.md` explains how to read them.
+- **The license map says whether a feature is in use** ([#442](https://github.com/Galvnyz/CheckID/issues/442)). `data/sku-feature-map.json` (now v2.2.0) gains four fields. `docs/REFERENCE-DATA.md` explains how to read them.
   - `kind` separates a `feature` that a tenant can start using (15) from a `setting` of a service that is always on (13).
   - `presenceChecks` lists the checks that show a feature is turned on. `detectionChecks` stays the full list.
+  - `licenseName` names the smallest license that includes a feature, such as Microsoft Entra ID P2.
   - `presenceNote` says what to look at for the two features that no check shows, Intune and Defender for Endpoint.
 - Tests compare every plan name with Microsoft's published list, and check which features eight common products include.
 

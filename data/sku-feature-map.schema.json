@@ -57,7 +57,7 @@
         "properties": { "kind": { "const": "feature" } }
       },
       "then": {
-        "required": ["presenceChecks"],
+        "required": ["presenceChecks", "licenseName"],
         "if": {
           "required": ["presenceChecks"],
           "properties": { "presenceChecks": { "maxItems": 0 } }
@@ -65,7 +65,7 @@
         "then": { "required": ["presenceNote"] }
       },
       "else": {
-        "properties": { "presenceChecks": false, "presenceNote": false }
+        "properties": { "licenseName": false, "presenceChecks": false, "presenceNote": false }
       },
       "properties": {
         "displayName": {
@@ -87,6 +87,11 @@
           "type": "string",
           "enum": ["feature", "setting"],
           "description": "feature: something a tenant can start using, such as Safe Links. setting: hardening of a service that is always on, such as SharePoint sharing."
+        },
+        "licenseName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the smallest license that includes the feature, to show to a reader."
         },
         "servicePlans": {
           "type": "array",

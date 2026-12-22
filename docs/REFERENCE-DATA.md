@@ -178,7 +178,7 @@ These files also help collectors, but they have their own layouts because they m
 
 `data/sku-feature-map.json` answers two questions for each feature: does the tenant own it, and is it turned on.
 
-- **Owned:** one enabled plan from `servicePlans` is enough. Compare with `servicePlanName` in `/subscribedSkus`. The names cover enterprise, small business, frontline, education and government plans.
+- **Owned:** one enabled plan from `servicePlans` is enough. Compare with `servicePlanName` in `/subscribedSkus`. The names cover enterprise, small business, frontline, education and government plans. When the tenant has none of them, `licenseName` is the name to show.
 - **Turned on:** `presenceChecks` lists the few checks that show it. `detectionChecks` is the full list, and most of those checks measure hardening. A tenant can fail most of them and still use the feature.
 - **No check shows it:** `presenceChecks` is empty and `presenceNote` says what to look at. If you can't read that, report the feature as not verified, not as unused.
 - **`kind`:** `feature` is something a tenant can start using, such as Safe Links. `setting` is hardening of a service that is always on, such as SharePoint sharing, so don't list it as unused.
