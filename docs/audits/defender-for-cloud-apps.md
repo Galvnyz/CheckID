@@ -96,7 +96,7 @@ These are CheckID's strongest single-domain coverage area (27 checks). MDCA-spec
 ### 3.1 Cloud Discovery report ingested
 
 **Intent:** Cloud Discovery analyzes traffic logs (Defender for Endpoint integration, log collector for unmanaged endpoints, manual upload) to surface shadow IT — apps users access from corporate networks that aren't sanctioned.
-**Detection:** MDCA `/api/v1/discovery/reports` — enumerate report sources + recent ingestion.
+**Detection:** Microsoft Graph beta `/security/dataDiscovery/cloudAppDiscovery/uploadedStreams` — enumerate report sources + recent ingestion.
 **Pitfalls:** No reports = either no integration OR no shadow IT visibility — distinguish in the verdict.
 **Coverage:** **Gap.** File `feat: MDCA-DISCOVERY-INGESTION-001`.
 
@@ -215,20 +215,24 @@ These are CheckID's strongest single-domain coverage area (27 checks). MDCA-spec
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Defender for Cloud Apps API](../consumer-guide/04-mdca-rest-api.md) and [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
+**Correction, December 2026.** Microsoft documents five resources for this API: activities, alerts, entities, files and IP ranges. The policy, discovery, connector and log collector paths in this audit are not among them, and neither is `/security/applicationGovernance/policies` in Microsoft Graph. Do not build a check on those paths. Until Microsoft documents them, the checks on policies, connectors and app governance are manual reviews. Graph beta covers Cloud Discovery, with the permission `CloudApp-Discovery.Read.All`.
+
 ### Primary surface: MDCA REST API + Microsoft 365 Defender (app governance)
 
 This is the first audit where detection lives in **a per-tenant URL endpoint** — MDCA's REST API at `https://<tenant>.portal.cloudappsecurity.com/api/v1/`. App governance lives separately in Microsoft 365 Defender via Graph beta.
 
 | Endpoint | Used for |
 |---|---|
-| `GET /api/v1/policies` | All MDCA policies (anomaly, session, alert) |
-| `GET /api/v1/discovery/reports` | Cloud Discovery report inventory + recency |
-| `GET /api/v1/saas/services` | Sanctioned / Unsanctioned / Monitored classification |
-| `GET /api/v1/data_enrichment/connectors` | M365 + third-party SaaS connectors |
-| `GET /api/v1/data_enrichment/log_collectors` | Log collector configuration |
-| `GET /api/v1/data_enrichment/ip_address_ranges` | Custom IP ranges |
+| `GET /api/v1/policies` | All MDCA policies (anomaly, session, alert) (not documented) |
+| `GET /beta/security/dataDiscovery/cloudAppDiscovery/uploadedStreams` (Microsoft Graph) | Cloud Discovery report inventory + recency (documented) |
+| `GET /api/v1/saas/services` | Sanctioned / Unsanctioned / Monitored classification (not documented) |
+| `GET /api/v1/data_enrichment/connectors` | M365 + third-party SaaS connectors (not documented) |
+| `GET /api/v1/data_enrichment/log_collectors` | Log collector configuration (not documented) |
+| `GET /api/subnet/` | Custom IP ranges (documented) |
 | Microsoft 365 Defender Graph beta:|  |
-| `GET /security/applicationGovernance/policies` | App governance policies (auto-revoke, surge detection) |
+| `GET /security/applicationGovernance/policies` | App governance policies (auto-revoke, surge detection) (not documented) |
 | Audit logs: |  |
 | `Search-UnifiedAuditLog -Operations 'Add app role assignment grant to user'` | OAuth grant audit trail (2.5 surge detection) |
 
@@ -238,11 +242,11 @@ This is the first audit where detection lives in **a per-tenant URL endpoint** �
 
 ### Edge cases
 
-1. **Per-tenant URL.** MDCA API is `https://<tenant>.portal.cloudappsecurity.com/api/` — not a standard Graph endpoint. Detection logic needs to discover the per-tenant URL (Microsoft 365 admin center → MDCA portal redirect, or DNS lookup pattern). Tooling has to handle the discovery.
+1. **Per-tenant URL.** MDCA API is `https://<tenant>.portal.cloudappsecurity.com/api/` — not a standard Graph endpoint. An administrator finds it in the Defender portal under Settings > Cloud Apps > System > About. Tools should ask for it and not guess it.
 
-2. **Authentication is separate from Graph.** MDCA API uses its own OAuth flow with API tokens generated in the MDCA portal. Service principal auth requires explicit MDCA-side configuration, not just Graph permissions.
+2. **Authentication is separate from Graph.** The API takes a Microsoft Entra token for its own resource, or an API token that a person creates in the Defender portal. An app needs permissions on Microsoft Cloud App Security, such as `Investigation.Read`. Graph permissions do not count.
 
-3. **App governance vs MDCA OAuth governance overlap.** Microsoft has migrated OAuth governance from MDCA-specific into Microsoft 365 Defender's "App Governance" (formerly the "App Governance for Microsoft 365" addon). Modern path: use `/security/applicationGovernance/policies`. Older path: MDCA's own OAuth dashboard. Detection should prefer the Defender Graph endpoint.
+3. **App governance vs MDCA OAuth governance overlap.** Microsoft has migrated OAuth governance from MDCA-specific into Microsoft 365 Defender's "App Governance" (formerly the "App Governance for Microsoft 365" addon). Neither has a documented read API, so review the policies in the Defender portal. The app consents themselves are in Microsoft Graph, under `/oauth2PermissionGrants` and `/servicePrincipals/{id}/appRoleAssignments`.
 
 4. **License detection.** Distinguish "feature not licensed" from "feature available but unused" — different remediation. App Governance is licensed via Microsoft 365 E5 + App Governance addon (separate from MDCA license).
 

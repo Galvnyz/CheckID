@@ -269,6 +269,8 @@ The decision tree's *correctness* depends on knowing the auth methods policy mig
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary endpoints
 
 ```

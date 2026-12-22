@@ -186,6 +186,8 @@ CheckID/
     ├── architecture.md                Mermaid architecture diagrams
     ├── CheckId-Guide.md               Detailed system documentation
     ├── CHECKID-NAMESPACES.md          Which prefix a new check gets, and deprecated checks
+    ├── CONSUMER-GUIDE.md              How to read a tenant: sign-in, limits, pages and errors for five services
+    ├── consumer-guide/                One page for each of the five services
     ├── REFERENCE-DATA.md              Shared lists for collectors: role tiers, Microsoft apps, mail rule actions, connectors
     └── adr/                           Architecture Decision Records (durable rules)
 ```
@@ -230,6 +232,10 @@ Top-level fields: `schemaVersion` (matches `CheckID.psd1` `ModuleVersion` — pi
 ## Data Quality Guarantees
 
 What CI enforces about `registry.json`, what's tracked but not gated, and what consumers can safely assume — see [`docs/data-quality-guarantees.md`](docs/data-quality-guarantees.md).
+
+## Reading a tenant
+
+The registry says what to check. [`docs/CONSUMER-GUIDE.md`](docs/CONSUMER-GUIDE.md) says how to read it: signing in, limits, paging and errors for Microsoft Graph, Exchange Online, Purview, Defender for Cloud Apps, Power Platform and Fabric.
 
 ## v3.0.0 Migration
 

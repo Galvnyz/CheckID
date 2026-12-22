@@ -272,6 +272,8 @@ Plus the structural gap: **`data/role-tiers.json` canonical Tier-0 list** to be 
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary endpoints
 
 ```

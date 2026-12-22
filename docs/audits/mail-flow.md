@@ -258,6 +258,8 @@ The central reconciliation in this audit. **Auto-forwarding to external is gover
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Exchange Online PowerShell](../consumer-guide/02-exchange-online-powershell.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary: Exchange Online PowerShell
 
 | Cmdlet | Used for |

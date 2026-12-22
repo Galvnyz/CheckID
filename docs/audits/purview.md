@@ -281,6 +281,8 @@ Insufficient retention defeats incident response (can't review activity from 6 m
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Security & Compliance PowerShell](../consumer-guide/03-security-compliance-powershell.md) and [Exchange Online PowerShell](../consumer-guide/02-exchange-online-powershell.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary: Security & Compliance PowerShell
 
 Like #332 (MDO), Purview lives almost entirely outside Microsoft Graph. Detection uses Security & Compliance PowerShell + Exchange Online connector.

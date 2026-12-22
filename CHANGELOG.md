@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **`DNS-SPF-002` SPF enforcement** (Medium). `DNS-SPF-001` only checks that an SPF record exists; this check scores what the record does: Fail on `+all`, `?all`, no `all` mechanism, more than 10 DNS lookups, or two `v=spf1` records (the last two are RFC 7208 PermError); Warning on `~all` when the domain's DMARC is missing or at `p=none`; Pass on `-all`, or on `~all` behind DMARC `p=quarantine`/`p=reject` (matches CISA SCuBA MS.EXO.2.2v3, which accepts either fail qualifier). Mapped to SCF END-08 + NET-10 and SCuBA MS.EXO.2.2v3. A separate ID keeps CIS 2.1.8 (record published) unchanged on `DNS-SPF-001`.
 - **`DNS-MTASTS-001` MTA-STS** (Low). Fails when a mail-receiving domain has no `_mta-sts` record, the HTTPS policy can't be fetched, or the policy is `mode: none`, or when an `enforce` policy's `mx:` lines miss a live MX host; Warning on `mode: testing`. Mapped to SCF NET-12 + CRY-03.
 
+- **Consumer guide** ([#389](https://github.com/Galvnyz/CheckID/issues/389)). `docs/CONSUMER-GUIDE.md` explains how a tool reads a tenant: Microsoft Graph, Exchange Online PowerShell, Security & Compliance PowerShell, the Defender for Cloud Apps API, and the Power Platform and Fabric admin APIs.
+  - Each page covers sign-in, limits, pages, what an error means and known traps, with code in PowerShell and Python that CI tests.
+  - Every read has one of five outcomes, so a missing permission or plan is never scored as an empty tenant.
+  - The 14 domain audits link to the pages they need. The Defender for Cloud Apps audit now says which of its API paths Microsoft does not document.
+
 - **Reference data in one shape** ([#388](https://github.com/Galvnyz/CheckID/issues/388)). Lists that collectors look things up in now share `id`, `displayName`, `classification`, `source` and `lastReviewed`. `docs/REFERENCE-DATA.md` shows how to read them.
   - New `data/transport-rule-actions.json`: all 39 mail flow rule action parameters, classified as benign, suspicious or hostile, with the values that make one more serious.
   - New `data/power-platform-connectors.json`: a recommended data group for 128 Power Platform connectors, and whether Microsoft lets you block each one.

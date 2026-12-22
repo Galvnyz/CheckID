@@ -285,6 +285,8 @@ CheckID has **27 SPO-* checks** covering tenant + site sharing, OneDrive, sync, 
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md). The guide also has notes on the [SharePoint Online PowerShell module](../CONSUMER-GUIDE.md#teams-and-sharepoint-modules), which this audit needs too.
+
 ### Primary: SharePoint Online PowerShell
 
 This audit's detection contract is split between **SharePoint Online PowerShell** (primary, comprehensive) and **Microsoft Graph beta** (`/admin/sharepoint/settings`, partial coverage). Like #332 (MDO), Graph doesn't yet expose the full SPO admin surface; PS is required for thorough detection.
