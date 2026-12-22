@@ -94,18 +94,20 @@ Each key is a CheckID framework identifier. Values differ by framework type:
 "cis-m365-v6": { "controlId": "1.1.1", "title": "Ensure Administrative accounts are cloud-only", "profiles": ["E3-L1", "E5-L1"] }
 ```
 
-## Supported Frameworks (18)
+## Supported Frameworks (22)
 
 | Key | Framework | Source |
 |-----|-----------|--------|
 | `cis-m365-v7` | CIS Microsoft 365 Foundations v7.0.0 | Manual (carried from v6 through `data/cis-m365-v7-crosswalk.json`, or `cisM365V7ControlId`) |
 | `cis-m365-v6` | CIS Microsoft 365 Foundations v6.0.1 (superseded by v7) | Manual |
+| `cis-power-platform-v1` | CIS Microsoft Dynamics 365 Power Platform v1.0.1 | Manual (`cisBenchmarkControlIds`, resolved through `data/cis-power-platform-v1-crosswalk.json`) |
 | `cisa-scuba` | CISA SCuBA M365 Baselines | Manual |
 | `stig` | DISA STIG | Manual |
 | `nist-800-53` | NIST 800-53 R5 | SCF (fw_id 45) |
 | `nist-csf` | NIST CSF 2.0 | SCF (fw_id 69) |
 | `nist-800-171` | NIST 800-171 R2 | SCF (fw_id 62) |
 | `iso-27001` | ISO 27001:2022 | SCF (fw_id 24,25) |
+| `iso-27002` | ISO 27002:2022 | SCF (same controls as `iso-27001`) |
 | `iso-27017` | ISO 27017:2015 | SCF (fw_id 26) |
 | `pci-dss` | PCI DSS 4.0.1 | SCF (fw_id 72) |
 | `cmmc` | US CMMC 2.0 | SCF (fw_id 93,95,96) |
@@ -117,6 +119,7 @@ Each key is a CheckID framework identifier. Values differ by framework type:
 | `mitre-attack` | MITRE ATT&CK 10 | SCF (fw_id 33) |
 | `gdpr` | EU GDPR | SCF (fw_id 175) |
 | `nis2` | EU NIS2 Directive | SCF (fw_id 176) |
+| `eidsca` | Entra ID Security Config Analyzer | Manual |
 
 ## v2.1.0 Changes (from v2.0.0)
 

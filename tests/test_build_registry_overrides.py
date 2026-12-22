@@ -96,3 +96,21 @@ def test_override_without_controlid_is_skipped(br, titles):
     br.apply_fw_overrides(frameworks, overrides, titles)
     assert frameworks["soc2"]["controlId"] == "CC2.2", \
         "overrides without a controlId must be skipped, not produce empty entries"
+
+
+def test_benchmark_entry_copies_factual_metadata(br):
+    crosswalks = {"cis-x-v1": {"1.1": {"title": "Ensure A", "profiles": ["L1"], "sectionNumber": 1,
+                                       "assessmentStatus": "Manual", "nist800_53": ["AC-3"]}}}
+    entry = br.build_cis_benchmark_entry("X-A-001", "cis-x-v1", "1.1", crosswalks)
+    assert entry == {"controlId": "1.1", "title": "Ensure A", "profiles": ["L1"],
+                     "sectionNumber": 1, "assessmentStatus": "Manual"}
+
+
+def test_benchmark_entry_rejects_unknown_recommendation(br):
+    with pytest.raises(SystemExit, match="X-A-001 maps to cis-x-v1 9.9"):
+        br.build_cis_benchmark_entry("X-A-001", "cis-x-v1", "9.9", {"cis-x-v1": {}})
+
+
+def test_missing_benchmark_crosswalk_is_an_error(br, tmp_path):
+    with pytest.raises(SystemExit, match="cis-x-v1-crosswalk.json does not exist"):
+        br.load_cis_benchmark_crosswalks(tmp_path, {"cis-x-v1"})

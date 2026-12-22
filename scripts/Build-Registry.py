@@ -185,6 +185,35 @@ def load_cis_m365_v7_crosswalk(repo_root: Path) -> tuple[dict, dict]:
     return data.get("controls", {}), data.get("v6ToV7", {})
 
 
+def load_cis_benchmark_crosswalks(repo_root: Path, framework_keys: set[str]) -> dict[str, dict]:
+    """{framework key: controls} for every benchmark named in cisBenchmarkControlIds.
+
+    Files come from scripts/Build-CisBenchmarkCrosswalk.py. A missing file is an
+    error: the check would otherwise lose its mapping without a trace.
+    """
+    crosswalks: dict[str, dict] = {}
+    for key in sorted(framework_keys):
+        path = repo_root / "data" / f"{key}-crosswalk.json"
+        if not path.exists():
+            raise SystemExit(f"ERROR: cisBenchmarkControlIds names '{key}' but {path.name} does not exist")
+        crosswalks[key] = _strict_load_json(path).get("controls", {})
+    return crosswalks
+
+
+def build_cis_benchmark_entry(check_id: str, key: str, control_id: str,
+                              crosswalks: dict[str, dict]) -> OrderedDict:
+    """Framework entry for one CIS benchmark recommendation, with its factual metadata."""
+    meta = crosswalks[key].get(control_id)
+    if meta is None:
+        raise SystemExit(f"ERROR: {check_id} maps to {key} {control_id}, "
+                         f"which is not in data/{key}-crosswalk.json")
+    entry = OrderedDict([("controlId", control_id), ("title", meta["title"])])
+    for field in ("profiles", "sectionNumber", "assessmentStatus", "references"):
+        if meta.get(field):
+            entry[field] = meta[field]
+    return entry
+
+
 def load_scuba_nist_mapping(repo_root: Path) -> dict:
     """{base_scuba_id: [nist_ids]} or {} if absent.
 
@@ -593,6 +622,7 @@ _COLLECTOR_TAGS: dict[str, list[str]] = {
     "PurviewRetention": ["purview", "data-governance", "retention"],
     "EntApp": ["app-registration", "identity"],
     "AzAssess": ["azure"],
+    "PowerPlatform": ["power-platform", "low-code"],
 }
 
 _CATEGORY_TAGS: dict[str, list[str]] = {
@@ -915,6 +945,12 @@ def main():
     cis_v7_crosswalk, cis_v6_to_v7 = load_cis_m365_v7_crosswalk(REPO_ROOT)
     if cis_v7_crosswalk:
         print(f"Loaded CIS M365 v7 crosswalk ({len(cis_v7_crosswalk)} controls)")
+    cis_benchmarks = load_cis_benchmark_crosswalks(
+        REPO_ROOT,
+        {key for cm in check_mapping["checks"] for key in cm.get("cisBenchmarkControlIds", {})},
+    )
+    for key, controls in cis_benchmarks.items():
+        print(f"Loaded {key} crosswalk ({len(controls)} controls)")
     scuba_nist = load_scuba_nist_mapping(REPO_ROOT)
     if scuba_nist:
         print(f"Loaded SCuBA NIST mapping ({len(scuba_nist)} policies)")
@@ -1029,6 +1065,12 @@ def main():
                     v7_entry[key] = v7_meta[key]
             frameworks["cis-m365-v7"] = v7_entry
 
+        # Other CIS benchmarks (#422): {framework key: recommendation #}.
+        benchmark_nist_ids: list[str] = []
+        for key, control_id in cm.get("cisBenchmarkControlIds", {}).items():
+            frameworks[key] = build_cis_benchmark_entry(check_id, key, control_id, cis_benchmarks)
+            benchmark_nist_ids.extend(cis_benchmarks[key][control_id].get("nist800_53", []))
+
         # Enrich NIST 800-53 from M365-specific authoritative sources.
         # Priority: SCuBA (CISA, FedRAMP High) > CIS transitive path > SCF.
         # Each source adds IDs not already present; SCF-derived IDs stay as supplement.
@@ -1045,7 +1087,7 @@ def main():
 
         cis_nist_ids = cis_crosswalk.get(cis_id, {}).get("nist800_53", []) if cis_id else []
 
-        combined = scuba_nist_ids + [x for x in cis_nist_ids if x not in scuba_nist_ids]
+        combined = list(dict.fromkeys(scuba_nist_ids + cis_nist_ids + benchmark_nist_ids))
         if combined and "nist-800-53" in frameworks:
             frameworks["nist-800-53"]["controlId"] = merge_control_ids(
                 combined, frameworks["nist-800-53"].get("controlId", "")

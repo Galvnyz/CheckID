@@ -303,6 +303,24 @@
     "9.1.11": "Ensure service principals cannot create and use profiles",
     "9.1.12": "Ensure service principals ability to create workspaces, connections and deployment pipelines is restricted"
   },
+  "cis-power-platform-v1": {
+    "1.1": "Ensure 'User access to environments is controlled with Security Groups'",
+    "1.2": "Ensure 'User sessions are terminated upon time limit exceeded and user logoff'",
+    "1.3": "Ensure 'Administrative accounts are separate, unassigned, and cloud-only'",
+    "1.4": "Ensure 'Multifactor authentication for all users' is 'Enabled'",
+    "2.1": "Ensure 'Creation of new trial, production, and sandbox environments' is restricted to 'Administrators'",
+    "2.2": "Ensure 'Security roles provide access to the minimum amount of business data required'",
+    "2.3": "Ensure 'Set blocked file extensions' is configured to match the enterprise block list",
+    "2.4": "Ensure 'Access to the environment is restricted by location'",
+    "2.5": "Ensure 'Cross-tenant isolation is enabled for Power Platform Apps and Flows'",
+    "3.1": "Ensure 'Environments with Critical Data are Encrypted with Customer Managed Keys'",
+    "3.2": "Ensure 'Extract customer data privileges from Microsoft Dynamics 365 is controlled'",
+    "3.3": "Ensure 'Dynamics 365 restricts incoming email actions for public queue mailboxes'",
+    "3.4": "Ensure 'DLP policies are enabled and restrict the connectors usage'",
+    "4.1": "Ensure 'System Administrator security role changes are reviewed periodically'",
+    "4.2": "Ensure 'Environment Activity logging is Enabled'",
+    "4.3": "Ensure 'App creation notification is enabled in the environment'"
+  },
   "hipaa": {
     "§164.308(a)(1)(i)": "Security Management Process",
     "§164.308(a)(1)(ii)(A)": "Risk Analysis",
