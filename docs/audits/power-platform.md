@@ -270,11 +270,15 @@ Connect-PowerBIServiceAccount
 | `Get-PowerBIDashboard -Scope Organization` | Dashboard inventory |
 | Power BI admin REST API: `/admin/groups`, `/admin/dlpPolicies` | Some governance endpoints (limited) |
 
+### Reference data lookup
+
+**Which data group a connector should be in.** Look up the last part of the connector ID in the `entries` of `data/power-platform-connectors.json`. Use `defaultClassification` for a connector that is not there. [REFERENCE-DATA.md](../REFERENCE-DATA.md) shows how.
+
 ### Edge cases
 
 1. **Power Platform auth uses different consent flow than Graph.** Service principal access requires explicit Power Platform admin role + tenant-level consent in the Power Platform admin center. Detection tooling can't reuse Graph SP credentials directly.
 
-2. **Connector classification list is dynamic.** New connectors added regularly by Microsoft. Detection needs a "default classification" reference that can be updated; without it, new connectors appear as "uncategorized" silently and may get permissive default treatment. Worth a `data/power-platform-connectors.json` reference file alongside `data/microsoft-first-party-appids.json` (#361) and `data/transport-rule-actions.json` (proposed in #339).
+2. **Connector classification list is dynamic.** New connectors added regularly by Microsoft. Detection needs a "default classification" reference that can be updated; without it, new connectors appear as "uncategorized" silently and may get permissive default treatment. `data/power-platform-connectors.json` is that reference.
 
 3. **Tenant settings have many nested booleans.** Mapping to "is this safe" requires authoritative reference — Microsoft's recommended baseline configurations for Power Platform are spread across multiple Learn articles + the CoE Starter Kit.
 

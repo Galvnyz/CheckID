@@ -1,0 +1,1319 @@
+{
+  "$schema": "./power-platform-connectors.schema.json",
+  "description": "Recommended data group for the Power Platform connectors that matter most in a data policy. It is a starting point for the default environment, where every user can build. It is not a Microsoft default: Microsoft puts new connectors in Non-Business.",
+  "version": "1.0.0",
+  "lastReviewed": "2026-12-22",
+  "classifications": {
+    "business": {
+      "label": "Business",
+      "description": "Company data. A flow or app can combine these connectors with each other, but not with Non-Business ones."
+    },
+    "non-business": {
+      "label": "Non-Business",
+      "description": "No company data. A flow or app cannot combine these connectors with Business ones."
+    },
+    "blocked": {
+      "label": "Blocked",
+      "description": "Not available. Allow it in a separate environment when there is a reason."
+    }
+  },
+  "defaultClassification": "blocked",
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification",
+      "title": "Connector classification"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy",
+      "title": "Implement a data policy strategy"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/connectors/connector-reference/",
+      "title": "Connector reference overview"
+    }
+  ],
+  "entries": [
+    {
+      "id": "shared_cloudappsecurity",
+      "displayName": "Defender for Cloud Apps",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/cloudappsecurity/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_microsoftformspro",
+      "displayName": "Dynamics 365 Customer Voice",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/microsoftformspro/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_excelonlinebusiness",
+      "displayName": "Excel Online (Business)",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_kaizala",
+      "displayName": "Microsoft Kaizala",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/kaizala/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_office365groups",
+      "displayName": "Office 365 Groups",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/office365groups/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_office365groupsmail",
+      "displayName": "Office 365 Groups Mail",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/office365groupsmail/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_office365",
+      "displayName": "Office 365 Outlook",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/office365/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_office365users",
+      "displayName": "Office 365 Users",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/office365users/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_teams",
+      "displayName": "Microsoft Teams",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/teams/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_todo",
+      "displayName": "Microsoft To-Do (Business)",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/todo/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_onedriveforbusiness",
+      "displayName": "OneDrive for Business",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/onedriveforbusiness/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_onenote",
+      "displayName": "OneNote (Business)",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/onenote/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_planner",
+      "displayName": "Planner",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/planner/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_powerbi",
+      "displayName": "Power BI",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/powerbi/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sharepointonline",
+      "displayName": "SharePoint",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sharepointonline/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_shifts",
+      "displayName": "Shifts for Microsoft Teams",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/shifts/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_skypeforbiz",
+      "displayName": "Skype for Business Online",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/skypeforbiz/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_yammer",
+      "displayName": "Viva Engage",
+      "classification": "business",
+      "category": "m365",
+      "blockable": false,
+      "rationale": "Holds company data in Microsoft 365. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/yammer/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_approvals",
+      "displayName": "Standard approvals",
+      "classification": "business",
+      "category": "platform",
+      "blockable": false,
+      "rationale": "Part of the platform. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/approvals/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_flowpush",
+      "displayName": "Notifications",
+      "classification": "business",
+      "category": "platform",
+      "blockable": false,
+      "rationale": "Part of the platform. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/flowpush/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_commondataservice",
+      "displayName": "Microsoft Dataverse (legacy)",
+      "classification": "business",
+      "category": "platform",
+      "blockable": false,
+      "rationale": "Part of the platform. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/commondataservice/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_commondataserviceforapps",
+      "displayName": "Microsoft Dataverse",
+      "classification": "business",
+      "category": "platform",
+      "blockable": false,
+      "rationale": "Part of the platform. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/commondataserviceforapps/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_powerappsnotification",
+      "displayName": "Power Apps Notification",
+      "classification": "business",
+      "category": "platform",
+      "blockable": false,
+      "rationale": "Part of the platform. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/powerappsnotification/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_powerappsnotificationv2",
+      "displayName": "Power Apps Notification V2",
+      "classification": "business",
+      "category": "platform",
+      "blockable": false,
+      "rationale": "Part of the platform. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/powerappsnotificationv2/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_microsoftcopilotstudio",
+      "displayName": "Microsoft Copilot Studio",
+      "classification": "business",
+      "category": "platform",
+      "blockable": false,
+      "rationale": "Part of the platform. Microsoft does not let you block it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/microsoftcopilotstudio/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_microsoftforms",
+      "displayName": "Microsoft Forms",
+      "classification": "business",
+      "category": "m365",
+      "blockable": true,
+      "rationale": "Holds company data in Microsoft 365.",
+      "source": "https://learn.microsoft.com/en-us/connectors/microsoftforms/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_microsoftbookings",
+      "displayName": "Microsoft Bookings",
+      "classification": "business",
+      "category": "m365",
+      "blockable": true,
+      "rationale": "Holds company data in Microsoft 365.",
+      "source": "https://learn.microsoft.com/en-us/connectors/microsoftbookings/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_projectonline",
+      "displayName": "Project Online",
+      "classification": "business",
+      "category": "m365",
+      "blockable": true,
+      "rationale": "Holds company data in Microsoft 365.",
+      "source": "https://learn.microsoft.com/en-us/connectors/projectonline/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sharepointembedded",
+      "displayName": "SharePoint Embedded",
+      "classification": "business",
+      "category": "m365",
+      "blockable": true,
+      "rationale": "Holds company data in Microsoft 365.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sharepointembedded/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_m365messagecenter",
+      "displayName": "Microsoft 365 message center",
+      "classification": "business",
+      "category": "m365",
+      "blockable": true,
+      "rationale": "Holds company data in Microsoft 365.",
+      "source": "https://learn.microsoft.com/en-us/connectors/m365messagecenter/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azuread",
+      "displayName": "Microsoft Entra ID",
+      "classification": "business",
+      "category": "security",
+      "blockable": true,
+      "rationale": "Reads security data and can act on users, devices or alerts. Allow it in environments for the security team.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azuread/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_wdatp",
+      "displayName": "Microsoft Defender ATP",
+      "classification": "business",
+      "category": "security",
+      "blockable": true,
+      "rationale": "Reads security data and can act on users, devices or alerts. Allow it in environments for the security team.",
+      "source": "https://learn.microsoft.com/en-us/connectors/wdatp/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azuresentinel",
+      "displayName": "Microsoft Sentinel",
+      "classification": "business",
+      "category": "security",
+      "blockable": true,
+      "rationale": "Reads security data and can act on users, devices or alerts. Allow it in environments for the security team.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azuresentinel/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_securitycopilot",
+      "displayName": "Microsoft Security Copilot",
+      "classification": "business",
+      "category": "security",
+      "blockable": true,
+      "rationale": "Reads security data and can act on users, devices or alerts. Allow it in environments for the security team.",
+      "source": "https://learn.microsoft.com/en-us/connectors/securitycopilot/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_ascalert",
+      "displayName": "Microsoft Defender for Cloud Alert",
+      "classification": "business",
+      "category": "security",
+      "blockable": true,
+      "rationale": "Reads security data and can act on users, devices or alerts. Allow it in environments for the security team.",
+      "source": "https://learn.microsoft.com/en-us/connectors/ascalert/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_salesforce",
+      "displayName": "Salesforce",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/salesforce/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_service-now",
+      "displayName": "ServiceNow",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/service-now/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_jira",
+      "displayName": "Jira",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/jira/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_confluence",
+      "displayName": "Confluence",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/confluence/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_visualstudioteamservices",
+      "displayName": "Azure DevOps",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/visualstudioteamservices/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_dynamicsax",
+      "displayName": "Fin & Ops Apps (Dynamics 365)",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/dynamicsax/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_dynamicssmbsaas",
+      "displayName": "Dynamics 365 Business Central",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/dynamicssmbsaas/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_adobesign",
+      "displayName": "Adobe Acrobat Sign",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/adobesign/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_docusign",
+      "displayName": "Docusign",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/docusign/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_freshdesk",
+      "displayName": "Freshdesk",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/freshdesk/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_asana",
+      "displayName": "Asana",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/asana/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_smartsheet",
+      "displayName": "Smartsheet",
+      "classification": "business",
+      "category": "business-app",
+      "blockable": true,
+      "rationale": "Company system. Use it only if the organization has it, otherwise leave it blocked.",
+      "source": "https://learn.microsoft.com/en-us/connectors/smartsheet/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sql",
+      "displayName": "SQL Server",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sql/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_oracle",
+      "displayName": "Oracle Database",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/oracle/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_postgresql",
+      "displayName": "PostgreSQL",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/postgresql/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_mysql",
+      "displayName": "MySQL",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/mysql/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_snowflakev2",
+      "displayName": "Snowflake",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/snowflakev2/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_databricksinc",
+      "displayName": "Databricks",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/databricksinc/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_kusto",
+      "displayName": "Azure Data Explorer",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/kusto/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_documentdb",
+      "displayName": "Azure Cosmos DB",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/documentdb/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_db2",
+      "displayName": "DB2",
+      "classification": "business",
+      "category": "database",
+      "blockable": true,
+      "rationale": "Company database. Limit the servers it can reach with endpoint filtering where Microsoft supports it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/db2/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azureblob",
+      "displayName": "Azure Blob Storage",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azureblob/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azurefile",
+      "displayName": "Azure File Storage",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azurefile/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azuretables",
+      "displayName": "Azure Table Storage",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azuretables/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azurequeues",
+      "displayName": "Azure Queues",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azurequeues/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azuredatafactory",
+      "displayName": "Azure Data Factory",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azuredatafactory/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azuredatalake",
+      "displayName": "Azure Data Lake",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azuredatalake/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_eventhubs",
+      "displayName": "Event Hubs",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/eventhubs/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azureeventgrid",
+      "displayName": "Azure Event Grid",
+      "classification": "blocked",
+      "category": "azure",
+      "blockable": true,
+      "rationale": "Reaches Azure resources and their data. Allow it in environments that have a reason for it, not in the default environment.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azureeventgrid/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_arm",
+      "displayName": "Azure Resource Manager",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/arm/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azureautomation",
+      "displayName": "Azure Automation",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azureautomation/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azurevm",
+      "displayName": "Azure VM",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azurevm/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_keyvault",
+      "displayName": "Azure Key Vault",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/keyvault/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_powerplatformforadmins",
+      "displayName": "Power Platform for Admins",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/powerplatformforadmins/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_powerplatformadminv2",
+      "displayName": "Power Platform for Admins V2",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/powerplatformadminv2/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_powerappsforadmins",
+      "displayName": "Power Apps for Admins",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/powerappsforadmins/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_powerappsforappmakers",
+      "displayName": "Power Apps for Makers",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/powerappsforappmakers/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_microsoftflowforadmins",
+      "displayName": "Power Automate for Admins",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/microsoftflowforadmins/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_flowmanagement",
+      "displayName": "Power Automate Management",
+      "classification": "blocked",
+      "category": "admin",
+      "blockable": true,
+      "rationale": "Can change the platform itself. Allow it only in an environment for administrators.",
+      "source": "https://learn.microsoft.com/en-us/connectors/flowmanagement/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_webcontents",
+      "displayName": "HTTP with Microsoft Entra ID (preauthorized)",
+      "classification": "blocked",
+      "category": "open-endpoint",
+      "blockable": true,
+      "rationale": "Can send data to any address on the internet, so it gets around every other rule in the policy.",
+      "source": "https://learn.microsoft.com/en-us/connectors/webcontents/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_webcontentsv2",
+      "displayName": "HTTP With Microsoft Entra ID",
+      "classification": "blocked",
+      "category": "open-endpoint",
+      "blockable": true,
+      "rationale": "Can send data to any address on the internet, so it gets around every other rule in the policy.",
+      "source": "https://learn.microsoft.com/en-us/connectors/webcontentsv2/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_ftp",
+      "displayName": "FTP",
+      "classification": "blocked",
+      "category": "file-transfer",
+      "blockable": true,
+      "rationale": "Can copy files to a server that the organization does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/ftp/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sftpwithssh",
+      "displayName": "SFTP - SSH",
+      "classification": "blocked",
+      "category": "file-transfer",
+      "blockable": true,
+      "rationale": "Can copy files to a server that the organization does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sftpwithssh/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sftp",
+      "displayName": "SFTP",
+      "classification": "blocked",
+      "category": "file-transfer",
+      "blockable": true,
+      "rationale": "Can copy files to a server that the organization does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sftp/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_filesystem",
+      "displayName": "File System",
+      "classification": "blocked",
+      "category": "file-transfer",
+      "blockable": true,
+      "rationale": "Can copy files to a server that the organization does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/filesystem/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_amazons3",
+      "displayName": "Amazon S3",
+      "classification": "blocked",
+      "category": "file-transfer",
+      "blockable": true,
+      "rationale": "Can copy files to a server that the organization does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/amazons3/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_smtp",
+      "displayName": "SMTP",
+      "classification": "blocked",
+      "category": "external-mail",
+      "blockable": true,
+      "rationale": "Sends mail from outside Exchange Online, so mail flow rules and data loss prevention do not see it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/smtp/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sendmail",
+      "displayName": "Mail",
+      "classification": "blocked",
+      "category": "external-mail",
+      "blockable": true,
+      "rationale": "Sends mail from outside Exchange Online, so mail flow rules and data loss prevention do not see it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sendmail/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sendgrid",
+      "displayName": "SendGrid",
+      "classification": "blocked",
+      "category": "external-mail",
+      "blockable": true,
+      "rationale": "Sends mail from outside Exchange Online, so mail flow rules and data loss prevention do not see it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sendgrid/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_sparkpost",
+      "displayName": "SparkPost",
+      "classification": "blocked",
+      "category": "external-mail",
+      "blockable": true,
+      "rationale": "Sends mail from outside Exchange Online, so mail flow rules and data loss prevention do not see it.",
+      "source": "https://learn.microsoft.com/en-us/connectors/sparkpost/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_gmail",
+      "displayName": "Gmail",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/gmail/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_outlook",
+      "displayName": "Outlook.com",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/outlook/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_googledrive",
+      "displayName": "Google Drive",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/googledrive/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_googlesheet",
+      "displayName": "Google Sheets",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/googlesheet/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_googlecalendar",
+      "displayName": "Google Calendar",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/googlecalendar/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_googlecontacts",
+      "displayName": "Google Contacts",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/googlecontacts/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_onedrive",
+      "displayName": "OneDrive",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/onedrive/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_excelonline",
+      "displayName": "Excel Online (OneDrive)",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/excelonline/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_dropbox",
+      "displayName": "Dropbox",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/dropbox/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_box",
+      "displayName": "Box",
+      "classification": "blocked",
+      "category": "personal-account",
+      "blockable": true,
+      "rationale": "Personal account. Company data that goes here is out of reach for the organization.",
+      "source": "https://learn.microsoft.com/en-us/connectors/box/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_twitter",
+      "displayName": "X",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/twitter/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_facebook",
+      "displayName": "Facebook",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/facebook/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_instagram",
+      "displayName": "Instagram",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/instagram/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_linkedinv2",
+      "displayName": "LinkedIn V2",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/linkedinv2/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_youtube",
+      "displayName": "YouTube",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/youtube/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_pinterest",
+      "displayName": "Pinterest",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/pinterest/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_medium",
+      "displayName": "Medium",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/medium/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_wordpress",
+      "displayName": "WordPress",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/wordpress/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_blogger",
+      "displayName": "Blogger",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/blogger/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_buffer",
+      "displayName": "Buffer",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/buffer/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_disqus",
+      "displayName": "Disqus",
+      "classification": "blocked",
+      "category": "social",
+      "blockable": true,
+      "rationale": "Public posting. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/disqus/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_slack",
+      "displayName": "Slack",
+      "classification": "blocked",
+      "category": "messaging",
+      "blockable": true,
+      "rationale": "Sends messages to people outside the organization, or to accounts it does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/slack/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_twilio",
+      "displayName": "Twilio",
+      "classification": "blocked",
+      "category": "messaging",
+      "blockable": true,
+      "rationale": "Sends messages to people outside the organization, or to accounts it does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/twilio/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_discordip",
+      "displayName": "Discord",
+      "classification": "blocked",
+      "category": "messaging",
+      "blockable": true,
+      "rationale": "Sends messages to people outside the organization, or to accounts it does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/discordip/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_webex",
+      "displayName": "Webex",
+      "classification": "blocked",
+      "category": "messaging",
+      "blockable": true,
+      "rationale": "Sends messages to people outside the organization, or to accounts it does not control.",
+      "source": "https://learn.microsoft.com/en-us/connectors/webex/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_openaiip",
+      "displayName": "OpenAI",
+      "classification": "blocked",
+      "category": "ai-service",
+      "blockable": true,
+      "rationale": "Sends the prompt and its data to an AI service outside the tenant.",
+      "source": "https://learn.microsoft.com/en-us/connectors/openaiip/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_openaigpt4ip",
+      "displayName": "OpenAI GPT",
+      "classification": "blocked",
+      "category": "ai-service",
+      "blockable": true,
+      "rationale": "Sends the prompt and its data to an AI service outside the tenant.",
+      "source": "https://learn.microsoft.com/en-us/connectors/openaigpt4ip/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_anthropicip",
+      "displayName": "Anthropic",
+      "classification": "blocked",
+      "category": "ai-service",
+      "blockable": true,
+      "rationale": "Sends the prompt and its data to an AI service outside the tenant.",
+      "source": "https://learn.microsoft.com/en-us/connectors/anthropicip/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azureopenai",
+      "displayName": "Azure OpenAI",
+      "classification": "business",
+      "category": "ai-service",
+      "blockable": true,
+      "rationale": "AI service in the organization's own Azure subscription.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azureopenai/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_azureaisearch",
+      "displayName": "Azure AI Search",
+      "classification": "business",
+      "category": "ai-service",
+      "blockable": true,
+      "rationale": "AI service in the organization's own Azure subscription.",
+      "source": "https://learn.microsoft.com/en-us/connectors/azureaisearch/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_github",
+      "displayName": "GitHub",
+      "classification": "blocked",
+      "category": "developer",
+      "blockable": true,
+      "rationale": "Holds source code, and a repository can be public. Allow it in environments for developers.",
+      "source": "https://learn.microsoft.com/en-us/connectors/github/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_uiflow",
+      "displayName": "Desktop flows",
+      "classification": "blocked",
+      "category": "desktop",
+      "blockable": true,
+      "rationale": "Runs actions on a computer with the rights of the signed-in user. Allow it in environments for automation.",
+      "source": "https://learn.microsoft.com/en-us/connectors/uiflow/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_rss",
+      "displayName": "RSS",
+      "classification": "non-business",
+      "category": "public-data",
+      "blockable": true,
+      "rationale": "Public information, no company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/rss/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_msnweather",
+      "displayName": "MSN Weather",
+      "classification": "non-business",
+      "category": "public-data",
+      "blockable": true,
+      "rationale": "Public information, no company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/msnweather/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_bingmaps",
+      "displayName": "Bing Maps",
+      "classification": "non-business",
+      "category": "public-data",
+      "blockable": true,
+      "rationale": "Public information, no company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/bingmaps/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_bingsearch",
+      "displayName": "Bing Search",
+      "classification": "non-business",
+      "category": "public-data",
+      "blockable": true,
+      "rationale": "Public information, no company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/bingsearch/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_todoconsumer",
+      "displayName": "Microsoft To-Do (Consumer)",
+      "classification": "non-business",
+      "category": "personal-productivity",
+      "blockable": true,
+      "rationale": "Personal task list. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/todoconsumer/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_todoist",
+      "displayName": "Todoist",
+      "classification": "non-business",
+      "category": "personal-productivity",
+      "blockable": true,
+      "rationale": "Personal task list. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/todoist/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_trello",
+      "displayName": "Trello",
+      "classification": "non-business",
+      "category": "personal-productivity",
+      "blockable": true,
+      "rationale": "Personal task list. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/trello/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "shared_googletasks",
+      "displayName": "Google Tasks",
+      "classification": "non-business",
+      "category": "personal-productivity",
+      "blockable": true,
+      "rationale": "Personal task list. Keep it apart from company data.",
+      "source": "https://learn.microsoft.com/en-us/connectors/googletasks/",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "http",
+      "displayName": "HTTP",
+      "classification": "blocked",
+      "category": "open-endpoint",
+      "blockable": true,
+      "rationale": "Can send data to any address on the internet, so it gets around every other rule in the policy.",
+      "source": "https://learn.microsoft.com/en-us/power-platform/admin/connector-endpoint-filtering",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "HttpWebhook",
+      "displayName": "HTTP Webhook",
+      "classification": "blocked",
+      "category": "open-endpoint",
+      "blockable": true,
+      "rationale": "Can send data to any address on the internet, so it gets around every other rule in the policy.",
+      "note": "Microsoft Learn does not show this id. Compare it with your own Get-DlpPolicy output before you rely on it.",
+      "source": "https://learn.microsoft.com/en-us/power-platform/admin/connector-endpoint-filtering",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "HttpRequestReceived",
+      "displayName": "When an HTTP request is received",
+      "classification": "blocked",
+      "category": "open-endpoint",
+      "blockable": true,
+      "rationale": "Anyone who has the address can start the flow from the internet.",
+      "note": "Microsoft Learn does not show this id. Compare it with your own Get-DlpPolicy output before you rely on it.",
+      "source": "https://learn.microsoft.com/en-us/business-applications-release-notes/october18/microsoft-flow/http-and-custom-connector-support-for-dlp-policies",
+      "lastReviewed": "2026-12-22"
+    }
+  ]
+}

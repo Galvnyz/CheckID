@@ -287,12 +287,16 @@ GET /groups?$filter=isAssignableToRole eq true                → role-assignabl
 GET /users/<id>?$select=onPremisesSyncEnabled,assignedLicenses,userType,onPremisesImmutableId → tier-separation signals
 ```
 
+### Reference data lookup
+
+**Which roles are Tier 0.** Every check here that says "Tier 0" means the roles with class `tier-0`, and "privileged" means `tier-0` or `tier-1`. Look up `roleDefinitionId` in the `entries` of `data/role-tiers.json`. [REFERENCE-DATA.md](../REFERENCE-DATA.md) shows how.
+
 ### Edge cases
 
 1. **Role assignments via group membership.** Resolving a Tier-0 role's effective assignees requires recursively expanding role-assignable groups (`groups/<id>/transitiveMembers`). Don't stop at direct role assignments.
 2. **PIM eligibility through nested groups.** `roleEligibilityScheduleInstances` may target a group; group may contain other groups. Effective eligible-user set is the transitive closure.
 3. **Distinguishing service principals from users in role assignments.** The `principal.@odata.type` discriminates: `#microsoft.graph.user` vs `#microsoft.graph.servicePrincipal`. Both can hold roles; treatment differs (2.6 vs 2.5).
-4. **Tier 0 mapping is data, not catalog.** No Microsoft-published authoritative "Tier 0 list" — Microsoft publishes "highly privileged roles" guidance which evolves. CheckID's `data/role-tiers.json` (proposed) becomes the source of truth.
+4. **Tier 0 mapping is data, not catalog.** No Microsoft-published authoritative "Tier 0 list" — Microsoft publishes "highly privileged roles" guidance which evolves. CheckID's `data/role-tiers.json` is the source of truth.
 5. **Microsoft-managed role policies.** Microsoft has begun rolling out default activation policies on tenants; these may have `templateId`-equivalent markers. Detection should distinguish "we set this" from "Microsoft set this."
 6. **Audit log retention for stale-eligibility detection.** `signIn` and `directoryAudit` logs retain 30 days (P1) or 90+ days (P2). Stale-eligibility detection (2.2) needs a workspace export (Sentinel, Log Analytics) for older windows. Document this as detection limitation.
 7. **PIM for groups vs PIM for roles.** Two distinct PIM surfaces with overlapping but separate APIs. PIM for groups uses `/identityGovernance/privilegedAccess/group/*`; PIM for roles uses `/roleManagement/directory/*`. Reconcile both.

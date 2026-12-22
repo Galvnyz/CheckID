@@ -235,6 +235,10 @@ GET /users/{id}/signInActivity                                         → last 
 | `inboundTrust.isMfaAccepted: true` | Trust partner MFA — partner verification required |
 | `b2bCollaborationOutbound.applications.accessType: "blocked"` | Outbound to this partner blocked (or default if 1.1 set this way) |
 
+### Reference data lookup
+
+**Guests with an admin role.** Report a guest that holds a role with class `tier-0` or `tier-1`. Look up `roleDefinitionId` in the `entries` of `data/role-tiers.json`. [REFERENCE-DATA.md](../REFERENCE-DATA.md) shows how.
+
 ### Edge cases
 
 1. **Default vs explicit overrides** — `inheritFromTenantSettings: true` means the partner uses tenant default. Reading null on individual properties may indicate "not set" OR "use default." Defensive parsing required.

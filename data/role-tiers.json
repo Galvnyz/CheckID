@@ -1,7 +1,466 @@
 {
   "$schema": "./role-tiers.schema.json",
-  "description": "Entra ID role tier classification based on Microsoft Enterprise Access Model. Tier-0 roles can compromise the entire directory. Tier-1 roles have significant blast radius over specific services. Tier-2 is everything else with an active assignment.",
-  "version": "1.0.0",
+  "description": "Microsoft Entra roles by how much damage a stolen account with the role can do, based on the Microsoft enterprise access model. Tier 0 can take over the directory. Tier 1 controls a whole service or many users. Tier 2 has the privileged label from Microsoft but is read-only or limited in scope. A role that is not listed is not privileged.",
+  "version": "1.1.0",
+  "lastReviewed": "2026-12-22",
+  "classifications": {
+    "tier-0": {
+      "label": "Control Plane",
+      "description": "Roles that can compromise the entire Entra ID directory or escalate to full control"
+    },
+    "tier-1": {
+      "label": "Management Plane",
+      "description": "Roles with significant blast radius over specific M365 services or user populations"
+    },
+    "tier-2": {
+      "label": "Limited Privilege",
+      "description": "Roles that Microsoft labels as privileged but that only read data or act in a narrow scope"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "title": "Microsoft Entra built-in roles"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/privileged-roles-permissions",
+      "title": "Privileged roles and permissions in Microsoft Entra ID"
+    }
+  ],
+  "entries": [
+    {
+      "id": "62e90394-69f5-4237-9190-012177145e10",
+      "displayName": "Global Administrator",
+      "classification": "tier-0",
+      "microsoftPrivileged": true,
+      "rationale": "Controls every setting in the directory and can take access to every service and Azure subscription.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+      "displayName": "Privileged Role Administrator",
+      "classification": "tier-0",
+      "microsoftPrivileged": true,
+      "rationale": "Can give any role to anyone, including Global Administrator.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "7be44c8a-adaf-4e2a-84d6-ab2649e08a13",
+      "displayName": "Privileged Authentication Administrator",
+      "classification": "tier-0",
+      "microsoftPrivileged": true,
+      "rationale": "Can reset the password and MFA methods of any user, including Global Administrators.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/privileged-roles-permissions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "e00e864a-17c5-4a4b-9c06-f5b95a8d5bd8",
+      "displayName": "Partner Tier2 Support",
+      "classification": "tier-0",
+      "microsoftPrivileged": true,
+      "rationale": "Can reset the password of any administrator, including Global Administrators. Microsoft says not to use it.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/privileged-roles-permissions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2",
+      "displayName": "Hybrid Identity Administrator",
+      "classification": "tier-0",
+      "microsoftPrivileged": true,
+      "rationale": "Controls directory sync, pass-through authentication and federation, so it can decide how every synced user signs in.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "8329153b-31d0-4727-b945-745eb3bc5f31",
+      "displayName": "Domain Name Administrator",
+      "classification": "tier-0",
+      "microsoftPrivileged": true,
+      "rationale": "Controls the tenant's domains. Domain.ReadWrite.All, the same power for an app, is Tier 0 in tier0-permissions.json.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "d29b2b05-8046-44ba-8758-1e26182fcf32",
+      "displayName": "Directory Synchronization Accounts",
+      "classification": "tier-0",
+      "microsoftPrivileged": false,
+      "rationale": "Used by Microsoft Entra Connect to write to the directory. No person should hold it.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+      "displayName": "Exchange Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls all mailboxes, mail flow and mailbox permissions.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "f28a1f50-f6e7-4571-818b-6a12f2af6b6c",
+      "displayName": "SharePoint Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls all sites, OneDrive and external sharing.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "194ae4cb-b126-40b2-bd5b-6091b380977d",
+      "displayName": "Security Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can change or switch off security policies in Microsoft Entra ID and Microsoft Defender.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "3a2c62db-5318-420d-8d74-23affee5d9d5",
+      "displayName": "Intune Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can run scripts and change settings on every managed device, including administrators' devices.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+      "displayName": "User Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can create users and reset passwords for users and some administrators.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3",
+      "displayName": "Application Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can add credentials to any app and so act with that app's permissions.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "158c047a-c907-4556-b7ef-446551a6b5f7",
+      "displayName": "Cloud Application Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can add credentials to any app and so act with that app's permissions. Same as Application Administrator without application proxy.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "c4e39bd9-1100-46d3-8c65-fb160da0071f",
+      "displayName": "Authentication Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can reset passwords and MFA methods for users who are not administrators, and for some administrators.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9",
+      "displayName": "Conditional Access Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can change or switch off the policies that require MFA and compliant devices.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "fdd7a751-b60b-444a-984c-02652fe8fa1c",
+      "displayName": "Groups Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Can change the members of groups that give access to apps and data.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "966707d0-3269-4727-9be2-8c3a10f19b9d",
+      "displayName": "Password Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can reset passwords for users who are not administrators, and for other Password Administrators.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "69091246-20e8-4a56-aa4d-066075b2a7a8",
+      "displayName": "Teams Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls Teams, meetings and external access.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "11648597-926c-4cf3-9c36-bcebb0ba8dcc",
+      "displayName": "Power Platform Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls all environments, data policies, apps and flows.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "729827e3-9c14-49f7-bb1b-9608f156bbb8",
+      "displayName": "Helpdesk Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can reset passwords for users who are not administrators, and for other Helpdesk Administrators.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "b0f54661-2d74-4c50-afa3-1ec803f12efe",
+      "displayName": "Billing Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls purchases, subscriptions and support requests.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "a9ea8996-122f-4c74-9520-8edcd192826c",
+      "displayName": "Fabric Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls Fabric and Power BI, including who can export and publish data.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "4ba39ca4-527c-499a-b93d-d9b492c50246",
+      "displayName": "Partner Tier1 Support",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Has privileged permissions over users who are not administrators. Microsoft says not to use it.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "be2f45a1-457d-42af-a067-6ec1fa63bc45",
+      "displayName": "External Identity Provider Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can add identity providers that external users sign in with.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "45d8d3c5-c802-45c6-b32a-1d70b5e1e86e",
+      "displayName": "Identity Governance Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Controls access packages and access reviews, which decide who gets access.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "5f2222b1-57c3-48ba-8ad5-d4759f1fde6f",
+      "displayName": "Security Operator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Manages security incidents and can contain user accounts.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "58f930cc-fcf4-4152-852c-1d7dbf502139",
+      "displayName": "Entra SOC Identity Responder",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can disable users, end their sessions and reset their passwords.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "9360feb5-f418-4baa-8175-e2a00bac4301",
+      "displayName": "Directory Writers",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can write directory objects. Meant for apps, not for people.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "7698a772-787b-4ac8-901f-60d6b08affd2",
+      "displayName": "Cloud Device Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can manage devices in Microsoft Entra ID.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "59d46f88-662b-457b-bceb-5c3809e5908f",
+      "displayName": "Lifecycle Workflows Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Controls workflows that create, change and remove users' access.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "1981f584-96e9-4a6f-95b0-f522373f8fae",
+      "displayName": "Tenant Governance Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Controls the relationships that let one tenant govern another.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "db506228-d27e-4b7d-95e5-295956d6615f",
+      "displayName": "Agent ID Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can add credentials to agent identities and manage agent users.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "d2562ede-74db-457e-a7b6-544e236ebb61",
+      "displayName": "AI Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Controls Microsoft 365 Copilot and can add credentials to agent identities.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "25a516ed-2fa0-40ea-a2d0-12923a21473a",
+      "displayName": "Authentication Extensibility Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Can add custom code to the sign-in and sign-up process.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "aaf43236-0c0d-4d5f-883a-6955382ac081",
+      "displayName": "B2C IEF Keyset Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Manages the secrets that Azure AD B2C uses for federation and token encryption.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ecb2c6bf-0ab6-418e-bd87-7986f8d63bbe",
+      "displayName": "Attribute Provisioning Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": true,
+      "rationale": "Controls how custom security attributes are written to an app. Access policies can depend on those attributes.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "0526716b-113d-4c15-b2c8-68e3c22b9f80",
+      "displayName": "Authentication Policy Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls which sign-in methods the tenant accepts, and its password protection.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "3edaf663-341e-4475-9f94-5c398ef6c070",
+      "displayName": "B2C IEF Policy Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls the Azure AD B2C sign-in policies.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "17315797-102d-40b4-93e0-432062caca18",
+      "displayName": "Compliance Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls compliance settings in Microsoft Entra ID and Microsoft 365.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "e6d1a23a-da11-4be4-9570-befc86d067a7",
+      "displayName": "Compliance Data Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Creates and manages compliance content.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "892c5842-a9a6-463a-8041-72aa08ca3cf6",
+      "displayName": "Cloud App Security Administrator",
+      "classification": "tier-1",
+      "microsoftPrivileged": false,
+      "rationale": "Controls Microsoft Defender for Cloud Apps.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "f2ef992c-3afb-46b9-b7cf-a126ee74c451",
+      "displayName": "Global Reader",
+      "classification": "tier-2",
+      "microsoftPrivileged": true,
+      "rationale": "Reads everything a Global Administrator can see, but changes nothing. Useful to an attacker for reconnaissance.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "5d6b6bb7-de71-4623-b4af-96380a352509",
+      "displayName": "Security Reader",
+      "classification": "tier-2",
+      "microsoftPrivileged": true,
+      "rationale": "Reads security reports and settings, but changes nothing.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "1fe13547-53f6-408d-ac04-7f8eed167b38",
+      "displayName": "AI Reader",
+      "classification": "tier-2",
+      "microsoftPrivileged": true,
+      "rationale": "Reads Microsoft 365 Copilot settings, but changes nothing.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "422218e4-db15-4ef9-bbe0-8afb41546d79",
+      "displayName": "Attribute Provisioning Reader",
+      "classification": "tier-2",
+      "microsoftPrivileged": true,
+      "rationale": "Reads how custom security attributes are written to an app.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "cf1c38e5-3621-4004-a7cb-879624dced7c",
+      "displayName": "Application Developer",
+      "classification": "tier-2",
+      "microsoftPrivileged": true,
+      "rationale": "Can register apps and change only the apps it owns.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "0b00bede-4072-4d22-b441-e7df02a1ef63",
+      "displayName": "Authentication Extensibility Password Administrator",
+      "classification": "tier-2",
+      "microsoftPrivileged": true,
+      "rationale": "Can only trigger the password event of a custom sign-in extension.",
+      "source": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference",
+      "lastReviewed": "2026-12-22"
+    }
+  ],
   "tiers": {
     "0": {
       "label": "Control Plane",
@@ -10,6 +469,9 @@
         "62e90394-69f5-4237-9190-012177145e10": "Global Administrator",
         "e8611ab8-c189-46e8-94e1-60213ab1f814": "Privileged Role Administrator",
         "7be44c8a-adaf-4e2a-84d6-ab2649e08a13": "Privileged Authentication Administrator",
+        "e00e864a-17c5-4a4b-9c06-f5b95a8d5bd8": "Partner Tier2 Support",
+        "8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2": "Hybrid Identity Administrator",
+        "8329153b-31d0-4727-b945-745eb3bc5f31": "Domain Name Administrator",
         "d29b2b05-8046-44ba-8758-1e26182fcf32": "Directory Synchronization Accounts"
       }
     },
@@ -28,11 +490,42 @@
         "b1be1c3e-b65d-4f19-8427-f6fa0d97feb9": "Conditional Access Administrator",
         "fdd7a751-b60b-444a-984c-02652fe8fa1c": "Groups Administrator",
         "966707d0-3269-4727-9be2-8c3a10f19b9d": "Password Administrator",
-        "8835291a-918c-4fd7-a9ce-faa49f0cf7d9": "Teams Administrator",
+        "69091246-20e8-4a56-aa4d-066075b2a7a8": "Teams Administrator",
         "11648597-926c-4cf3-9c36-bcebb0ba8dcc": "Power Platform Administrator",
         "729827e3-9c14-49f7-bb1b-9608f156bbb8": "Helpdesk Administrator",
         "b0f54661-2d74-4c50-afa3-1ec803f12efe": "Billing Administrator",
-        "112f9a7f-7249-4951-bd88-c42b60cebe72": "Fabric Administrator"
+        "a9ea8996-122f-4c74-9520-8edcd192826c": "Fabric Administrator",
+        "4ba39ca4-527c-499a-b93d-d9b492c50246": "Partner Tier1 Support",
+        "be2f45a1-457d-42af-a067-6ec1fa63bc45": "External Identity Provider Administrator",
+        "45d8d3c5-c802-45c6-b32a-1d70b5e1e86e": "Identity Governance Administrator",
+        "5f2222b1-57c3-48ba-8ad5-d4759f1fde6f": "Security Operator",
+        "58f930cc-fcf4-4152-852c-1d7dbf502139": "Entra SOC Identity Responder",
+        "9360feb5-f418-4baa-8175-e2a00bac4301": "Directory Writers",
+        "7698a772-787b-4ac8-901f-60d6b08affd2": "Cloud Device Administrator",
+        "59d46f88-662b-457b-bceb-5c3809e5908f": "Lifecycle Workflows Administrator",
+        "1981f584-96e9-4a6f-95b0-f522373f8fae": "Tenant Governance Administrator",
+        "db506228-d27e-4b7d-95e5-295956d6615f": "Agent ID Administrator",
+        "d2562ede-74db-457e-a7b6-544e236ebb61": "AI Administrator",
+        "25a516ed-2fa0-40ea-a2d0-12923a21473a": "Authentication Extensibility Administrator",
+        "aaf43236-0c0d-4d5f-883a-6955382ac081": "B2C IEF Keyset Administrator",
+        "ecb2c6bf-0ab6-418e-bd87-7986f8d63bbe": "Attribute Provisioning Administrator",
+        "0526716b-113d-4c15-b2c8-68e3c22b9f80": "Authentication Policy Administrator",
+        "3edaf663-341e-4475-9f94-5c398ef6c070": "B2C IEF Policy Administrator",
+        "17315797-102d-40b4-93e0-432062caca18": "Compliance Administrator",
+        "e6d1a23a-da11-4be4-9570-befc86d067a7": "Compliance Data Administrator",
+        "892c5842-a9a6-463a-8041-72aa08ca3cf6": "Cloud App Security Administrator"
+      }
+    },
+    "2": {
+      "label": "Limited Privilege",
+      "description": "Roles that Microsoft labels as privileged but that only read data or act in a narrow scope",
+      "roles": {
+        "f2ef992c-3afb-46b9-b7cf-a126ee74c451": "Global Reader",
+        "5d6b6bb7-de71-4623-b4af-96380a352509": "Security Reader",
+        "1fe13547-53f6-408d-ac04-7f8eed167b38": "AI Reader",
+        "422218e4-db15-4ef9-bbe0-8afb41546d79": "Attribute Provisioning Reader",
+        "cf1c38e5-3621-4004-a7cb-879624dced7c": "Application Developer",
+        "0b00bede-4072-4d22-b441-e7df02a1ef63": "Authentication Extensibility Password Administrator"
       }
     }
   }

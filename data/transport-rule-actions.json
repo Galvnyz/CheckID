@@ -1,0 +1,618 @@
+{
+  "$schema": "./transport-rule-actions.schema.json",
+  "description": "Every action a mail flow rule (transport rule) can take, and whether it needs a look. The id is the parameter name on New-TransportRule, which is also the property name that Get-TransportRule returns.",
+  "version": "1.0.0",
+  "lastReviewed": "2026-12-22",
+  "classifications": {
+    "benign": {
+      "label": "Benign",
+      "description": "Normal use. No review is needed for the action alone."
+    },
+    "suspicious": {
+      "label": "Suspicious",
+      "description": "Has valid uses, but attackers and mistakes use it too. A person should confirm why the rule exists."
+    },
+    "hostile": {
+      "label": "Hostile",
+      "description": "Matches a known way to steal mail. Treat it as an incident until someone shows it is intended. No action has this value on its own, only through raiseWhen."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "title": "Mail flow rule actions in Exchange Online"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/exchange/policy-and-compliance/mail-flow-rules/actions",
+      "title": "Mail flow rule actions in Exchange Server"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-transportrule",
+      "title": "New-TransportRule"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ModerateMessageByUser",
+      "displayName": "Forward the message for approval to these people",
+      "classification": "benign",
+      "category": "routing",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Holds the message until a moderator approves it.",
+      "raiseWhen": [
+        {
+          "test": "recipientOutsideTenant",
+          "classification": "hostile",
+          "reason": "The approval request has the full message attached, so an outside moderator reads it."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ModerateMessageByManager",
+      "displayName": "Forward the message for approval to the sender's manager",
+      "classification": "benign",
+      "category": "routing",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Holds the message until the sender's manager approves it.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RedirectMessageTo",
+      "displayName": "Redirect the message to these recipients",
+      "classification": "suspicious",
+      "category": "routing",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "The intended recipient never gets the message, and nobody is told.",
+      "raiseWhen": [
+        {
+          "test": "recipientOutsideTenant",
+          "classification": "hostile",
+          "reason": "Sends mail out of the organization in place of the real recipient."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "Quarantine",
+      "displayName": "Deliver the message to the hosted quarantine",
+      "classification": "benign",
+      "category": "routing",
+      "environments": [
+        "exchange-online",
+        "edge-transport"
+      ],
+      "rationale": "Holds the message in quarantine.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RouteMessageOutboundConnector",
+      "displayName": "Use the following connector",
+      "classification": "suspicious",
+      "category": "routing",
+      "environments": [
+        "exchange-online"
+      ],
+      "rationale": "Sends the message through another mail server. Compare the connector with the organization's own gateways.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RejectMessageReasonText",
+      "displayName": "Reject the message with the explanation",
+      "classification": "benign",
+      "category": "block",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Blocks the message and tells the sender.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RejectMessageEnhancedStatusCode",
+      "displayName": "Reject the message with the enhanced status code",
+      "classification": "benign",
+      "category": "block",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Blocks the message and tells the sender.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "DeleteMessage",
+      "displayName": "Delete the message without notifying anyone",
+      "classification": "suspicious",
+      "category": "block",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "The message disappears with no trace for the sender or recipient. Attackers use it to hide security alerts and replies.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "BlindCopyTo",
+      "displayName": "Add recipients to the Bcc box",
+      "classification": "suspicious",
+      "category": "recipients",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Copies mail to someone that the sender and recipients cannot see.",
+      "raiseWhen": [
+        {
+          "test": "recipientOutsideTenant",
+          "classification": "hostile",
+          "reason": "Copies mail out of the organization without anyone seeing it."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "AddToRecipients",
+      "displayName": "Add recipients to the To box",
+      "classification": "benign",
+      "category": "recipients",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Adds a recipient that everyone can see.",
+      "raiseWhen": [
+        {
+          "test": "recipientOutsideTenant",
+          "classification": "suspicious",
+          "reason": "Copies mail out of the organization."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "CopyTo",
+      "displayName": "Add recipients to the Cc box",
+      "classification": "benign",
+      "category": "recipients",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Adds a recipient that everyone can see.",
+      "raiseWhen": [
+        {
+          "test": "recipientOutsideTenant",
+          "classification": "suspicious",
+          "reason": "Copies mail out of the organization."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "AddManagerAsRecipientType",
+      "displayName": "Add the sender's manager as a recipient",
+      "classification": "benign",
+      "category": "recipients",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Adds the sender's manager as a recipient.",
+      "raiseWhen": [
+        {
+          "test": "equals",
+          "value": "Redirect",
+          "classification": "suspicious",
+          "reason": "The message goes to the manager in place of the recipient, and nobody is told."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ApplyHtmlDisclaimerText",
+      "displayName": "Append or prepend the disclaimer",
+      "classification": "benign",
+      "category": "content",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Adds text to the message, such as a warning for external senders.",
+      "raiseWhen": [
+        {
+          "test": "matches",
+          "value": "(?i)display\\s*:\\s*none|visibility\\s*:\\s*hidden|font-size\\s*:\\s*0",
+          "classification": "suspicious",
+          "reason": "The text hides part of the message. Attackers use styles like this to hide warnings from the recipient."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ApplyHtmlDisclaimerLocation",
+      "displayName": "Disclaimer location",
+      "classification": "benign",
+      "category": "content",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Puts the disclaimer before or after the message.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ApplyHtmlDisclaimerFallbackAction",
+      "displayName": "Disclaimer fallback action",
+      "classification": "benign",
+      "category": "content",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Says what to do when the disclaimer cannot be added.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "PrependSubject",
+      "displayName": "Prepend the subject of the message with",
+      "classification": "benign",
+      "category": "content",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Adds text to the subject, such as [External].",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ApplyClassification",
+      "displayName": "Apply a message classification",
+      "classification": "benign",
+      "category": "content",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Labels the message.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "SetHeaderName",
+      "displayName": "Set the message header to this value (header name)",
+      "classification": "suspicious",
+      "category": "header",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Changes a message header. Some headers switch off filtering. Read it together with SetHeaderValue.",
+      "raiseWhen": [
+        {
+          "test": "matches",
+          "value": "(?i)^X-MS-Exchange-Organization-SkipSafe(Attachment|Links)Processing$",
+          "classification": "suspicious",
+          "reason": "Safe Attachments or Safe Links does not check the message."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "SetHeaderValue",
+      "displayName": "Set the message header to this value (header value)",
+      "classification": "suspicious",
+      "category": "header",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "The value for SetHeaderName.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RemoveHeader",
+      "displayName": "Remove this header",
+      "classification": "suspicious",
+      "category": "header",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Removes a header that filtering, warnings or an investigation may need.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "SetSCL",
+      "displayName": "Set the spam confidence level (SCL) to",
+      "classification": "benign",
+      "category": "filtering",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Changes how spam filtering treats the message. A high value is stricter.",
+      "raiseWhen": [
+        {
+          "test": "equals",
+          "value": "-1",
+          "classification": "suspicious",
+          "reason": "Skips spam filtering, so phishing from the matched senders reaches the inbox."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ApplyRightsProtectionTemplate",
+      "displayName": "Apply Office 365 Message Encryption and rights protection",
+      "classification": "benign",
+      "category": "encryption",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Encrypts the message.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ApplyRightsProtectionCustomizationTemplate",
+      "displayName": "Apply a custom branding template",
+      "classification": "benign",
+      "category": "encryption",
+      "environments": [
+        "exchange-online"
+      ],
+      "rationale": "Sets the branding of an encrypted message.",
+      "source": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-transportrule",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "ApplyOME",
+      "displayName": "Encrypt the messages with the previous version of OME",
+      "classification": "benign",
+      "category": "encryption",
+      "environments": [
+        "exchange-online"
+      ],
+      "rationale": "Encrypts the message with the older version of Office 365 Message Encryption.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RouteMessageOutboundRequireTls",
+      "displayName": "Require TLS encryption",
+      "classification": "benign",
+      "category": "encryption",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Sends the message only over an encrypted connection.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RemoveOME",
+      "displayName": "Remove the previous version of OME from the message",
+      "classification": "suspicious",
+      "category": "encryption",
+      "environments": [
+        "exchange-online"
+      ],
+      "rationale": "Removes encryption from the message.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RemoveOMEv2",
+      "displayName": "Remove Office 365 Message Encryption and rights protection",
+      "classification": "suspicious",
+      "category": "encryption",
+      "environments": [
+        "exchange-online"
+      ],
+      "rationale": "Removes encryption and usage limits from the message.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "RemoveRMSAttachmentEncryption",
+      "displayName": "Remove rights protection from attachments",
+      "classification": "suspicious",
+      "category": "encryption",
+      "environments": [
+        "exchange-online"
+      ],
+      "rationale": "Removes encryption and usage limits from attachments.",
+      "source": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-transportrule",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "GenerateIncidentReport",
+      "displayName": "Generate incident report and send it to",
+      "classification": "benign",
+      "category": "notification",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Sends a report about the matched message.",
+      "raiseWhen": [
+        {
+          "test": "recipientOutsideTenant",
+          "classification": "hostile",
+          "reason": "The report can include the original message, so an outside address can read it."
+        }
+      ],
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "IncidentReportContent",
+      "displayName": "Include message properties in the incident report",
+      "classification": "benign",
+      "category": "notification",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Says what the incident report contains. It can include the whole message, so check who gets the report.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "IncidentReportOriginalMail",
+      "displayName": "Include the original mail in the incident report",
+      "classification": "benign",
+      "category": "notification",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Older version of IncidentReportContent.",
+      "source": "https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-transportrule",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "GenerateNotification",
+      "displayName": "Notify the recipient with a message",
+      "classification": "benign",
+      "category": "notification",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Sends the recipients a message about the match.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "NotifySender",
+      "displayName": "Notify the sender with a Policy Tip",
+      "classification": "benign",
+      "category": "notification",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Tells the sender about a data loss prevention match, and can block the message.",
+      "source": "https://learn.microsoft.com/en-us/exchange/policy-and-compliance/mail-flow-rules/actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "SetAuditSeverity",
+      "displayName": "Audit this rule with severity level",
+      "classification": "benign",
+      "category": "control",
+      "environments": [
+        "exchange-online",
+        "exchange-server"
+      ],
+      "rationale": "Sets the severity in reports and message tracking. DoNotAudit is not a warning sign, because the admin center uses it for \"Not specified\".",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "StopRuleProcessing",
+      "displayName": "Stop processing more rules",
+      "classification": "benign",
+      "category": "control",
+      "environments": [
+        "exchange-online",
+        "exchange-server",
+        "edge-transport"
+      ],
+      "rationale": "Rules lower in the list do not run. Check that it does not come before a security rule.",
+      "source": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "Disconnect",
+      "displayName": "Disconnect",
+      "classification": "benign",
+      "category": "block",
+      "environments": [
+        "edge-transport"
+      ],
+      "rationale": "Ends the connection from the sending server.",
+      "source": "https://learn.microsoft.com/en-us/exchange/policy-and-compliance/mail-flow-rules/actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "LogEventText",
+      "displayName": "Log an event with message",
+      "classification": "benign",
+      "category": "notification",
+      "environments": [
+        "edge-transport"
+      ],
+      "rationale": "Writes to the local event log.",
+      "source": "https://learn.microsoft.com/en-us/exchange/policy-and-compliance/mail-flow-rules/actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "SmtpRejectMessageRejectText",
+      "displayName": "Reject the connection with this text",
+      "classification": "benign",
+      "category": "block",
+      "environments": [
+        "edge-transport"
+      ],
+      "rationale": "Rejects the message during delivery.",
+      "source": "https://learn.microsoft.com/en-us/exchange/policy-and-compliance/mail-flow-rules/actions",
+      "lastReviewed": "2026-12-22"
+    },
+    {
+      "id": "SmtpRejectMessageRejectStatusCode",
+      "displayName": "Reject the connection with this status code",
+      "classification": "benign",
+      "category": "block",
+      "environments": [
+        "edge-transport"
+      ],
+      "rationale": "Rejects the message during delivery.",
+      "source": "https://learn.microsoft.com/en-us/exchange/policy-and-compliance/mail-flow-rules/actions",
+      "lastReviewed": "2026-12-22"
+    }
+  ]
+}

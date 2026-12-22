@@ -83,6 +83,15 @@ To migrate:
 
 The families are `PBI-*`, three `EXO-*` policy checks, most Microsoft Entra settings under `AZ-IDENTITY-*`, and 13 single duplicates. [CHECKID-NAMESPACES.md](CHECKID-NAMESPACES.md) lists every pair, and says which prefix a new check gets.
 
+### Reference data ([#388](https://github.com/Galvnyz/CheckID/issues/388))
+
+Four files outside the registry now share one shape: `role-tiers.json`, `microsoft-first-party-appids.json`, and two new ones, `transport-rule-actions.json` and `power-platform-connectors.json`. Each has an `entries` list with `id`, `displayName`, `classification`, `source` and `lastReviewed`. [REFERENCE-DATA.md](REFERENCE-DATA.md) explains how to read them.
+
+To migrate:
+
+1. Read `entries` in place of `tiers` in `role-tiers.json`, and in place of `appIds` and `ownerTenantIds` in `microsoft-first-party-appids.json`. The older fields stay until v4.0.0.
+2. **Take the new `role-tiers.json` even if you change nothing else.** The IDs of Teams Administrator and Fabric Administrator were wrong. Three roles join Tier 0 and 19 join Tier 1, so checks on administrators can find more accounts. `tiers` also gains the key `"2"`.
+
 ### CIS baseline catalogs
 
 `baseline` on a check, and `baselineCatalog` in a framework file, point to the rule catalogs in `data/baselines/`. See [BASELINE-CATALOGS.md](BASELINE-CATALOGS.md).

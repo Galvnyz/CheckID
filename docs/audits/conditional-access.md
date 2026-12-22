@@ -391,6 +391,10 @@ Returns the full inventory of CA policies. Each policy:
 | `/directoryRoles` + `/roleManagement/directory/roleAssignments` | Resolve admin role membership for 1.2, 4.1, 4.7 |
 | `/identityProtection/riskyUsers` (P2) | User risk policy validation (1.6) |
 
+### Reference data lookup
+
+**Which roles an admin policy must include.** Compare `conditions.users.includeRoles` with the roles that have class `tier-0` or `tier-1`. Look up `roleDefinitionId` in the `entries` of `data/role-tiers.json`. [REFERENCE-DATA.md](../REFERENCE-DATA.md) shows how.
+
 ### Edge cases
 
 1. **State enumeration:** modern Graph returns `enabled` / `disabled` / `enabledForReportingButNotEnforced`. Older callers may see legacy values; normalize.

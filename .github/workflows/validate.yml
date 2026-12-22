@@ -208,6 +208,9 @@ jobs:
           sys.exit(1 if errors else 0)
           PY
 
+      - name: Validate reference data
+        run: python scripts/Build-ReferenceData.py --check
+
   data-quality:
     name: Data Quality
     runs-on: ubuntu-latest
