@@ -4,6 +4,7 @@
   "label": "CIS Microsoft Intune for Microsoft Defender Antivirus Benchmark v1.0.1",
   "version": "1.0.1",
   "platform": "windows10",
+  "userScope": false,
   "licensingNote": "CheckID-authored rules. Factual fields only: recommendation #, short title, section, profile, setting ID, passing value, safeguards and cited controls. The CIS build kit and CIS-authored prose are not redistributed; see LICENSES/CIS-CONSUMER-SIDE.md.",
   "rules": [
     {
