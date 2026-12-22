@@ -311,6 +311,16 @@ Describe 'Control Registry Integrity' {
             -Because "Every cis-m365-v6.controlId in registry.json must exist in the crosswalk so phase-1 enrichment populates. Stale recommendation #s from CIS v6.0 → v6.0.1 reorganization were reconciled in #352; this gate prevents regression."
     }
 
+    It '<Framework> has as many controls as its crosswalk lists' -ForEach @(
+        @{ Framework = 'cis-m365-v6'; Crosswalk = 'cis-m365-crosswalk.json' }
+        @{ Framework = 'cis-m365-v7'; Crosswalk = 'cis-m365-v7-crosswalk.json' }
+        @{ Framework = 'cis-power-platform-v1'; Crosswalk = 'cis-power-platform-v1-crosswalk.json' }
+    ) {
+        $definition = Get-Content -Path "$PSScriptRoot/../data/frameworks/$Framework.json" -Raw | ConvertFrom-Json
+        $listed = (Get-Content -Path "$PSScriptRoot/../data/$Crosswalk" -Raw | ConvertFrom-Json).controls
+        $definition.totalControls | Should -Be @($listed.PSObject.Properties).Count
+    }
+
     It '#1096 every cis-m365-v7 mapping resolves in data/cis-m365-v7-crosswalk.json and follows the v6 -> v7 map' {
         $v7Crosswalk = Get-Content -Path "$PSScriptRoot/../data/cis-m365-v7-crosswalk.json" -Raw | ConvertFrom-Json
         $v7Ids = @($v7Crosswalk.controls.PSObject.Properties.Name)
