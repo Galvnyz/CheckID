@@ -156,13 +156,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > All users > Filter by 'Guest'",
+        "path": "Microsoft Entra admin center > Entra ID > Users > All users > Filter by User type: Guest",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Users",
           "All users",
-          "Filter by 'Guest'"
-        ]
+          "Filter by User type: Guest"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-manage-inactive-user-accounts",
+        "learnTitle": "How to manage inactive user accounts"
       },
       "notes": "Review and remove guest accounts that are no longer needed. Or use Microsoft Entra access reviews: Identity Governance > Access reviews > New access review > Guests"
     }
@@ -195,13 +200,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > App registrations > All applications > filter for apps with expired credentials",
+        "path": "Microsoft Entra admin center > Entra ID > App registrations > All applications > Filter by credentials: Expired",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "App registrations",
           "All applications",
-          "filter for apps with expired credentials"
-        ]
+          "Filter by credentials: Expired"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal",
+        "learnTitle": "Register a Microsoft Entra app and create a service principal"
       },
       "notes": "Remove expired certificates and secrets: [app] > Certificates & secrets. Delete expired entries and rotate active credentials"
     },
@@ -239,12 +249,17 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Enterprise applications > All applications",
+        "path": "Microsoft Entra admin center > Entra ID > Enterprise apps > Filter by Application type: Managed Identities",
         "steps": [
           "Microsoft Entra admin center",
-          "Enterprise applications",
-          "All applications"
-        ]
+          "Entra ID",
+          "Enterprise apps",
+          "Filter by Application type: Managed Identities"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+        "learnTitle": "Managed identities for Azure resources"
       },
       "notes": "Review service principals using service principal credentials vs. managed identities. Where feasible, migrate app authentication to managed identities to eliminate credential management"
     },
@@ -1643,13 +1658,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > User settings > Restrict non-admin users from creating tenants: Yes",
+        "path": "Microsoft Entra admin center > Entra ID > Users > User settings > Restrict non-admin users from creating tenants: Yes",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Users",
           "User settings",
           "Restrict non-admin users from creating tenants: Yes"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions",
+        "learnTitle": "Default user permissions"
       },
       "notes": "Save"
     }
@@ -1677,13 +1697,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > Password reset > Authentication methods",
+        "path": "Microsoft Entra admin center > Entra ID > Password reset > Authentication methods > Number of methods required to reset: 2",
         "steps": [
           "Microsoft Entra admin center",
-          "Users",
+          "Entra ID",
           "Password reset",
-          "Authentication methods"
-        ]
+          "Authentication methods",
+          "Number of methods required to reset: 2"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+        "learnTitle": "Enable Microsoft Entra self-service password reset"
       },
       "notes": "Set 'Number of methods required to reset' to 2"
     }
@@ -1711,14 +1736,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Authentication methods > Password protection > Lockout threshold",
+        "path": "Microsoft Entra admin center > Entra ID > Authentication methods > Password protection > Lockout threshold: 10 or less",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Authentication methods",
           "Password protection",
-          "Lockout threshold"
-        ]
+          "Lockout threshold: 10 or less"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout",
+        "learnTitle": "Prevent Attacks Using Smart Lockout"
       },
       "notes": "Set to 10 or lower. Save"
     }
@@ -1746,14 +1775,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Authentication methods > Password protection > Lockout duration in seconds",
+        "path": "Microsoft Entra admin center > Entra ID > Authentication methods > Password protection > Lockout duration in seconds: 60 or more",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Authentication methods",
           "Password protection",
-          "Lockout duration in seconds"
-        ]
+          "Lockout duration in seconds: 60 or more"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout",
+        "learnTitle": "Prevent Attacks Using Smart Lockout"
       },
       "notes": "Set to 60 or higher. Save"
     }
@@ -1781,14 +1814,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Authentication methods > Password protection > Custom banned password list: Enforce",
+        "path": "Microsoft Entra admin center > Entra ID > Authentication methods > Password protection > Enforce custom list: Yes",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Authentication methods",
           "Password protection",
-          "Custom banned password list: Enforce"
-        ]
+          "Enforce custom list: Yes"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-configure-custom-password-protection",
+        "learnTitle": "Configure custom Microsoft Entra password protection lists"
       },
       "notes": "Add organizational terms to the banned list. Save"
     }
@@ -1816,14 +1853,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > Password reset > Registration > Number of days before users are asked to re-confirm their authentication information",
+        "path": "Microsoft Entra admin center > Entra ID > Password reset > Registration > Number of days before users are asked to re-confirm their authentication information: not 0",
         "steps": [
           "Microsoft Entra admin center",
-          "Users",
+          "Entra ID",
           "Password reset",
           "Registration",
-          "Number of days before users are asked to re-confirm their authentication information"
-        ]
+          "Number of days before users are asked to re-confirm their authentication information: not 0"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+        "learnTitle": "Enable Microsoft Entra self-service password reset"
       },
       "notes": "Set to a value greater than 0 (recommended: 180 days)"
     }
@@ -1851,14 +1892,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > Password reset > Notifications > Notify users on password resets: Yes",
+        "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify users on password resets: Yes",
         "steps": [
           "Microsoft Entra admin center",
-          "Users",
+          "Entra ID",
           "Password reset",
           "Notifications",
           "Notify users on password resets: Yes"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+        "learnTitle": "Enable Microsoft Entra self-service password reset"
       },
       "notes": "Save"
     }
@@ -1886,14 +1931,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > Password reset > Notifications > Notify all admins when other admins reset their password: Yes",
+        "path": "Microsoft Entra admin center > Entra ID > Password reset > Notifications > Notify all admins when other admins reset their password: Yes",
         "steps": [
           "Microsoft Entra admin center",
-          "Users",
+          "Entra ID",
           "Password reset",
           "Notifications",
           "Notify all admins when other admins reset their password: Yes"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+        "learnTitle": "Enable Microsoft Entra self-service password reset"
       },
       "notes": "Save"
     }
@@ -1921,14 +1970,19 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Enterprise applications > Consent and permissions > User consent settings > User consent for applications: Do not allow user consent",
+        "path": "Microsoft Entra admin center > Entra ID > Enterprise apps > Consent and permissions > User consent settings > User consent for applications: Do not allow user consent",
         "steps": [
           "Microsoft Entra admin center",
-          "Enterprise applications",
+          "Entra ID",
+          "Enterprise apps",
           "Consent and permissions",
           "User consent settings",
           "User consent for applications: Do not allow user consent"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+        "learnTitle": "Configure How Users Consent to Applications"
       },
       "notes": "Save"
     }
@@ -1956,14 +2010,19 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Enterprise applications > Consent and permissions > User consent settings > User consent for applications: Allow user consent for apps from verified publishers, for selected permissions",
+        "path": "Microsoft Entra admin center > Entra ID > Enterprise apps > Consent and permissions > User consent settings > User consent for applications: Allow user consent for apps from verified publishers, for selected permissions",
         "steps": [
           "Microsoft Entra admin center",
-          "Enterprise applications",
+          "Entra ID",
+          "Enterprise apps",
           "Consent and permissions",
           "User consent settings",
           "User consent for applications: Allow user consent for apps from verified publishers, for selected permissions"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+        "learnTitle": "Configure How Users Consent to Applications"
       },
       "notes": "Save"
     }
@@ -1991,14 +2050,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > User settings > App registrations > Users can register applications: No",
+        "path": "Microsoft Entra admin center > Entra ID > Users > User settings > Users can register applications: No",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Users",
           "User settings",
-          "App registrations",
           "Users can register applications: No"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions",
+        "learnTitle": "Default user permissions"
       },
       "notes": "Save"
     }
@@ -2026,13 +2089,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > External identities > External collaboration settings > Guest user access: Guest user access is restricted to properties and memberships of their own directory objects",
+        "path": "Microsoft Entra admin center > Entra ID > External Identities > External collaboration settings > Guest user access: Guest user access is restricted to properties and memberships of their own directory objects",
         "steps": [
           "Microsoft Entra admin center",
-          "External identities",
+          "Entra ID",
+          "External Identities",
           "External collaboration settings",
           "Guest user access: Guest user access is restricted to properties and memberships of their own directory objects"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure",
+        "learnTitle": "Configure external collaboration"
       },
       "notes": "Save"
     }
@@ -2060,13 +2128,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > External identities > External collaboration settings > Guest invite restrictions",
+        "path": "Microsoft Entra admin center > Entra ID > External Identities > External collaboration settings > Guest invite restrictions: Only users assigned to specific admin roles can invite guest users, or no one can invite",
         "steps": [
           "Microsoft Entra admin center",
-          "External identities",
+          "Entra ID",
+          "External Identities",
           "External collaboration settings",
-          "Guest invite restrictions"
-        ]
+          "Guest invite restrictions: Only users assigned to specific admin roles can invite guest users, or no one can invite"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure",
+        "learnTitle": "Configure external collaboration"
       },
       "notes": "Select 'Only users assigned to specific admin roles can invite guest users' or 'No one in the organization can invite guest users'. Save"
     }
@@ -2094,13 +2167,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Users > User settings > Restrict access to Microsoft Entra admin center: Yes",
+        "path": "Microsoft Entra admin center > Entra ID > Users > User settings > Restrict access to Microsoft Entra admin center: Yes",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Users",
           "User settings",
           "Restrict access to Microsoft Entra admin center: Yes"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions",
+        "learnTitle": "Default user permissions"
       },
       "notes": "Save"
     }
@@ -2128,13 +2206,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Groups > General settings > Restrict user ability to access groups features in the My Groups portal: Yes",
+        "path": "Microsoft Entra admin center > Entra ID > Groups > General > Restrict user ability to access groups features in My Groups: Yes",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Groups",
-          "General settings",
-          "Restrict user ability to access groups features in the My Groups portal: Yes"
-        ]
+          "General",
+          "Restrict user ability to access groups features in My Groups: Yes"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+        "learnTitle": "Set up self-service group management"
       },
       "notes": "Save"
     }
@@ -2162,13 +2245,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Groups > General settings > Users can create security groups in Azure portals, API or PowerShell: No",
+        "path": "Microsoft Entra admin center > Entra ID > Groups > General > Users can create security groups in Azure portals, API or PowerShell: No",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Groups",
-          "General settings",
+          "General",
           "Users can create security groups in Azure portals, API or PowerShell: No"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+        "learnTitle": "Set up self-service group management"
       },
       "notes": "Save"
     }
@@ -2196,13 +2284,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Groups > General settings > Owners can manage group membership requests in My Groups: No",
+        "path": "Microsoft Entra admin center > Entra ID > Groups > General > Owners can manage group membership requests in My Groups: No",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Groups",
-          "General settings",
+          "General",
           "Owners can manage group membership requests in My Groups: No"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+        "learnTitle": "Set up self-service group management"
       },
       "notes": "Save"
     }
@@ -2230,13 +2323,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Groups > General settings > Users can create Microsoft 365 groups in Azure portals, API or PowerShell: No",
+        "path": "Microsoft Entra admin center > Entra ID > Groups > General > Users can create Microsoft 365 groups in Azure portals, API or PowerShell: No",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Groups",
-          "General settings",
+          "General",
           "Users can create Microsoft 365 groups in Azure portals, API or PowerShell: No"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management",
+        "learnTitle": "Set up self-service group management"
       },
       "notes": "Save"
     }
@@ -2264,13 +2362,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Devices > Device settings > Require Multifactor Authentication to register or join devices with Microsoft Entra: Yes",
+        "path": "Microsoft Entra admin center > Entra ID > Devices > Device settings > Require Multifactor Authentication to register or join devices with Microsoft Entra: Yes",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Devices",
           "Device settings",
           "Require Multifactor Authentication to register or join devices with Microsoft Entra: Yes"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities",
+        "learnTitle": "Manage devices in Microsoft Entra ID using the Microsoft Entra admin center"
       },
       "notes": "Save"
     }
@@ -2369,13 +2472,17 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Billing > Properties > Subscription entering/leaving tenant policies",
+        "path": "Azure Portal > Subscriptions > Manage Policies > Subscriptions leaving and entering a Microsoft Entra ID directory: Permit no one",
         "steps": [
-          "Microsoft Entra admin center",
-          "Billing",
-          "Properties",
-          "Subscription entering/leaving tenant policies"
-        ]
+          "Azure Portal",
+          "Subscriptions",
+          "Manage Policies",
+          "Subscriptions leaving and entering a Microsoft Entra ID directory: Permit no one"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/manage-azure-subscription-policy",
+        "learnTitle": "Manage Azure subscription policies"
       },
       "notes": "Set both to 'Permit no one'. Save"
     }
@@ -2403,12 +2510,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Roles and administrators > Global administrator",
+        "path": "Microsoft Entra admin center > Entra ID > Roles & admins > Global Administrator > Assignments",
         "steps": [
           "Microsoft Entra admin center",
-          "Roles and administrators",
-          "Global administrator"
-        ]
+          "Entra ID",
+          "Roles & admins",
+          "Global Administrator",
+          "Assignments"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/view-assignments",
+        "learnTitle": "List Microsoft Entra role assignments"
       },
       "notes": "Review assignments. Ensure fewer than 5 users have this role. Use Privileged Identity Management (PIM) for eligible assignments"
     }
@@ -2471,12 +2584,17 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Authentication methods",
+        "path": "Microsoft Entra admin center > Entra ID > Authentication methods > Policies",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
-          "Authentication methods"
-        ]
+          "Entra ID",
+          "Authentication methods",
+          "Policies"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods-manage",
+        "learnTitle": "Authentication methods policy"
       },
       "notes": "Enable Windows Hello for Business, FIDO2 security keys, or Microsoft Authenticator passwordless sign-in. Configure Conditional Access to require passwordless for target users"
     }
@@ -2504,13 +2622,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Overview > Properties > Manage security defaults: Enable security defaults",
+        "path": "Microsoft Entra admin center > Entra ID > Overview > Properties > Manage security defaults: Enabled",
         "steps": [
           "Microsoft Entra admin center",
+          "Entra ID",
           "Overview",
           "Properties",
-          "Manage security defaults: Enable security defaults"
-        ]
+          "Manage security defaults: Enabled"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+        "learnTitle": "Configure Security Defaults for Microsoft Entra ID"
       },
       "notes": "Note: incompatible with Conditional Access policies. If CA policies are in use, disable security defaults and configure equivalent CA policies"
     }
@@ -2538,14 +2661,20 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies > New policy",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Users: All users > Grant: Require multifactor authentication",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
           "Policies",
-          "New policy"
-        ]
+          "New policy",
+          "Users: All users",
+          "Grant: Require multifactor authentication"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength",
+        "learnTitle": "Require MFA for all users with Conditional Access"
       },
       "notes": "Require MFA for all users and all cloud apps. Or use the 'Require MFA for all users' template under Security defaults"
     }
@@ -2573,13 +2702,19 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Multifactor authentication > Service settings",
+        "path": "Microsoft Entra admin center > Entra ID > Users > Per-user MFA > Service settings > Allow users to remember multifactor authentication on devices they trust: Off",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
-          "Multifactor authentication",
-          "Service settings"
-        ]
+          "Entra ID",
+          "Users",
+          "Per-user MFA",
+          "Service settings",
+          "Allow users to remember multifactor authentication on devices they trust: Off"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-mfasettings",
+        "learnTitle": "Configure Microsoft Entra multifactor authentication"
       },
       "notes": "Uncheck 'Allow users to remember multi-factor authentication on devices they trust'. Save"
     }
@@ -2607,13 +2742,17 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Named locations",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Named locations",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
           "Named locations"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-assignment-network",
+        "learnTitle": "Conditional Access Policy: Using Network Signals"
       },
       "notes": "Define trusted IP ranges for the organization. Reference them in CA policies to restrict or allow access from known locations"
     }
@@ -2641,14 +2780,20 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies > New policy",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Network > Grant: Block access",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
           "Policies",
-          "New policy"
-        ]
+          "New policy",
+          "Network",
+          "Grant: Block access"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-by-location",
+        "learnTitle": "Conditional Access - Block access by location"
       },
       "notes": "Configure a policy that blocks sign-ins from countries the organization does not operate in. Use Named Locations (country-based) as the condition"
     }
@@ -2676,14 +2821,21 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies > New policy",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Conditions > Authentication flows: Device code flow > Grant: Block access",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
           "Policies",
-          "New policy"
-        ]
+          "New policy",
+          "Conditions",
+          "Authentication flows: Device code flow",
+          "Grant: Block access"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows",
+        "learnTitle": "Block authentication flows with Conditional Access policy"
       },
       "notes": "Block device code flow: grant = Block. Conditions = Authentication flows > Device code flow. Scope to all users or privileged accounts at minimum"
     }
@@ -2711,13 +2863,20 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Users: All users > Grant: Require multifactor authentication",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
-          "Policies"
-        ]
+          "Policies",
+          "New policy",
+          "Users: All users",
+          "Grant: Require multifactor authentication"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength",
+        "learnTitle": "Require MFA for all users with Conditional Access"
       },
       "notes": "Verify a policy exists requiring MFA for All users accessing all cloud apps. Use the 'Require multifactor authentication for all users' template if not present"
     }
@@ -2745,13 +2904,21 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Conditions > Sign-in risk > Grant: Require multifactor authentication",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
-          "Policies"
-        ]
+          "Policies",
+          "New policy",
+          "Conditions",
+          "Sign-in risk",
+          "Grant: Require multifactor authentication"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-risk-based-sign-in",
+        "learnTitle": "Sign-in risk-based multifactor authentication"
       },
       "notes": "Create a policy requiring MFA when sign-in risk is Medium or above: Conditions = Sign-in risk: Medium, High. Grant = Require MFA"
     }
@@ -2779,14 +2946,20 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies > New policy",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Target resources: Windows Azure Service Management API > Grant: Require multifactor authentication",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
           "Policies",
-          "New policy"
-        ]
+          "New policy",
+          "Target resources: Windows Azure Service Management API",
+          "Grant: Require multifactor authentication"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-old-require-mfa-azure-mgmt",
+        "learnTitle": "Require MFA for Azure management with Conditional Access"
       },
       "notes": "Require MFA for Windows Azure Service Management API: Cloud apps = Windows Azure Service Management API. Grant = Require MFA"
     }
@@ -2814,14 +2987,20 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies > New policy",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Target resources: Microsoft Admin Portals > Grant: Require multifactor authentication",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
           "Policies",
-          "New policy"
-        ]
+          "New policy",
+          "Target resources: Microsoft Admin Portals",
+          "Grant: Require multifactor authentication"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-old-require-mfa-admin-portals",
+        "learnTitle": "Require multifactor authentication for Microsoft admin portals"
       },
       "notes": "Require MFA for Microsoft Admin Portals: Cloud apps = Microsoft Admin Portals. Grant = Require MFA"
     }
@@ -2849,14 +3028,20 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Security > Conditional Access > Policies > New policy",
+        "path": "Microsoft Entra admin center > Entra ID > Conditional Access > Policies > New policy > Session > Require token protection for sign-in sessions",
         "steps": [
           "Microsoft Entra admin center",
-          "Security",
+          "Entra ID",
           "Conditional Access",
           "Policies",
-          "New policy"
-        ]
+          "New policy",
+          "Session",
+          "Require token protection for sign-in sessions"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection",
+        "learnTitle": "How Token Protection Enhances Conditional Access Policies"
       },
       "notes": "Enable Token Protection (requires Entra ID P2). Conditions = All apps. Session = Token Protection: Enabled"
     }
@@ -2884,12 +3069,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Roles and administrators > Global administrator",
+        "path": "Microsoft Entra admin center > Entra ID > Roles & admins > Global Administrator > Assignments",
         "steps": [
           "Microsoft Entra admin center",
-          "Roles and administrators",
-          "Global administrator"
-        ]
+          "Entra ID",
+          "Roles & admins",
+          "Global Administrator",
+          "Assignments"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/manage-roles-portal",
+        "learnTitle": "Assign Microsoft Entra roles"
       },
       "notes": "Ensure admin accounts are separate from daily-use accounts. Admin accounts should not have assigned licenses or email access for non-administrative tasks"
     }
@@ -2917,13 +3108,19 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Identity Governance > Access reviews > New access review",
+        "path": "Microsoft Entra admin center > ID Governance > Access reviews > New access review > Teams + Groups > Scope: Guest users only",
         "steps": [
           "Microsoft Entra admin center",
-          "Identity Governance",
+          "ID Governance",
           "Access reviews",
-          "New access review"
-        ]
+          "New access review",
+          "Teams + Groups",
+          "Scope: Guest users only"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+        "learnTitle": "Create an access review of groups and applications"
       },
       "notes": "Configure a recurring access review for Guest users in all groups and applications. Set reviewer to group owners or specific users"
     }
@@ -2951,12 +3148,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Roles and administrators > User Access Administrator",
+        "path": "Azure Portal > Subscriptions or Management groups > Access control (IAM) > Role assignments > User Access Administrator",
         "steps": [
-          "Microsoft Entra admin center",
-          "Roles and administrators",
+          "Azure Portal",
+          "Subscriptions or Management groups",
+          "Access control (IAM)",
+          "Role assignments",
           "User Access Administrator"
-        ]
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "may-rot",
+        "learnUrl": "https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin",
+        "learnTitle": "Elevate access to manage all Azure subscriptions and management groups"
       },
       "notes": "Review all assignments. Remove assignments that are not time-limited via PIM. Use PIM eligible assignments for this role"
     }
@@ -2984,13 +3187,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Identity Governance > Privileged Identity Management > Azure AD roles",
+        "path": "Microsoft Entra admin center > ID Governance > Privileged Identity Management > Microsoft Entra roles > Assignments",
         "steps": [
           "Microsoft Entra admin center",
-          "Identity Governance",
+          "ID Governance",
           "Privileged Identity Management",
-          "Azure AD roles"
-        ]
+          "Microsoft Entra roles",
+          "Assignments"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "may-rot",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+        "learnTitle": "Assign Microsoft Entra roles in PIM"
       },
       "notes": "Configure access reviews for all privileged role assignments. Set review frequency to quarterly or monthly"
     }
@@ -3052,14 +3260,20 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Identity Governance > Privileged Identity Management > Azure AD roles > Tenant Creator",
+        "path": "Microsoft Entra admin center > ID Governance > Privileged Identity Management > Microsoft Entra roles > Roles > Tenant Creator > Assignments",
         "steps": [
           "Microsoft Entra admin center",
-          "Identity Governance",
+          "ID Governance",
           "Privileged Identity Management",
-          "Azure AD roles",
-          "Tenant Creator"
-        ]
+          "Microsoft Entra roles",
+          "Roles",
+          "Tenant Creator",
+          "Assignments"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user",
+        "learnTitle": "Assign Microsoft Entra roles in PIM"
       },
       "notes": "Review active and eligible assignments. Remove unnecessary assignments and configure PIM access review"
     }
@@ -3087,13 +3301,18 @@
     },
     "remediation": {
       "portal": {
-        "path": "Microsoft Entra admin center > Identity Governance > Privileged Identity Management > Azure resources",
+        "path": "Microsoft Entra admin center > ID Governance > Privileged Identity Management > Microsoft Entra roles > Access reviews",
         "steps": [
           "Microsoft Entra admin center",
-          "Identity Governance",
+          "ID Governance",
           "Privileged Identity Management",
-          "Azure resources"
-        ]
+          "Microsoft Entra roles",
+          "Access reviews"
+        ],
+        "pathAsOfVersion": "v3.8.0",
+        "pathStaleness": "verified",
+        "learnUrl": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review",
+        "learnTitle": "Create an access review of Azure resource and Microsoft Entra roles in PIM"
       },
       "notes": "Configure access reviews for non-privileged role assignments (Contributor, Reader) across subscriptions and resource groups. Set review frequency to quarterly"
     }
@@ -6744,7 +6963,7 @@
           "Application settings"
         ]
       },
-      "notes": "Store application secrets in Azure Key Vault. . Replace plaintext secret values with Key Vault references: @Microsoft.KeyVault(SecretUri=https://<VAULT>.vault.azure.net/secrets/<SECRET>/)"
+      "notes": "Store application secrets in Azure Key Vault. Replace plaintext secret values with Key Vault references: @Microsoft.KeyVault(SecretUri=https://<VAULT>.vault.azure.net/secrets/<SECRET>/)"
     }
   },
   {
@@ -6811,7 +7030,7 @@
           "Create"
         ]
       },
-      "notes": "Migrate from ASE v1/v2 to ASE v3: create a new ASE v3 and redeploy applications. . ASE v1 and v2 cannot be in-place upgraded to v3"
+      "notes": "Migrate from ASE v1/v2 to ASE v3: create a new ASE v3 and redeploy applications. ASE v1 and v2 cannot be in-place upgraded to v3"
     }
   },
   {
@@ -11411,7 +11630,7 @@
           "Upgrade node image"
         ]
       },
-      "notes": "AKS-managed nodes: upgrade node pool to the latest node image. . File permissions on kubeconfig are managed by the node OS image"
+      "notes": "AKS-managed nodes: upgrade node pool to the latest node image. File permissions on kubeconfig are managed by the node OS image"
     }
   },
   {
