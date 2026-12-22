@@ -11,6 +11,10 @@
       "type": "string",
       "description": "Reference to this JSON Schema file for editor validation."
     },
+    "$comment": {
+      "type": "string",
+      "description": "What changed in this version of the map."
+    },
     "version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
@@ -38,13 +42,31 @@
         "displayName",
         "description",
         "category",
+        "kind",
         "servicePlans",
         "detectionChecks",
         "valueCategory",
         "estimatedEffort",
-        "quickWin"
+        "quickWin",
+        "effortTier",
+        "learnUrl",
+        "prerequisites"
       ],
       "additionalProperties": false,
+      "if": {
+        "properties": { "kind": { "const": "feature" } }
+      },
+      "then": {
+        "required": ["presenceChecks", "licenseName"],
+        "if": {
+          "required": ["presenceChecks"],
+          "properties": { "presenceChecks": { "maxItems": 0 } }
+        },
+        "then": { "required": ["presenceNote"] }
+      },
+      "else": {
+        "properties": { "licenseName": false, "presenceChecks": false, "presenceNote": false }
+      },
       "properties": {
         "displayName": {
           "type": "string",
@@ -61,6 +83,16 @@
           "enum": ["Identity", "Security", "Compliance", "Collaboration", "Productivity"],
           "description": "Functional category this feature group belongs to."
         },
+        "kind": {
+          "type": "string",
+          "enum": ["feature", "setting"],
+          "description": "feature: something a tenant can start using, such as Safe Links. setting: hardening of a service that is always on, such as SharePoint sharing."
+        },
+        "licenseName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the smallest license that includes the feature, to show to a reader."
+        },
         "servicePlans": {
           "type": "array",
           "items": {
@@ -69,7 +101,7 @@
           },
           "minItems": 1,
           "uniqueItems": true,
-          "description": "M365 service plan identifiers that enable this feature group."
+          "description": "Service plan names (servicePlanName in Microsoft Graph) that include this feature group. One enabled plan is enough."
         },
         "detectionChecks": {
           "type": "array",
@@ -80,6 +112,20 @@
           "minItems": 1,
           "uniqueItems": true,
           "description": "CheckID identifiers that detect whether this feature group is properly configured."
+        },
+        "presenceChecks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[A-Z0-9-]+-\\d{3}$"
+          },
+          "uniqueItems": true,
+          "description": "Checks that show whether the feature is turned on, as opposed to how well it is hardened. Empty when no check shows it; presenceNote then says what to look at."
+        },
+        "presenceNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What shows that the feature is in use when presenceChecks is empty."
         },
         "valueCategory": {
           "type": "string",
@@ -93,7 +139,26 @@
         },
         "quickWin": {
           "type": "boolean",
-          "description": "Whether this feature group can be enabled quickly with minimal risk."
+          "description": "Whether this feature group can be enabled quickly with minimal risk. True when estimatedEffort is Low."
+        },
+        "effortTier": {
+          "type": "string",
+          "enum": ["Quick Win", "Medium", "Strategic"],
+          "description": "Label for estimatedEffort: Low is Quick Win, Medium is Medium, High is Strategic."
+        },
+        "learnUrl": {
+          "type": "string",
+          "pattern": "^https://learn\\.microsoft\\.com/",
+          "description": "Microsoft Learn page for setting up the feature group."
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Feature groups to set up first. Every license that includes this group must also include its prerequisites."
         }
       }
     },
