@@ -411,7 +411,32 @@
             "steps": {
               "type": "array",
               "items": { "type": "string", "minLength": 1 }
+            },
+            "learnUrl": {
+              "type": "string",
+              "pattern": "^https://learn\\.microsoft\\.com/en-us/",
+              "description": "Microsoft Learn page that documents this setting. Render it as the main link: Microsoft keeps it current when it moves a menu. Absent when no such page exists."
+            },
+            "learnTitle": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Link text for learnUrl."
+            },
+            "pathAsOfVersion": {
+              "type": "string",
+              "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+              "description": "CheckID release in which path was last checked. Absent on paths that have not been checked since this field was added."
+            },
+            "pathStaleness": {
+              "type": "string",
+              "enum": ["verified", "may-rot", "deprecated"],
+              "description": "verified: current Microsoft documentation shows this page in this place. may-rot: not confirmed, or the vendor is moving the menu. deprecated: the page is being retired."
             }
+          },
+          "dependentRequired": {
+            "learnUrl": ["learnTitle"],
+            "learnTitle": ["learnUrl"],
+            "pathStaleness": ["pathAsOfVersion"]
           }
         },
         "graph": {

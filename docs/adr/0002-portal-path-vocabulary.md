@@ -1,6 +1,6 @@
 # 0002 — Portal-path navigation parents are a constrained vocabulary
 
-- **Status:** Proposed
+- **Status:** Accepted (22 December 2026, with [#362](https://github.com/Galvnyz/CheckID/issues/362))
 - **Date:** 2026-05-06
 - **Deciders:** maintainers
 - **Tags:** schema, validation, data-quality
@@ -34,17 +34,26 @@ The first two segments of `remediation.portal.path` (the portal name and its top
 
 | Portal name (segment 1) | Valid top-level nodes (segment 2) |
 | --- | --- |
-| `Entra admin center` / `Microsoft Entra admin center` | `Entra ID`, `ID Protection`, `Identity Governance`, `Verified ID`, `Global Secure Access`, `Settings` |
-| `Azure portal` | `<service category>` (Azure portal navigation is open-vocabulary; segment 2 is not constrained for Azure) |
-| `Microsoft 365 admin center` | `<exact admin-center node>` (open-vocabulary; not constrained) |
-| `Exchange admin center` | (open-vocabulary; not constrained) |
-| `Microsoft Defender portal` / `Microsoft 365 Defender portal` | (open-vocabulary; not constrained) |
-| `Microsoft Purview portal` | (open-vocabulary; not constrained) |
-| `Power Platform admin center` | (open-vocabulary; not constrained) |
-| `Power BI Admin portal` | (open-vocabulary; not constrained) |
-| `Intune admin center` / `Microsoft Intune admin center` | (open-vocabulary; not constrained) |
+| `Microsoft Entra admin center` | `Entra ID`, `ID Protection`, `ID Governance`, `Verified ID`, `Global Secure Access`, `Settings` |
+| `Microsoft 365 admin center` | not constrained |
+| `Exchange admin center` | not constrained |
+| `SharePoint admin center` | not constrained |
+| `Teams admin center` | not constrained |
+| `Microsoft Defender portal` | not constrained |
+| `Microsoft Purview portal` | not constrained |
+| `Microsoft Intune admin center` | not constrained |
+| `Fabric admin portal` | not constrained |
+| `Power Platform admin center` | not constrained |
+| `Microsoft 365 Apps admin center` | not constrained |
+| `Copilot Service admin center` | not constrained |
+| `Azure Portal` | not constrained |
+| `GPMC` | not constrained (Group Policy tree) |
 
-The Entra admin center is the only portal with a hard allow-list because (a) its top-level taxonomy is small and stable, (b) Microsoft has reorganized it twice (most recently 2024–2025) leaving stale paths in any data set that wasn't migrated, and (c) the bulk of CheckID's stale paths (49 of 49) fall under it.
+Each portal has one name. Earlier variants (`Entra admin center`, `Intune admin center`, `Microsoft 365 Defender portal`, `Power BI Admin portal`) are no longer accepted.
+
+> **Amended 22 December 2026.** The proposal listed `Identity Governance`. The Microsoft Entra admin center now shows this node as `ID Governance`, so the list uses that name.
+
+The Entra admin center is the only portal with a hard allow-list because (a) its top-level taxonomy is small and stable, (b) Microsoft has reorganized it twice (most recently 2024–2025) leaving stale paths in any data set that wasn't migrated, and (c) the bulk of CheckID's stale paths fell under it.
 
 **Deny-list (Entra admin center top-level segments that are *known stale*):**
 
@@ -54,9 +63,9 @@ The Entra admin center is the only portal with a hard allow-list because (a) its
 
 **Enforcement:**
 
-- A new Pester test in `tests/registry-integrity.Tests.ps1` (or a new file `tests/portal-paths.Tests.ps1`) asserts every `remediation.portal.path` segments-1-and-2 against this vocabulary.
+- `tests/portal-paths.Tests.ps1` asserts every `remediation.portal.path` segments-1-and-2 against this vocabulary.
 - The assertion runs against `data/registry.json`. Validating source files separately is unnecessary because the registry is the build output and a stale source-file path that survives the build is the failure mode we want caught.
-- The test additionally asserts that when `steps[]` is present, its first one or two entries reference the same parent navigation as `path` (the "drift between path and steps" gap noted in the research §1.6).
+- The test additionally asserts that `steps[]` equals `path` split on ` > ` for every path that carries `pathAsOfVersion` (the "drift between path and steps" gap noted in the research §1.6).
 
 **Update process when Microsoft reorganizes the portal:**
 

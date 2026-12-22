@@ -231,7 +231,7 @@ What CI enforces about `registry.json`, what's tracked but not gated, and what c
 
 ## v3.0.0 Migration
 
-If you're a downstream consumer (M365-Assess, M365-Remediate, StrykerScan, or other registry reader), v3.0.0 is a breaking schema change. See [`docs/SCHEMA-MIGRATION-3.0.md`](docs/SCHEMA-MIGRATION-3.0.md) for what changed, before/after examples, the backward-compat cmdlet, and a migration checklist.
+If you're a downstream consumer (M365-Assess, M365-Remediate, StrykerScan, or other registry reader), v3.0.0 is a breaking schema change. See [`docs/SCHEMA-MIGRATION-3.0.md`](docs/SCHEMA-MIGRATION-3.0.md) for what changed, before/after examples, the backward-compat cmdlet, and a migration checklist. [`docs/SCHEMA-MIGRATION-3.x.md`](docs/SCHEMA-MIGRATION-3.x.md) lists the optional fields added since.
 
 ## Rebuilding the Registry
 
