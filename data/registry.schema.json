@@ -512,7 +512,7 @@
     "cisAuthoredProse": {
       "type": "object",
       "additionalProperties": false,
-      "description": "CIS-authored prose columns from the v6 spreadsheet — Description, Rationale Statement, Impact Statement, Remediation Procedure, Audit Procedure, Additional Information. Each field is optional so partial imports are valid (e.g., consumer chooses to import only Audit Procedure for verifier UX). All fields are CC BY-NC-SA 4.0 + CIS member-restricted; consumers are responsible for honoring those terms when their tooling consumes this data.",
+      "description": "CIS-authored prose columns from the benchmark spreadsheet — Description, Rationale Statement, Impact Statement, Remediation Procedure, Audit Procedure, Additional Information. Each field is optional so partial imports are valid (e.g., consumer chooses to import only Audit Procedure for verifier UX). All fields are CC BY-NC-SA 4.0 + CIS member-restricted; consumers are responsible for honoring those terms when their tooling consumes this data.",
       "properties": {
         "description": {
           "type": "string",

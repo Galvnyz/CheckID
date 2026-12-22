@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Consumer-side importer for CIS M365 v6 authored prose (#347 phase 2 / Path A).
+"""Consumer-side importer for CIS-authored benchmark prose (#347 phase 2, #421).
 
-Reads YOUR LICENSED COPY of CIS_Microsoft_365_Foundations_Benchmark_v6.0.1.xlsx
-and writes data/cis-m365-v6-authored.local.json — a gitignored artifact that
-stays on your machine.
+Reads YOUR LICENSED COPY of a CIS Benchmark spreadsheet and writes
+data/<framework-key>-authored.local.json, a gitignored artifact that stays on
+your machine. Any CIS benchmark export with the usual "Combined Profiles" sheet
+works; the framework key comes from the file name.
 
 The CIS SecureSuite membership agreement permits members to use CIS Benchmark
 content for internal use within the member organization. It does NOT permit
@@ -14,8 +15,9 @@ in the schema) accepts the data when each consumer populates it locally.
 Output file shape:
 
     {
-      "schemaVersion": "1.0.0",
-      "source": "CIS_Microsoft_365_Foundations_Benchmark_v6.0.1.xlsx",
+      "schemaVersion": "1.1.0",
+      "framework": "cis-m365-v7",
+      "source": "CIS_Microsoft_365_Foundations_Benchmark_v7.0.0.xlsx",
       "license": "CC BY-NC-SA 4.0 + CIS SecureSuite member agreement (internal use only)",
       "_warning": "Do NOT commit. Do NOT redistribute publicly. See LICENSES/CIS-CONSUMER-SIDE.md.",
       "controls": {
@@ -31,19 +33,22 @@ Output file shape:
       }
     }
 
-scripts/Build-Registry.py merges this file into each check's
-frameworks.cis-m365-v6.cisAuthored block when present; gracefully no-ops when
-absent (the public CheckID flow).
+scripts/Build-Registry.py merges each artifact it finds into the
+frameworks.<framework-key>.cisAuthored block of the checks mapped to that
+framework, and no-ops when none is present (the public CheckID flow).
 
 Usage:
-    python tools/import-cis-prose.py
+    python tools/import-cis-prose.py                            # every benchmark found in --cis-dir
     python tools/import-cis-prose.py --cis-dir path/to/SecFrame/CIS
-    python tools/import-cis-prose.py --include description,rationale  # subset
+    python tools/import-cis-prose.py --benchmark cis-m365-v7    # one benchmark
+    python tools/import-cis-prose.py --file path/to/CIS_Microsoft_Edge_Benchmark_v5.0.1.xlsx
+    python tools/import-cis-prose.py --include description,rationale  # subset of fields
+    python tools/import-cis-prose.py --list                     # show what --cis-dir holds
 
 Exit codes:
     0  success
     1  XLSX file not found
-    2  XLSX missing expected columns
+    2  XLSX missing expected columns, or unusable arguments
 """
 import argparse
 import json
@@ -60,12 +65,30 @@ except ImportError:
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CIS_DIR = REPO_ROOT.parent / "SecFrame" / "CIS"
-XLSX_NAME = "CIS_Microsoft_365_Foundations_Benchmark_v6.0.1.xlsx"
-OUTPUT_PATH = REPO_ROOT / "data" / "cis-m365-v6-authored.local.json"
+OUTPUT_DIR = REPO_ROOT / "data"
+OUTPUT_SUFFIX = "-authored.local.json"
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
+SHEET_NAME = "Combined Profiles"
 
-# Map CIS spreadsheet column names → cisAuthored field names (matches
+# Benchmark name as it appears in the CIS file name -> framework key stem.
+# The major version is appended, so "Microsoft_365_Foundations" v7.0.0 becomes
+# cis-m365-v7. A benchmark that is not listed gets a key built from its name.
+BENCHMARK_STEMS = {
+    "Microsoft_365_Foundations": "cis-m365",
+    "Microsoft_Dynamics_365_Power_Platform": "cis-power-platform",
+    "Microsoft_Intune_for_Windows_11": "cis-intune-win11",
+    "Microsoft_Intune_for_Microsoft_Defender_Antivirus": "cis-intune-defender-av",
+    "Microsoft_Edge": "cis-edge",
+    "Microsoft_Office_Enterprise": "cis-office-enterprise",
+    "Microsoft_Windows_Server_2025": "cis-windows-server-2025",
+}
+
+# CIS_<name>[_Benchmark]_v<major>.<minor>.<patch>.xlsx. The "-Certification" and
+# "_Certification" variants hold an audit worksheet rather than the benchmark.
+FILE_NAME = re.compile(r"^CIS_(?P<name>.+?)(?:_Benchmark)?_v(?P<version>\d+(?:\.\d+)+)\.xlsx$", re.IGNORECASE)
+
+# Map CIS spreadsheet column names to cisAuthored field names (matches
 # data/registry.schema.json $defs.cisAuthoredProse).
 COLUMN_MAP = OrderedDict([
     ("Description",           "description"),
@@ -75,6 +98,37 @@ COLUMN_MAP = OrderedDict([
     ("Audit Procedure",       "audit"),
     ("Additional Information", "additionalInfo"),
 ])
+
+
+def detect_benchmark(file_name: str) -> tuple[str, tuple[int, ...]] | None:
+    """(framework key, version) for a CIS benchmark file name, or None."""
+    match = FILE_NAME.match(file_name)
+    if not match:
+        return None
+    version = tuple(int(part) for part in match.group("version").split("."))
+    name = match.group("name")
+    stem = BENCHMARK_STEMS.get(name)
+    if stem is None:
+        slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^Microsoft_", "", name).lower()).strip("-")
+        stem = f"cis-{slug}"
+    return f"{stem}-v{version[0]}", version
+
+
+def find_benchmarks(cis_dir: Path) -> dict[str, Path]:
+    """{framework key: newest matching XLSX} for a directory of CIS exports."""
+    newest: dict[str, tuple[tuple[int, ...], Path]] = {}
+    for path in sorted(cis_dir.glob("*.xlsx")):
+        detected = detect_benchmark(path.name)
+        if detected is None:
+            continue
+        key, version = detected
+        if key not in newest or version > newest[key][0]:
+            newest[key] = (version, path)
+    return {key: path for key, (_, path) in sorted(newest.items())}
+
+
+def output_path(framework_key: str) -> Path:
+    return OUTPUT_DIR / f"{framework_key}{OUTPUT_SUFFIX}"
 
 
 def _opt_col(headers: tuple, name: str) -> int | None:
@@ -96,13 +150,15 @@ def import_prose(xlsx_path: Path, include_fields: set[str] | None) -> dict:
     Returns {rec_id: {field: prose_text, ...}, ...}, omitting empty fields.
     """
     wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
-    ws = wb["Combined Profiles"]
-    rows = list(ws.iter_rows(values_only=True))
-    headers = rows[0]
+    if SHEET_NAME not in wb.sheetnames:
+        print(f"ERROR: {xlsx_path.name} has no '{SHEET_NAME}' sheet")
+        sys.exit(2)
+    rows = list(wb[SHEET_NAME].iter_rows(values_only=True))
+    headers = rows[0] if rows else ()
 
     rec_col = _opt_col(headers, "Recommendation #")
     if rec_col is None:
-        print("ERROR: 'Recommendation #' column not found in 'Combined Profiles' sheet")
+        print(f"ERROR: 'Recommendation #' column not found in '{SHEET_NAME}' sheet of {xlsx_path.name}")
         sys.exit(2)
 
     # Resolve each requested column; skip silently if a column is missing
@@ -122,7 +178,7 @@ def import_prose(xlsx_path: Path, include_fields: set[str] | None) -> dict:
         print(f"  NOTE: skipped columns not present in this XLSX: {', '.join(missing)}")
 
     if not field_cols:
-        print("ERROR: no requested prose columns found in XLSX")
+        print(f"ERROR: no requested prose columns found in {xlsx_path.name}")
         sys.exit(2)
 
     controls: dict[str, dict] = {}
@@ -150,10 +206,11 @@ def import_prose(xlsx_path: Path, include_fields: set[str] | None) -> dict:
     return controls
 
 
-def write_output(controls: dict, out_path: Path) -> None:
+def write_output(framework_key: str, source_name: str, controls: dict, out_path: Path) -> None:
     payload = OrderedDict([
         ("schemaVersion", SCHEMA_VERSION),
-        ("source", XLSX_NAME),
+        ("framework", framework_key),
+        ("source", source_name),
         ("license", "CC BY-NC-SA 4.0 + CIS SecureSuite member agreement (internal use only)"),
         ("_warning",
          "Do NOT commit. Do NOT redistribute publicly. CIS member terms permit "
@@ -172,9 +229,43 @@ def write_output(controls: dict, out_path: Path) -> None:
     for entry in controls.values():
         for field in entry:
             field_counts[field] = field_counts.get(field, 0) + 1
-    print(f"  Written: {out_path.relative_to(REPO_ROOT)}")
+    print(f"  Written: data/{out_path.name}")
     print(f"  {len(controls)} recommendations imported.")
     print(f"  Field population: {field_counts}")
+
+
+def select_sources(args: argparse.Namespace) -> dict[str, Path]:
+    """{framework key: XLSX} to import, from --file, --benchmark or --cis-dir."""
+    if args.file is not None:
+        if not args.file.exists():
+            print(f"ERROR: file not found: {args.file}")
+            sys.exit(1)
+        key = args.benchmark
+        if key is None:
+            detected = detect_benchmark(args.file.name)
+            if detected is None:
+                print(f"ERROR: can't tell the benchmark from the name '{args.file.name}'.")
+                print("       Name the framework key with --benchmark, e.g. --benchmark cis-edge-v5.")
+                sys.exit(2)
+            key = detected[0]
+        return {key: args.file}
+
+    if not args.cis_dir.is_dir():
+        print(f"ERROR: directory not found: {args.cis_dir}")
+        print("       Point --cis-dir at the folder with your CIS spreadsheets, or name one with --file.")
+        sys.exit(1)
+    found = find_benchmarks(args.cis_dir)
+    if args.benchmark is not None:
+        if args.benchmark not in found:
+            print(f"ERROR: no spreadsheet for '{args.benchmark}' in {args.cis_dir}")
+            print(f"       Found: {', '.join(found) or 'none'}")
+            sys.exit(1)
+        return {args.benchmark: found[args.benchmark]}
+    if not found:
+        print(f"ERROR: no CIS benchmark spreadsheets in {args.cis_dir}")
+        print("       Expected names like CIS_Microsoft_365_Foundations_Benchmark_v7.0.0.xlsx.")
+        sys.exit(1)
+    return found
 
 
 def main() -> None:
@@ -186,7 +277,24 @@ def main() -> None:
         "--cis-dir",
         type=Path,
         default=DEFAULT_CIS_DIR,
-        help="Directory containing the CIS XLSX (default: %(default)s)",
+        help="Directory containing the CIS spreadsheets (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--benchmark",
+        type=str,
+        default=None,
+        help="Framework key to import, e.g. cis-m365-v7. Default: every benchmark found in --cis-dir.",
+    )
+    parser.add_argument(
+        "--file",
+        type=Path,
+        default=None,
+        help="Import this spreadsheet; the framework key comes from its name unless --benchmark is given.",
+    )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="List the benchmarks found in --cis-dir and exit.",
     )
     parser.add_argument(
         "--include",
@@ -198,12 +306,9 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    xlsx_path = args.cis_dir / XLSX_NAME
-    if not xlsx_path.exists():
-        print(f"ERROR: file not found: {xlsx_path}")
-        print(f"       Expected the CIS M365 Foundations v6 XLSX at this path.")
-        print(f"       Override with --cis-dir if your copy is elsewhere.")
-        sys.exit(1)
+    if args.benchmark is not None and not re.match(r"^cis-[a-z0-9-]*[a-z0-9]$", args.benchmark):
+        print(f"ERROR: --benchmark must be a framework key such as cis-m365-v7, not '{args.benchmark}'")
+        sys.exit(2)
 
     include_fields: set[str] | None = None
     if args.include is not None:
@@ -215,21 +320,27 @@ def main() -> None:
             print(f"       Valid: {', '.join(sorted(valid))}")
             sys.exit(2)
 
-    print(f"Reading: {xlsx_path.name}")
-    print()
+    sources = select_sources(args)
+    if args.list:
+        for key, path in sources.items():
+            print(f"{key:28s} {path.name}")
+        return
+
     print("=" * 72)
     print("  LICENSING NOTICE")
     print("=" * 72)
-    print("  This script extracts CIS-authored prose from your licensed copy")
-    print("  of the CIS M365 v6 Benchmark. The output file is gitignored and")
-    print("  must NOT be committed or redistributed publicly. CIS SecureSuite")
-    print("  member terms permit internal use only.")
-    print("  See LICENSES/CIS-CONSUMER-SIDE.md.")
+    print("  This script extracts CIS-authored prose from your licensed copy of")
+    print("  a CIS Benchmark. The output files are gitignored and must NOT be")
+    print("  committed or redistributed publicly. CIS SecureSuite member terms")
+    print("  permit internal use only. See LICENSES/CIS-CONSUMER-SIDE.md.")
     print("=" * 72)
-    print()
 
-    controls = import_prose(xlsx_path, include_fields)
-    write_output(controls, OUTPUT_PATH)
+    for key, xlsx_path in sources.items():
+        print()
+        print(f"{key}: reading {xlsx_path.name}")
+        controls = import_prose(xlsx_path, include_fields)
+        write_output(key, xlsx_path.name, controls, output_path(key))
+
     print()
     print("Done. The output is gitignored. Re-run scripts/Build-Registry.py to")
     print("merge into your local registry build.")
