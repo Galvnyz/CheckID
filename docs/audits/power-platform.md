@@ -237,6 +237,8 @@ The `POWERPLATFORM-*` namespace doesn't exist. Spike #336's primary scope (tenan
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Power Platform and Fabric admin APIs](../consumer-guide/05-power-platform-admin.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary surface: Power Platform admin PowerShell
 
 Power Platform admin APIs are **not** Microsoft Graph. They live in a separate REST surface accessed via PowerShell:
@@ -269,6 +271,7 @@ Connect-PowerBIServiceAccount
 | `Get-PowerBIWorkspace -Scope Organization` | Workspace inventory + sharing |
 | `Get-PowerBIDashboard -Scope Organization` | Dashboard inventory |
 | Power BI admin REST API: `/admin/groups`, `/admin/dlpPolicies` | Some governance endpoints (limited) |
+| Fabric admin API: `GET https://api.fabric.microsoft.com/v1/admin/tenantsettings` | Every Power BI and Fabric tenant setting |
 
 ### Reference data lookup
 

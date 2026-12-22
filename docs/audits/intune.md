@@ -329,6 +329,8 @@ The most under-covered area in the existing CheckID Intune namespace. Six gaps i
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary: Microsoft Graph (`/deviceManagement` + `/deviceAppManagement`)
 
 | Endpoint | Used for |

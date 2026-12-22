@@ -343,6 +343,8 @@ A tenant may have all four enabled simultaneously, or just some. Each has its ow
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md). The guide also has notes on the [Microsoft Teams PowerShell module](../CONSUMER-GUIDE.md#teams-and-sharepoint-modules), which this audit needs too.
+
 ### Primary: Microsoft Teams PowerShell
 
 | Cmdlet | Used for |

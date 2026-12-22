@@ -327,6 +327,8 @@ The `EXO-* / DEFENDER-*` overlap is a recurring theme — see "Spawned issues" f
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Exchange Online PowerShell](../consumer-guide/02-exchange-online-powershell.md) and [Security & Compliance PowerShell](../consumer-guide/03-security-compliance-powershell.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary surface: Exchange Online + Security & Compliance PowerShell
 
 This audit's detection contract is **almost entirely Exchange Online PowerShell** (and S&C PowerShell for some preset cmdlets). Microsoft Graph does not currently expose MDO policies in their full form. Consumers reading the registry need to know they're dispatching to PowerShell, not Graph.

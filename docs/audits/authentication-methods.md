@@ -246,6 +246,8 @@ This audit sits one layer below the MFA enforcement audit (#329). #329 covered "
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary endpoint
 
 ```

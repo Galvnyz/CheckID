@@ -210,6 +210,8 @@ These are **essentially duplicates of `ENTRA-GUEST-001/002/-003`** in the AZ nam
 
 ## Detection method appendix
 
+How to sign in, follow pages, stay within limits and read errors: [Microsoft Graph](../consumer-guide/01-microsoft-graph.md) in the [consumer guide](../CONSUMER-GUIDE.md).
+
 ### Primary endpoints
 
 ```
