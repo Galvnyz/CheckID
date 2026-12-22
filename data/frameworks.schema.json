@@ -54,6 +54,11 @@
       "minimum": 1,
       "description": "Total count of controls/practices/techniques in the framework."
     },
+    "baselineCatalog": {
+      "type": "string",
+      "pattern": "^data/baselines/[a-z0-9-]+\\.json$",
+      "description": "Rule catalog with one entry per control, for device configuration benchmarks that are scored from Intune policies. No registry check maps to such a framework, so a consumer scores it from the catalog or skips it."
+    },
     "registryKey": {
       "type": "string",
       "minLength": 1,

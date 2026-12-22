@@ -12599,6 +12599,219 @@
       ]
     },
     {
+      "checkId": "INTUNE-BASELINE-001",
+      "name": "Ensure Intune policies meet the CIS Windows 11 Level 1 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-02",
+      "scfAdditional": [
+        "END-02"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Windows defaults favor compatibility, so devices without a hardening baseline keep legacy protocols, weak audit settings and broad user rights.",
+      "baseline": {
+        "frameworkId": "cis-intune-win11-v5",
+        "profile": "L1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Create or update Settings Catalog policies for the recommendations listed as failing, assign them to a pilot group first, then widen the assignment. Settings that Group Policy already delivers show as not configured in Intune."
+      },
+      "rationale": "A baseline is only useful when every setting in it is deployed and assigned. Scoring each recommendation shows which ones no policy covers and which ones a policy sets to a weaker value.",
+      "impact": "An attacker on one workstation can use default Windows behavior, such as legacy name resolution or weak SMB settings, to steal credentials and move to other devices.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ],
+      "effortOverride": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "rationale": "Hundreds of settings that change Windows behavior for users: pilot, fix exceptions, then assign broadly."
+      }
+    },
+    {
+      "checkId": "INTUNE-BASELINE-002",
+      "name": "Ensure Intune policies meet the CIS Windows 11 Level 2 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-02.5",
+      "scfAdditional": [
+        "CFG-02",
+        "END-02"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Level 2 settings reduce attack surface further but can limit features, so they matter most on devices that handle sensitive data.",
+      "baseline": {
+        "frameworkId": "cis-intune-win11-v5",
+        "profile": "L2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Decide which device groups need Level 2, then add its settings in separate Settings Catalog policies so that they can be assigned independently of Level 1."
+      },
+      "rationale": "Level 2 adds defense in depth for high-risk users and devices. It is an addition to Level 1, not a replacement for it.",
+      "impact": "Optional Windows features and services stay available on devices where nobody needs them, which leaves more to attack.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ],
+      "effortOverride": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "rationale": "Level 2 settings turn features off, so they need a pilot and a decision about which device groups get them."
+      }
+    },
+    {
+      "checkId": "INTUNE-BASELINE-003",
+      "name": "Ensure Intune policies meet the CIS Windows 11 BitLocker baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CRY-05",
+      "scfAdditional": [
+        "CFG-02",
+        "END-02"
+      ],
+      "impactSeverity": "High",
+      "impactRationale": "Without enforced drive encryption and recovery key escrow, anyone who holds a lost or stolen device can read its data.",
+      "baseline": {
+        "frameworkId": "cis-intune-win11-v5",
+        "profile": "BL"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Set the failing BitLocker settings in an endpoint security disk encryption policy or a Settings Catalog policy, and confirm that recovery keys reach Microsoft Entra ID before you require them."
+      },
+      "rationale": "Turning BitLocker on is not enough: the encryption strength, startup protection, recovery key backup and removable drive rules decide whether the data is protected and recoverable.",
+      "impact": "Data on a lost device can be read offline, or an encrypted device cannot be recovered because its key was never backed up.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ]
+    },
+    {
+      "checkId": "INTUNE-BASELINE-004",
+      "name": "Ensure Intune policies meet the CIS Defender Antivirus Level 1 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "END-04",
+      "scfAdditional": [
+        "CFG-02",
+        "END-02"
+      ],
+      "impactSeverity": "High",
+      "impactRationale": "Antivirus and attack surface reduction settings decide whether common malware techniques are blocked or only possible to investigate afterward.",
+      "baseline": {
+        "frameworkId": "cis-intune-defender-av-v1",
+        "profile": "L1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Configure the failing settings in endpoint security antivirus and attack surface reduction policies. Start attack surface reduction rules in audit mode where a business application might be affected."
+      },
+      "rationale": "Defender Antivirus is on by default, but cloud protection level, attack surface reduction rules, network protection and scan settings need explicit configuration.",
+      "impact": "Malware can run through paths that Defender is able to block, such as Office child processes or credential theft from LSASS.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ]
+    },
+    {
+      "checkId": "INTUNE-BASELINE-005",
+      "name": "Ensure Intune policies meet the CIS Defender Antivirus Level 2 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "END-04",
+      "scfAdditional": [
+        "CFG-02",
+        "CFG-02.5"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Level 2 antivirus settings add protection that can affect some applications, so they fit devices with higher risk.",
+      "baseline": {
+        "frameworkId": "cis-intune-defender-av-v1",
+        "profile": "L2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Test the failing settings on a pilot group, then assign them to the device groups that need Level 2."
+      },
+      "rationale": "These settings go beyond the general baseline and are meant for environments where security outweighs compatibility.",
+      "impact": "Devices with higher risk run with the same antivirus configuration as every other device.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ],
+      "effortOverride": {
+        "complexity": 3,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "rationale": "These settings can affect some applications, so they need a pilot before they reach the devices with higher risk."
+      }
+    },
+    {
       "checkId": "ENTRA-DISABLED-001",
       "name": "Disabled Member Account Count",
       "category": "DIRECTORY",

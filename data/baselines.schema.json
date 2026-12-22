@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Galvnyz/CheckID/data/baselines.schema.json",
+  "title": "Baseline Rule Catalog",
+  "description": "Schema for data/baselines/*.json. Each file lists one rule per recommendation of a device configuration benchmark, so a consumer can score Intune policies against it. Rules are CheckID-authored facts; benchmark prose never belongs here (LICENSES/CIS-CONSUMER-SIDE.md). docs/BASELINE-CATALOGS.md explains how to evaluate a rule.",
+  "type": "object",
+  "required": ["schemaVersion", "frameworkId", "label", "version", "platform", "licensingNote", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "frameworkId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+      "description": "Key of the framework file in data/frameworks/. Must match the filename stem."
+    },
+    "label": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1, "description": "Benchmark version." },
+    "platform": {
+      "type": "string",
+      "enum": ["windows10"],
+      "description": "Graph deviceManagementConfigurationPlatforms value the policies must target."
+    },
+    "licensingNote": { "type": "string", "minLength": 1 },
+    "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "required": ["controlId", "title", "section", "profile", "evaluation"],
+      "additionalProperties": false,
+      "properties": {
+        "controlId": { "type": "string", "pattern": "^\\d+(\\.\\d+)+$", "description": "Recommendation number." },
+        "title": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "section": { "type": "string", "minLength": 1, "description": "Title of the nearest benchmark section." },
+        "profile": { "type": "string", "enum": ["L1", "L2", "BL"] },
+        "evaluation": {
+          "type": "string",
+          "enum": ["settingsCatalog", "compliancePolicy", "manual"],
+          "description": "Where the evidence is: a Settings Catalog policy, a Windows compliance policy, or nothing Intune can report."
+        },
+        "settingDefinitionId": { "$ref": "#/$defs/settingId" },
+        "alternateSettingDefinitionIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/settingId" },
+          "description": "Other settings that satisfy the same recommendation. The first one a policy configures counts."
+        },
+        "compliancePolicyProperty": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Property of the Graph windows10CompliancePolicy resource."
+        },
+        "valueType": { "type": "string", "enum": ["choice", "integer", "string", "collection", "group", "boolean"] },
+        "test": { "$ref": "#/$defs/test" },
+        "manualReason": { "type": "string", "minLength": 1, "description": "Why Intune policy data cannot answer this one." },
+        "safeguards": { "type": "array", "items": { "type": "string", "pattern": "^\\d+\\.\\d+$" }, "description": "CIS Controls v8 safeguards." },
+        "nist800_53": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}-\\d+(\\(\\d+\\))?$" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "evaluation": { "const": "settingsCatalog" } } },
+          "then": { "required": ["settingDefinitionId", "valueType", "test"] }
+        },
+        {
+          "if": { "properties": { "evaluation": { "const": "compliancePolicy" } } },
+          "then": { "required": ["compliancePolicyProperty", "valueType", "test"] }
+        },
+        {
+          "if": { "properties": { "evaluation": { "const": "manual" } } },
+          "then": {
+            "required": ["manualReason"],
+            "not": { "anyOf": [{ "required": ["settingDefinitionId"] }, { "required": ["test"] }] }
+          }
+        }
+      ]
+    },
+    "settingId": {
+      "type": "string",
+      "pattern": "^(device|user)_vendor_msft_[^\\s]+$|^vendor_msft_[^\\s]+$",
+      "description": "Graph settingDefinitionId in the Intune Settings Catalog."
+    },
+    "scalar": { "type": ["string", "integer", "boolean"] },
+    "aliasList": {
+      "type": "array",
+      "items": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+      "description": "One entry per expected item; each entry lists the accepted spellings of that item."
+    },
+    "test": {
+      "description": "What a configured value has to satisfy. See docs/BASELINE-CATALOGS.md.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["op", "values"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "enum": ["in", "notIn"] },
+            "values": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "value"],
+          "additionalProperties": false,
+          "properties": { "op": { "const": "equals" }, "value": { "$ref": "#/$defs/scalar" } }
+        },
+        {
+          "type": "object",
+          "required": ["op"],
+          "additionalProperties": false,
+          "minProperties": 2,
+          "properties": { "op": { "const": "range" }, "min": { "type": "integer" }, "max": { "type": "integer" } }
+        },
+        {
+          "type": "object",
+          "required": ["op"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "notEmpty" },
+            "except": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "items"],
+          "additionalProperties": false,
+          "properties": { "op": { "enum": ["setEquals", "includes"] }, "items": { "$ref": "#/$defs/aliasList" } }
+        },
+        {
+          "type": "object",
+          "required": ["op", "keySettingDefinitionId", "valueSettingDefinitionId", "keys", "include"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "keyedIncludes" },
+            "keySettingDefinitionId": { "$ref": "#/$defs/settingId" },
+            "valueSettingDefinitionId": { "$ref": "#/$defs/settingId" },
+            "keys": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "include": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -192,6 +192,22 @@ jobs:
           print(f"{count} framework metadata files validate against schema")
           PY
 
+      - name: Validate baseline catalogs against JSON Schema
+        run: |
+          python <<'PY'
+          import json, sys, jsonschema
+          from pathlib import Path
+          validator = jsonschema.Draft202012Validator(json.loads(Path("data/baselines.schema.json").read_text(encoding="utf-8")))
+          errors = 0
+          for fp in sorted(Path("data/baselines").glob("*.json")):
+              catalog = json.loads(fp.read_text(encoding="utf-8"))
+              for e in validator.iter_errors(catalog):
+                  errors += 1
+                  print(f"::error::{fp.name}: {e.message[:300]} at {list(e.absolute_path)}")
+              print(f"{fp.name}: {len(catalog['rules'])} rules")
+          sys.exit(1 if errors else 0)
+          PY
+
   data-quality:
     name: Data Quality
     runs-on: ubuntu-latest
@@ -291,6 +307,8 @@ jobs:
           python -m py_compile scripts/Validate-NoDuplicateKeys.py
           python -m py_compile scripts/Validate-NoCisProse.py
           python -m py_compile scripts/cis_derived_description.py
+          python -m py_compile scripts/Build-CisBenchmarkCrosswalk.py
+          python -m py_compile scripts/Build-CisIntuneCatalog.py
           python -m py_compile tools/import-cis-prose.py
           echo "All Python scripts compile clean"
 
