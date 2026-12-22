@@ -333,6 +333,7 @@
       "category": "SECURESCORE",
       "collector": "Defender",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "DEFENDER-SECUREMON-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -3381,6 +3382,7 @@
       "category": "ACCOUNT_MANAGEMENT",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GUEST-003",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -3726,6 +3728,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-MFA-ALL-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -3903,6 +3906,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-MFA-ALL-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -3992,6 +3996,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-SIGNINRISK-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -4428,6 +4433,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-SECDEFAULT-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -4515,6 +4521,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-NAMEDLOC-003",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -4601,6 +4608,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-GEOBLOCK-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -4690,6 +4698,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-DEVICECODE-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -4780,6 +4789,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-TOKENPROT-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -6556,6 +6566,7 @@
       "category": "MFA",
       "collector": "Entra",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-MFA-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -6994,6 +7005,7 @@
       "category": "CREDENTIAL_MANAGEMENT",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-ENTAPP-013",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -8847,6 +8859,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-SSPR-004",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -8941,6 +8954,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-PASSWORD-002",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -9035,6 +9049,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-SSPR-005",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -9128,6 +9143,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-SSPR-006",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -10591,6 +10607,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-PASSWORD-003",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -10685,6 +10702,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-PASSWORD-006",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -18127,6 +18145,7 @@
       "category": "ADMIN",
       "collector": "Entra",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-BREAKGLASS-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -18550,8 +18569,8 @@
           "controlId": "3.1.2"
         },
         "nist-800-53": {
-          "controlId": "AC-6(2);AC-6(5);AC-02;AC-02(02);CP-01;CP-02;CP-10;IR-04(03);PM-08",
-          "title": "Non-privileged Access for Nonsecurity Functions; Privileged Accounts; System Recovery and Reconstitution",
+          "controlId": "AC-2;AC-02;AC-02(02);CP-01;CP-02;CP-10;IR-04(03);PM-08",
+          "title": "Account Management; System Recovery and Reconstitution",
           "profiles": [
             "Low",
             "Moderate",
@@ -18574,31 +18593,22 @@
           "controlId": "5.15;5.16;5.18;5.29;5.3"
         },
         "cis-m365-v6": {
-          "controlId": "1.1.4",
-          "title": "Ensure administrative accounts use licenses with a reduced application footprint",
+          "controlId": "1.1.2",
+          "title": "Ensure two emergency access accounts have been defined",
           "profiles": [
             "E3-L1",
             "E5-L1"
           ],
           "sectionNumber": 1,
-          "assessmentStatus": "Automated",
-          "defaultValue": "N/A",
+          "assessmentStatus": "Manual",
+          "defaultValue": "Not defined.",
           "cisSafeguardsByVersion": {
             "v8": {
               "ig1": [
-                "5.4"
+                "5.1"
               ],
               "applicableIGs": [
                 "IG1",
-                "IG2",
-                "IG3"
-              ]
-            },
-            "v7": {
-              "ig1": [
-                "4.1"
-              ],
-              "applicableIGs": [
                 "IG2",
                 "IG3"
               ]
@@ -18606,74 +18616,48 @@
           },
           "references": [
             {
-              "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/protect-your-global-administrator-accounts?view=o365-worldwide"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning#stage-1-critical-items-to-do-right-now"
             },
             {
-              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whatis#what-are-the-microsoft-entra-id-licenses"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
             },
             {
-              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management"
             },
             {
-              "url": "https://learn.microsoft.com/en-us/microsoft-365/business-premium/m365bp-protect-admin-accounts?view=o365-worldwide"
-            },
-            {
-              "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings?view=o365-worldwide#licenses"
-            },
-            {
-              "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan#principle-of-least-privilege"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication#accounts"
             }
           ]
         },
         "cis-m365-v7": {
-          "controlId": "1.1.4",
-          "title": "Ensure administrative accounts use licenses with a reduced application footprint",
+          "controlId": "1.1.2",
+          "title": "Ensure two emergency access accounts have been defined",
           "profiles": [
             "E3-L1",
             "E5-L1"
           ],
           "sectionNumber": 1,
-          "assessmentStatus": "Automated",
-          "defaultValue": "N/A",
+          "assessmentStatus": "Manual",
+          "defaultValue": "Not defined.",
           "cisSafeguardsByVersion": {
             "v8": {
               "ig1": [
-                "5.4"
-              ],
-              "applicableIGs": [
-                "IG1",
-                "IG2",
-                "IG3"
-              ]
-            },
-            "v7": {
-              "ig1": [
-                "4.1"
-              ],
-              "applicableIGs": [
-                "IG2",
-                "IG3"
+                "0.0"
               ]
             }
           },
           "references": [
             {
-              "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/protect-your-global-administrator-accounts?view=o365-worldwide"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-planning#stage-1-critical-items-to-do-right-now"
             },
             {
-              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whatis#what-are-the-microsoft-entra-id-licenses"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
             },
             {
-              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management"
             },
             {
-              "url": "https://learn.microsoft.com/en-us/microsoft-365/business-premium/m365bp-protect-admin-accounts?view=o365-worldwide"
-            },
-            {
-              "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/subscriptions-licenses-accounts-and-tenants-for-microsoft-cloud-offerings?view=o365-worldwide#licenses"
-            },
-            {
-              "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan#principle-of-least-privilege"
+              "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication#accounts"
             }
           ]
         }
@@ -22336,6 +22320,7 @@
       "category": "TENANT",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-GUEST-001",
       "licensing": {
         "minimum": "E5"
       },
@@ -26620,6 +26605,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-TENANT-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -26723,6 +26709,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-SSPR-007",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -26826,6 +26813,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-CONSENT-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -26930,6 +26918,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-CONSENT-003",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27034,6 +27023,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-APPREG-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27137,6 +27127,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GUEST-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27240,6 +27231,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-ADMIN-002",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27343,6 +27335,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GROUP-007",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27446,6 +27439,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GROUP-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27549,6 +27543,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GROUP-008",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27652,6 +27647,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GROUP-009",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27854,6 +27850,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-ADMIN-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -27957,6 +27954,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-PIM-002",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -28164,6 +28162,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-PIM-003",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -43408,6 +43407,7 @@
       "category": "API",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-AUTH-002",
       "licensing": {
         "minimum": "E3"
       },
@@ -44172,6 +44172,7 @@
       "category": "PROFILE",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-AUTH-003",
       "licensing": {
         "minimum": "E3"
       },
@@ -52328,6 +52329,7 @@
       "category": "ENROLLMENT",
       "collector": "Intune",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "INTUNE-ENROLL-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -79182,6 +79184,7 @@
       "category": "SECURITY",
       "collector": "Intune",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "INTUNE-COMPLIANCE-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -81696,6 +81699,7 @@
       "category": "CA",
       "collector": "Entra",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-LEGACYAUTH-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -87927,6 +87931,7 @@
       "category": "GUEST",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-GUEST-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -88535,6 +88540,7 @@
       "category": "INVITE",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-GUEST-002",
       "licensing": {
         "minimum": "E3"
       },
@@ -88836,6 +88842,7 @@
       "category": "CONTENT",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-GUEST-003",
       "licensing": {
         "minimum": "E3"
       },
@@ -89786,6 +89793,7 @@
       "category": "PUBLISH",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-SHARING-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -90090,6 +90098,7 @@
       "category": "SCRIPT",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-SHARING-002",
       "licensing": {
         "minimum": "E3"
       },
@@ -91070,6 +91079,7 @@
       "category": "SHARING",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-SHARING-004",
       "licensing": {
         "minimum": "E3"
       },
@@ -91373,6 +91383,7 @@
       "category": "AUTH",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-AUTH-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -108839,6 +108850,7 @@
       "category": "AUDIT",
       "collector": "Compliance",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "COMPLIANCE-AUDIT-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -110359,6 +110371,10 @@
       },
       "scf": {
         "primaryControlId": "MON-06",
+        "additionalControlIds": [
+          "MON-02",
+          "MON-03"
+        ],
         "domain": "Continuous Monitoring",
         "controlName": "Does the organization provide an event log report generation capability to aid in detecting and assessing anomalous activities?",
         "controlDescription": "Does the organization provide an event log report generation capability to aid in detecting and assessing anomalous activities?",
@@ -110466,21 +110482,46 @@
           "MT-24",
           "MT-25",
           "MT-27",
+          "MT-3",
+          "MT-4",
+          "MT-5",
+          "MT-6",
           "MT-7",
           "MT-8",
           "MT-9",
-          "NT-7"
+          "NT-10",
+          "NT-11",
+          "NT-12",
+          "NT-13",
+          "NT-14",
+          "NT-2",
+          "NT-3",
+          "NT-4",
+          "NT-5",
+          "NT-6",
+          "NT-7",
+          "NT-8",
+          "NT-9"
         ]
       },
       "frameworks": {
+        "cis-controls-v8": {
+          "controlId": "13.1;3.14;8.1;8.12;8.2;8.3;8.4;8.5;8.6;8.7;8.8;8.9"
+        },
         "cmmc": {
-          "controlId": "AU.L2-3.3.6",
+          "controlId": "AU.L2-3.3.1;AU.L2-3.3.2;AU.L2-3.3.3;AU.L2-3.3.5;AU.L2-3.3.6;AU.L2-3.3.8;AU.L2-3.3.9",
           "profiles": [
             "L2"
           ]
         },
+        "essential-eight": {
+          "controlId": "ML2-P3;ML2-P5;ML3-P3;ML3-P5"
+        },
         "fedramp": {
-          "controlId": "AU-07;AU-07(01);AU-12"
+          "controlId": "AU-02;AU-03;AU-06;AU-07;AU-07(01);AU-12;IR-04(04);SI-04"
+        },
+        "hipaa": {
+          "controlId": "164.312(b)"
         },
         "iso-27001": {
           "controlId": "6.8;8.15"
@@ -110489,19 +110530,28 @@
           "controlId": "12.4.1"
         },
         "nist-800-171": {
-          "controlId": "3.3.6"
+          "controlId": "3.3.1;3.3.2;3.3.3;3.3.5;3.3.6;3.3.8;3.3.9"
         },
         "nist-800-53": {
-          "controlId": "AU-12;AU-2;AU-7;AU-07;AU-07(01)",
+          "controlId": "AU-12;AU-2;AU-7;AU-02;AU-03;AU-06;AU-07;AU-07(01);IR-04(04);SI-04",
           "title": "Audit Record Generation; Event Logging; Audit Record Reduction and Report Generation",
           "profiles": [
             "Low",
             "Moderate",
-            "High"
+            "High",
+            "Privacy"
           ]
         },
+        "nist-csf": {
+          "controlId": "DE.AE-03;DE.AE-06;PR.PS-04",
+          "title": "Information is correlated from multiple sources; Information on adverse events is provided to authorized staff and tools; Log records are generated and made available for continuous monitoring",
+          "source": "manual-override"
+        },
+        "pci-dss": {
+          "controlId": "10.2;10.2.1;10.2.1.1;10.2.1.2;10.2.1.3;10.2.1.4;10.2.1.5;10.2.1.6;10.2.1.7;10.2.2;10.3.3;10.4;10.4.1;10.4.1.1;6.4.2"
+        },
         "soc2": {
-          "controlId": "CC7.2;CC7.3",
+          "controlId": "CC7.2;CC7.2-POF1;CC7.3;PI1.4",
           "title": "Monitoring System Components for Anomalies; Evaluation of Identified Security Events"
         },
         "iso-27002": {
@@ -110597,11 +110647,6 @@
         },
         "cisa-scuba": {
           "controlId": "MS.SECURITYSUITE.5.1v1"
-        },
-        "nist-csf": {
-          "controlId": "DE.AE-03",
-          "title": "Information is correlated from multiple sources",
-          "source": "manual-override"
         }
       },
       "impactRating": {
@@ -117979,6 +118024,7 @@
       "category": "LABELS",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-INFOPROT-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -118534,6 +118580,7 @@
       "category": "LINK",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-SHARING-003",
       "licensing": {
         "minimum": "E3"
       },
@@ -119588,6 +119635,7 @@
       "category": "TRANSPORT",
       "collector": "ExchangeOnline",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "EXO-FORWARD-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -120155,6 +120203,7 @@
       "category": "TENANT",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-SHARING-004",
       "licensing": {
         "minimum": "E5"
       },
@@ -120455,6 +120504,7 @@
       "category": "TENANT",
       "collector": "PowerBI",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "POWERBI-SHARING-001",
       "licensing": {
         "minimum": "E5"
       },
@@ -120758,6 +120808,7 @@
       "category": "GROUP",
       "collector": "Entra",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GROUP-003",
       "licensing": {
         "minimum": "E3"
       },
@@ -129514,6 +129565,7 @@
       "category": "SESSIONFREQ",
       "collector": "CAEvaluator",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-SIGNIN-FREQ-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -129765,6 +129817,7 @@
       "category": "SESSIONAUTH",
       "collector": "CAEvaluator",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "CA-LEGACYAUTH-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -138013,6 +138066,7 @@
       "category": "ANTIPHISH",
       "collector": "ExchangeOnline",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "DEFENDER-ANTIPHISH-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -138229,14 +138283,14 @@
           "controlId": "3.11.3;3.14.1;3.14.2;3.14.4"
         },
         "nist-800-53": {
-          "controlId": "AC-19(5);SC-39;CM-6;CM-7;SI-02;SI-02(04);SI-03;SI-08",
+          "controlId": "SI-3;SI-8;SI-02;SI-02(04);SI-03;SI-08",
           "profiles": [
             "Low",
             "Moderate",
             "High",
             "Privacy"
           ],
-          "title": "Full Device or Container-based Encryption; Process Isolation; Configuration Settings; Least Functionality"
+          "title": "Malicious Code Protection; Spam Protection"
         },
         "nist-csf": {
           "controlId": "DE.CM-09;ID.RA-01;ID.RA-08;PR.PS-02",
@@ -138253,57 +138307,63 @@
           "controlId": "8.7;8.8"
         },
         "cis-m365-v6": {
-          "controlId": "4.2",
-          "title": "Ensure device enrollment for personally owned devices is blocked by default",
-          "sectionNumber": 4,
+          "controlId": "2.1.7",
+          "title": "Ensure that an anti-phishing policy has been created",
+          "sectionNumber": 2,
           "assessmentStatus": "Automated",
-          "defaultValue": "Allow",
           "cisSafeguardsByVersion": {
             "v8": {
               "ig1": [
-                "4.12"
-              ],
-              "ig2": [
-                "4.8"
+                "9.7"
               ],
               "applicableIGs": [
-                "IG2",
                 "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "7"
               ]
             }
           },
           "references": [
             {
-              "url": "https://learn.microsoft.com/en-us/mem/intune/enrollment/enrollment-restrictions-set"
+              "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-protection-about"
             },
             {
-              "url": "https://www.glueckkanja.com/blog/security/2025/01/compliant-device-bypass-en/"
+              "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-eop-configure"
             }
           ]
         },
         "cis-m365-v7": {
-          "controlId": "4.2",
-          "title": "Ensure device enrollment for personally owned devices is blocked by default",
+          "controlId": "2.1.7",
+          "title": "Ensure that an anti-phishing policy has been created",
           "profiles": [
-            "E3-L1",
-            "E5-L1"
+            "E5-L2"
           ],
-          "sectionNumber": 4,
+          "sectionNumber": 2,
           "assessmentStatus": "Automated",
-          "defaultValue": "Allow",
           "cisSafeguardsByVersion": {
             "v8": {
               "ig1": [
-                "0.0"
+                "9.7"
+              ],
+              "applicableIGs": [
+                "IG3"
+              ]
+            },
+            "v7": {
+              "ig1": [
+                "7"
               ]
             }
           },
           "references": [
             {
-              "url": "https://learn.microsoft.com/en-us/mem/intune/enrollment/enrollment-restrictions-set"
+              "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-protection-about"
             },
             {
-              "url": "https://www.glueckkanja.com/blog/security/2025/01/compliant-device-bypass-en/"
+              "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-eop-configure"
             }
           ]
         }
@@ -138362,6 +138422,7 @@
       "category": "DKIM",
       "collector": "ExchangeOnline",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "DNS-DKIM-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -138728,6 +138789,7 @@
       "category": "MALWARE",
       "collector": "ExchangeOnline",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "DEFENDER-ANTIMALWARE-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -144061,6 +144123,7 @@
       "category": "ORGSETTING",
       "collector": "Entra",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "FORMS-CONFIG-004",
       "licensing": {
         "minimum": "E3"
       },
@@ -144963,6 +145026,7 @@
       "category": "ANTISPAM",
       "collector": "ExchangeOnline",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "DEFENDER-ANTISPAM-001",
       "licensing": {
         "minimum": "E3"
       },
@@ -166644,6 +166708,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-GUEST-002",
       "licensing": {
         "minimum": "AzureSubscription"
       },
@@ -166846,6 +166911,7 @@
       "category": "IDENTITY",
       "collector": "AzAssess",
       "hasAutomatedCheck": true,
+      "deprecatedFor": "ENTRA-ADMINROLE-SEPARATION-001",
       "licensing": {
         "minimum": "AzureSubscription"
       },

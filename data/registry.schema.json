@@ -76,6 +76,11 @@
           "type": "boolean",
           "description": "Whether this check has an automated implementation."
         },
+        "deprecatedFor": {
+          "type": "string",
+          "pattern": "^[A-Z]+-[A-Z0-9-]+-\\d{3}$",
+          "description": "CheckId that replaces this one. Present only on deprecated checks, which stay in the registry until the next major version. The replacement is never deprecated itself. See docs/CHECKID-NAMESPACES.md."
+        },
         "licensing": {
           "type": "object",
           "required": [

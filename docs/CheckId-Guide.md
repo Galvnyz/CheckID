@@ -26,6 +26,8 @@ A CheckId is a stable, human-readable identifier assigned to every security chec
 - `TEAMS-MEETING-003` -- Lobby bypass configuration
 - `INTUNE-ENROLL-001` -- Device enrollment restrictions
 
+[CHECKID-NAMESPACES.md](CHECKID-NAMESPACES.md) says which prefix a new check gets. It also lists the deprecated checks and their replacements.
+
 ### Sub-Numbering
 
 When a single CheckId evaluates multiple settings (e.g., an anti-phishing policy has several configurable thresholds), collectors auto-append a sub-number:

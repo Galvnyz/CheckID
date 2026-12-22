@@ -441,6 +441,8 @@ def load_az_assess_source_checks(repo_root: Path) -> list[dict]:
         check_obj["category"] = entry["category"]
         check_obj["collector"] = entry["collector"]
         check_obj["hasAutomatedCheck"] = entry.get("hasAutomatedCheck", True)
+        if entry.get("deprecatedFor"):
+            check_obj["deprecatedFor"] = entry["deprecatedFor"]
 
         lic = entry.get("licensing", {})
         check_obj["licensing"] = OrderedDict([("minimum", lic.get("minimum", "AzureSubscription"))])
@@ -1137,6 +1139,8 @@ def main():
         check_obj["category"] = cm["category"]
         check_obj["collector"] = cm["collector"]
         check_obj["hasAutomatedCheck"] = cm.get("hasAutomatedCheck", True)
+        if cm.get("deprecatedFor"):
+            check_obj["deprecatedFor"] = cm["deprecatedFor"]
         check_obj["licensing"] = OrderedDict([("minimum", cm.get("licensing", "E3"))])
         check_obj["scf"] = scf_obj
         check_obj["frameworks"] = frameworks

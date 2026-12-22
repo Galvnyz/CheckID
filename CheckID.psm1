@@ -21,6 +21,8 @@ function Get-CheckRegistry {
         Results are cached for the session — call with -Force to reload.
     .PARAMETER Force
         Bypass the cache and reload from disk.
+    .PARAMETER ExcludeDeprecated
+        Leave out checks that another check replaces (those with deprecatedFor).
     .OUTPUTS
         PSCustomObject[] — array of check objects from registry.json.
     .EXAMPLE
@@ -29,8 +31,14 @@ function Get-CheckRegistry {
     #>
     [CmdletBinding()]
     param(
-        [switch]$Force
+        [switch]$Force,
+
+        [switch]$ExcludeDeprecated
     )
+
+    if ($ExcludeDeprecated) {
+        return Get-CheckRegistry -Force:$Force | Where-Object { -not $_.PSObject.Properties['deprecatedFor'] }
+    }
 
     if ($script:RegistryCache -and -not $Force) {
         return $script:RegistryCache

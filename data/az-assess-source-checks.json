@@ -133,6 +133,7 @@
     "name": "Guest User Count in Azure AD",
     "category": "ACCOUNT_MANAGEMENT",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-GUEST-003",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -177,6 +178,7 @@
     "name": "Service Principals with Expired Credentials",
     "category": "CREDENTIAL_MANAGEMENT",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-ENTAPP-013",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1640,6 +1642,7 @@
     "name": "Ensure that 'Restrict non-admin users from creating tenants' is set to 'Yes'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-TENANT-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1679,6 +1682,7 @@
     "name": "Ensure that 'Number of methods required to reset' is set to '2'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-SSPR-004",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1718,6 +1722,7 @@
     "name": "Ensure that account 'Lockout threshold' is less than or equal to '10'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-PASSWORD-003",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1757,6 +1762,7 @@
     "name": "Ensure that account 'Lockout duration in seconds' is greater than or equal to '60'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-PASSWORD-006",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1796,6 +1802,7 @@
     "name": "Ensure that a 'Custom banned password list' is set to 'Enforce'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-PASSWORD-002",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1835,6 +1842,7 @@
     "name": "Ensure that 'Number of days before users are asked to re-confirm their authentication information' is not set to '0'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-SSPR-005",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1874,6 +1882,7 @@
     "name": "Ensure that 'Notify users on password resets?' is set to 'Yes'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-SSPR-006",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1913,6 +1922,7 @@
     "name": "Ensure that 'Notify all admins when other admins reset their password?' is set to 'Yes'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-SSPR-007",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1952,6 +1962,7 @@
     "name": "Ensure that 'User consent for applications' is set to 'Do not allow user consent'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-CONSENT-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -1992,6 +2003,7 @@
     "name": "Ensure that 'User consent for applications' is set to 'Allow user consent for apps from verified publishers, for selected permissions'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-CONSENT-003",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2032,6 +2044,7 @@
     "name": "Ensure that 'Users can register applications' is set to 'No'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-APPREG-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2071,6 +2084,7 @@
     "name": "Ensure that 'Guest users access restrictions' is set to 'Guest user access is restricted to properties and memberships of their own directory objects'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-GUEST-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2110,6 +2124,7 @@
     "name": "Ensure that 'Guest invite restrictions' is set to 'Only users assigned to specific admin roles [...]' or 'No one [..]'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-GUEST-002",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2149,6 +2164,7 @@
     "name": "Ensure that 'Restrict access to Microsoft Entra admin center' is set to 'Yes'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-ADMIN-002",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2188,6 +2204,7 @@
     "name": "Ensure that 'Restrict user ability to access groups features in My Groups' is set to 'Yes'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-GROUP-007",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2227,6 +2244,7 @@
     "name": "Ensure that 'Users can create security groups in Azure portals, API or PowerShell' is set to 'No'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-GROUP-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2266,6 +2284,7 @@
     "name": "Ensure that 'Owners can manage group membership requests in My Groups' is set to 'No'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-GROUP-008",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2305,6 +2324,7 @@
     "name": "Ensure that 'Users can create Microsoft 365 groups in Azure portals, API or PowerShell' is set to 'No'",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-GROUP-009",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2492,6 +2512,7 @@
     "name": "Ensure fewer than 5 users have global administrator assignment",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-ADMIN-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2604,6 +2625,7 @@
     "name": "Ensure that 'security defaults' is enabled in Microsoft Entra ID",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-SECDEFAULT-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2643,6 +2665,7 @@
     "name": "Ensure that 'multifactor authentication' is 'enabled' for all users",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "CA-MFA-ALL-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2724,6 +2747,7 @@
     "name": "Ensure that 'trusted locations' are defined",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "CA-NAMEDLOC-003",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2762,6 +2786,7 @@
     "name": "Ensure that an exclusionary geographic Conditional Access policy is considered",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "CA-GEOBLOCK-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2803,6 +2828,7 @@
     "name": "Ensure that an exclusionary device code flow policy is considered",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "CA-DEVICECODE-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2845,6 +2871,7 @@
     "name": "Ensure that a multifactor authentication policy exists for all users",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "CA-MFA-ALL-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -2886,6 +2913,7 @@
     "name": "Ensure that multifactor authentication is required for risky sign-ins",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "CA-SIGNINRISK-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -3010,6 +3038,7 @@
     "name": "Ensure a Token Protection Conditional Access policy is considered",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "CA-TOKENPROT-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -3051,6 +3080,7 @@
     "name": "Ensure that Azure admin accounts are not used for daily operations",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-ADMINROLE-SEPARATION-001",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -3090,6 +3120,7 @@
     "name": "Ensure that guest users are reviewed on a regular basis",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-PIM-002",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"
@@ -3169,6 +3200,7 @@
     "name": "Ensure that all 'privileged' role assignments are periodically reviewed",
     "category": "IDENTITY",
     "collector": "AzAssess",
+    "deprecatedFor": "ENTRA-PIM-003",
     "hasAutomatedCheck": true,
     "licensing": {
       "minimum": "AzureSubscription"

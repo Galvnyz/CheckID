@@ -185,6 +185,7 @@ CheckID/
 └── docs/
     ├── architecture.md                Mermaid architecture diagrams
     ├── CheckId-Guide.md               Detailed system documentation
+    ├── CHECKID-NAMESPACES.md          Which prefix a new check gets, and deprecated checks
     └── adr/                           Architecture Decision Records (durable rules)
 ```
 

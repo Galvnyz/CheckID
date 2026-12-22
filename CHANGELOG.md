@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **`DNS-SPF-002` SPF enforcement** (Medium). `DNS-SPF-001` only checks that an SPF record exists; this check scores what the record does: Fail on `+all`, `?all`, no `all` mechanism, more than 10 DNS lookups, or two `v=spf1` records (the last two are RFC 7208 PermError); Warning on `~all` when the domain's DMARC is missing or at `p=none`; Pass on `-all`, or on `~all` behind DMARC `p=quarantine`/`p=reject` (matches CISA SCuBA MS.EXO.2.2v3, which accepts either fail qualifier). Mapped to SCF END-08 + NET-10 and SCuBA MS.EXO.2.2v3. A separate ID keeps CIS 2.1.8 (record published) unchanged on `DNS-SPF-001`.
 - **`DNS-MTASTS-001` MTA-STS** (Low). Fails when a mail-receiving domain has no `_mta-sts` record, the HTTPS policy can't be fetched, or the policy is `mode: none`, or when an `enforce` policy's `mx:` lines miss a live MX host; Warning on `mode: testing`. Mapped to SCF NET-12 + CRY-03.
 
+- **Deprecated checks and namespace rules** ([#386](https://github.com/Galvnyz/CheckID/issues/386), [#387](https://github.com/Galvnyz/CheckID/issues/387)). 62 checks that repeat the setting of another check now carry `deprecatedFor` with the ID to use instead. They stay in the registry until v4.0.0, so nothing breaks. `docs/CHECKID-NAMESPACES.md` lists every pair and says which prefix a new check gets.
+  - Power BI: `PBI-*` (14 checks) is deprecated for `POWERBI-*`. Email policies: `EXO-ANTIPHISH-001`, `EXO-ANTISPAM-001` and `EXO-MALWARE-001` for `DEFENDER-*`.
+  - Microsoft Entra settings: 32 `AZ-IDENTITY-*` checks for the `ENTRA-*` or `CA-*` check of the same setting.
+  - Purview: new checks use `PURVIEW-*`. Existing `COMPLIANCE-*` checks keep their IDs.
+  - 13 single duplicates, such as `ENTRA-CA-001` for `CA-LEGACYAUTH-001`.
+  - `Get-CheckRegistry` gains `-ExcludeDeprecated`. New `tests/namespaces.Tests.ps1` checks the targets and their benchmark mappings.
+
 - **Microsoft Learn links and path age on portal remediation** ([#362](https://github.com/Galvnyz/CheckID/issues/362)). `remediation.portal` gains `learnUrl`, `learnTitle`, `pathAsOfVersion` and `pathStaleness` (`verified`, `may-rot` or `deprecated`). Consumers should show the Learn link first and the click path as a quick reference; `docs/SCHEMA-MIGRATION-3.x.md` shows how. All Microsoft 365 checks and the Entra `AZ-IDENTITY-*` checks have the fields. `SPO-SWAY-001` has no Learn link, because Microsoft documents Sway elsewhere.
   - New `tests/portal-paths.Tests.ps1` enforces ADR 0002: one name per portal, and only current top-level menus for the Microsoft Entra admin center.
   - `ENTRA-APPMGMT-001` to `-004` gain a `graph` remediation, and `SPO-B2B-001`, `SPO-LOOP-001` and `SPO-LOOP-002` a `powershell` one.
@@ -37,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **Two wrong CIS mappings.** `ENTRA-BREAKGLASS-001` pointed at CIS 1.1.4 (reduced licenses for administrators) and now points at 1.1.2 (emergency access accounts). `EXO-ANTIPHISH-001` pointed at 4.2 (device enrollment) and now points at 2.1.7. `COMPLIANCE-AUDIT-001` gains the HIPAA, PCI DSS, CIS Controls and Essential Eight mappings for audit logging that only `PURVIEW-AUDIT-001` had.
 - **322 portal paths corrected** ([#362](https://github.com/Galvnyz/CheckID/issues/362), [#399](https://github.com/Galvnyz/CheckID/issues/399)). Paths no longer go through menus that Microsoft removed, such as `Protection` and `Security` in the Microsoft Entra admin center, and each portal has one name. `docs/audits/portal-paths-2026-12.md` lists every change. The four `SPO-*` checks whose setting is not in the admin center (`SPO-B2B-001`, `SPO-MALWARE-002`, `SPO-SCRIPT-001`, `SPO-LOOP-002`) lose their `portal` block and keep a PowerShell command. The path for CIS 5.2.4.1 (self-service password reset for all users) is on `ENTRA-SSPR-003`, a manual check; `ENTRA-SSPR-001` is the registration campaign.
 - **Broken reference links.** 42 Microsoft Learn pages cited by checks no longer exist and two redirected to an unrelated page; each citation now points to the current page. Another 40 follow their redirect.
 - **Remediation notes with a gap.** 47 notes ended mid-sentence or had a stray `. .` where a menu path had been cut out.
