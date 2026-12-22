@@ -54,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **CIS prose importer reads any CIS benchmark spreadsheet** ([#421](https://github.com/Galvnyz/CheckID/issues/421)). `tools/import-cis-prose.py` works out the framework key from the file name and writes `data/<framework-key>-authored.local.json` per benchmark (M365 v6 and v7, Power Platform, Intune for Windows 11 and Defender Antivirus, Edge, Office, Windows Server 2025, and any other CIS export). New `--benchmark`, `--file` and `--list` options; with no options it now imports every benchmark in `--cis-dir` instead of only M365 v6. `Build-Registry.py` merges each artifact into the matching framework's `cisAuthored` block. CI runs the whole Python test suite.
 
+- `scripts/Validate-NoCisProse.py`, run in CI: fails when a check description, impact rationale or remediation note carries phrases typical of copied CIS prose, or when an `AzAssess` description runs past 300 characters.
+
 ### Fixed
 
 - **Two wrong role IDs in `role-tiers.json`.** The entry for Teams Administrator had the ID of Search Editor, and the ID for Fabric Administrator is not in Microsoft's list. Checks that read the file did not see those administrators.
@@ -64,10 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **`ENTRA-CLOUDADMIN-001` and `ENTRA-SSPR-002` are now marked automated.** Both carried `hasAutomatedCheck: false`, but M365-Assess evaluates them from Graph (cloud-only Global Admins from `onPremisesSyncEnabled`; admin SSPR from `authorizationPolicy.allowedToUseSSPR`). `registry.json` was edited in place, so the derived effort `complexity` for these two drops by one on the next full `Build-Registry.py` run.
 - **`ENTRA-ORGSETTING-004` (CIS 1.3.9 shared Bookings) moved to the `ExchangeOnline` collector.** Its only read path is Exchange (`Get-OrganizationConfig` `BookingsEnabled` and `Get-OwaMailboxPolicy` `BookingsMailboxCreationEnabled`), so M365-Assess emits it from the Exchange collector.
 - **CIS Benchmark prose removed from `WIN-*` and `AZ-*` descriptions** ([#420](https://github.com/Galvnyz/CheckID/issues/420)). 758 checks (all 454 `WIN-*` from the Windows Server 2025 benchmark and 304 of 360 `AZ-*` from the Azure benchmarks) carried benchmark Description text in `scf.controlDescription`, against `LICENSES/CIS-CONSUMER-SIDE.md`. Each is now a short CheckID-authored sentence written from the recommendation title by the new `scripts/cis_derived_description.py`, in `data/az-assess-source-checks.json`, `data/registry.json` and `candidates/az-candidates.json`. `Build-CisAzureCandidates.py` no longer copies the benchmark description into new candidates. Consumers that showed the long description will now show one sentence; licensed users can layer the original text back locally once the importer handles more benchmarks ([#421](https://github.com/Galvnyz/CheckID/issues/421)).
-
-### Added
-
-- `scripts/Validate-NoCisProse.py`, run in CI: fails when a check description, impact rationale or remediation note carries phrases typical of copied CIS prose, or when an `AzAssess` description runs past 300 characters.
+- **The CIS Microsoft 365 v6.0.1 benchmark has 140 recommendations, not 139.** `totalControls` in `cis-m365-v6.json` was one short. It went unnoticed until the corrected `ENTRA-BREAKGLASS-001` mapping covered the last one.
 
 ## [3.7.0] - 2026-12-17
 
