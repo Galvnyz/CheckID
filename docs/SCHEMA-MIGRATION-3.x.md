@@ -67,6 +67,22 @@ const portal = check.remediation.portal;
 3. Keep `steps` equal to `path` split on ` > `.
 4. Run `Invoke-Pester tests/portal-paths.Tests.ps1`.
 
+### Deprecated checks ([#386](https://github.com/Galvnyz/CheckID/issues/386), [#387](https://github.com/Galvnyz/CheckID/issues/387))
+
+62 checks covered a setting that another check also covers. They stay in the registry until v4.0.0 and carry a new optional field with the ID to use instead:
+
+```jsonc
+{ "checkId": "PBI-PUBLISH-001", "deprecatedFor": "POWERBI-SHARING-001" }
+```
+
+To migrate:
+
+1. Skip checks that have `deprecatedFor` when you evaluate or count checks. In PowerShell, use `Get-CheckRegistry -ExcludeDeprecated`.
+2. Follow `deprecatedFor` when you look up a stored result, baseline or ticket. The target is always a current check, so one step is enough.
+3. Before v4.0.0, replace the old IDs in your own collectors and maps.
+
+The families are `PBI-*`, three `EXO-*` policy checks, most Microsoft Entra settings under `AZ-IDENTITY-*`, and 13 single duplicates. [CHECKID-NAMESPACES.md](CHECKID-NAMESPACES.md) lists every pair, and says which prefix a new check gets.
+
 ### CIS baseline catalogs
 
 `baseline` on a check, and `baselineCatalog` in a framework file, point to the rule catalogs in `data/baselines/`. See [BASELINE-CATALOGS.md](BASELINE-CATALOGS.md).
