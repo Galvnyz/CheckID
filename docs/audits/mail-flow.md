@@ -274,9 +274,13 @@ The central reconciliation in this audit. **Auto-forwarding to external is gover
 | `Get-CASMailbox` | Per-mailbox SMTP AUTH state |
 | `Get-MessageTrace` | Runtime message-flow analytics (out of static config scope) |
 
+### Reference data lookup
+
+**Whether a rule needs a look.** Look up each action that a rule uses in the `entries` of `data/transport-rule-actions.json`, then apply `raiseWhen`. The rule has the class of its most serious action. [REFERENCE-DATA.md](../REFERENCE-DATA.md) has a working example.
+
 ### Edge cases
 
-1. **Transport rule action enum is large.** ~50 actions including `SetSCL`, `RedirectMessageTo`, `BlindCopyTo`, `SetHeaderName`, `StopRuleProcessing`, etc. Per-action classification (benign / suspicious / hostile) needs a curated reference table — propose `data/transport-rule-actions.json` for tenant-side use.
+1. **Transport rule action enum is large.** Microsoft documents 39 action parameters, including `SetSCL`, `RedirectMessageTo`, `BlindCopyTo`, `SetHeaderName` and `StopRuleProcessing`. `data/transport-rule-actions.json` classifies each one as benign, suspicious or hostile.
 
 2. **Per-mailbox iteration doesn't scale.** Tenants with 10K+ mailboxes can't iterate `Get-InboxRule` against every one. Sample-based (executives, finance, IT admin, recently-changed-password) or risk-based scoping required.
 

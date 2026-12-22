@@ -28,6 +28,8 @@ A CheckId is a stable, human-readable identifier assigned to every security chec
 
 [CHECKID-NAMESPACES.md](CHECKID-NAMESPACES.md) says which prefix a new check gets. It also lists the deprecated checks and their replacements.
 
+[REFERENCE-DATA.md](REFERENCE-DATA.md) covers the shared lists that collectors look things up in, such as admin role tiers and Microsoft app IDs.
+
 ### Sub-Numbering
 
 When a single CheckId evaluates multiple settings (e.g., an anti-phishing policy has several configurable thresholds), collectors auto-append a sub-number:

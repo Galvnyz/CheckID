@@ -235,6 +235,10 @@ GET /users/{id}/signInActivity                                     → recent si
 | Microsoft Entra audit logs | CAE event delivery, signal propagation timing |
 | Microsoft Defender XDR | Sign-in anomaly correlations (post-token-theft signals) |
 
+### Reference data lookup
+
+**Which roles need a short session.** Use the roles with class `tier-0` or `tier-1`. Look up `roleDefinitionId` in the `entries` of `data/role-tiers.json`. [REFERENCE-DATA.md](../REFERENCE-DATA.md) shows how.
+
 ### Edge cases
 
 1. **CAE state shape evolves.** Older `disableResilienceDefaults: null` means default-enabled (resilient = less aggressive); explicit `false` is the same effective behavior; `true` = strict-leaning. Read null carefully.

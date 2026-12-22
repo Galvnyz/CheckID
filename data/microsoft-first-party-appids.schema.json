@@ -2,47 +2,94 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Galvnyz/CheckID/data/microsoft-first-party-appids.schema.json",
   "title": "Microsoft First-Party App IDs",
-  "description": "Schema for microsoft-first-party-appids.json - canonical allowlist of Microsoft first-party application IDs (AppIds) and owner-tenant GUIDs. Consumers reference it to exclude legitimate Microsoft-published service principals from foreign-app impersonation checks (e.g. ENTRA-ENTAPP-020) and to baseline expected workload identities.",
+  "description": "Application IDs and owner tenants that belong to Microsoft. Read by checks for foreign or look-alike apps, such as ENTRA-ENTAPP-020.",
   "type": "object",
-  "required": ["$schema", "version", "lastUpdated", "purpose", "sources", "ownerTenantIds", "appIds"],
+  "required": [
+    "$schema",
+    "description",
+    "version",
+    "lastReviewed",
+    "classifications",
+    "sources",
+    "entries",
+    "lastUpdated",
+    "purpose",
+    "ownerTenantIds",
+    "appIds"
+  ],
   "additionalProperties": false,
   "properties": {
     "$schema": {
+      "type": "string"
+    },
+    "description": {
       "type": "string",
-      "description": "Reference to this JSON Schema file for editor validation."
+      "minLength": 1
     },
     "version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "Semantic version of the allowlist data."
+      "description": "Version of the data. Major: an id or class was removed or renamed. Minor: entries or classes changed. Patch: text only."
+    },
+    "lastReviewed": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "classifications": {
+      "type": "object",
+      "required": [
+        "first-party-app",
+        "owner-tenant"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "first-party-app": {
+          "$ref": "#/$defs/classification"
+        },
+        "owner-tenant": {
+          "$ref": "#/$defs/classification"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
     },
     "lastUpdated": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-      "description": "ISO date (YYYY-MM-DD) the allowlist was last revised."
+      "description": "Older layout, kept for existing consumers until v4.0.0. scripts/Build-ReferenceData.py writes it from entries. Do not edit it. Same value as lastReviewed."
     },
     "purpose": {
       "type": "string",
       "minLength": 1,
       "description": "What the allowlist is for and which checks consume it."
     },
-    "sources": {
-      "type": "array",
-      "minItems": 1,
-      "items": { "$ref": "#/$defs/source" },
-      "description": "Authoritative references the allowlist is derived from."
-    },
     "ownerTenantIds": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/ownerTenant" },
-      "description": "Microsoft-owned tenant GUIDs that publish first-party service principals."
+      "items": {
+        "$ref": "#/$defs/ownerTenant"
+      },
+      "description": "Older layout, kept for existing consumers until v4.0.0. scripts/Build-ReferenceData.py writes it from entries. Do not edit it."
     },
     "appIds": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/appEntry" },
-      "description": "Known Microsoft first-party application IDs."
+      "items": {
+        "$ref": "#/$defs/appEntry"
+      },
+      "description": "Older layout, kept for existing consumers until v4.0.0. scripts/Build-ReferenceData.py writes it from entries. Do not edit it."
     },
     "calibrationStatus": {
       "type": "string",
@@ -54,44 +101,154 @@
     }
   },
   "$defs": {
+    "classification": {
+      "type": "object",
+      "required": [
+        "label",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "url",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessedDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "displayName",
+        "classification",
+        "source",
+        "lastReviewed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "description": "Identifier that Microsoft uses. Compare it without regard to case."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name to show to people. Do not match on it."
+        },
+        "classification": {
+          "enum": [
+            "first-party-app",
+            "owner-tenant"
+          ],
+          "description": "Class of the entry."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^(https://\\S+|msft-1p)$",
+          "description": "Page that supports the entry, or \"msft-1p\" for a Microsoft identifier that no public page lists."
+        },
+        "lastReviewed": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Date the entry was last compared with its source."
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "ownerTenantHint": {
+          "type": "string"
+        },
+        "knownExamples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
     "guid": {
       "type": "string",
       "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
     },
-    "source": {
-      "type": "object",
-      "required": ["url", "title"],
-      "additionalProperties": false,
-      "properties": {
-        "url": { "type": "string", "format": "uri" },
-        "title": { "type": "string", "minLength": 1 },
-        "accessedDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-        "note": { "type": "string" }
-      }
-    },
     "ownerTenant": {
       "type": "object",
-      "required": ["id", "name"],
+      "required": [
+        "id",
+        "name"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/guid" },
-        "name": { "type": "string", "minLength": 1 },
-        "purpose": { "type": "string" },
+        "id": {
+          "$ref": "#/$defs/guid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string"
+        },
         "knownExamples": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
     "appEntry": {
       "type": "object",
-      "required": ["appId", "name"],
+      "required": [
+        "appId",
+        "name"
+      ],
       "additionalProperties": false,
       "properties": {
-        "appId": { "$ref": "#/$defs/guid" },
-        "name": { "type": "string", "minLength": 1 },
-        "purpose": { "type": "string" },
-        "ownerTenantHint": { "type": "string" }
+        "appId": {
+          "$ref": "#/$defs/guid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "ownerTenantHint": {
+          "type": "string"
+        }
       }
     }
   }

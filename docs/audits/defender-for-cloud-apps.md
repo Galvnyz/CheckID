@@ -232,6 +232,10 @@ This is the first audit where detection lives in **a per-tenant URL endpoint** �
 | Audit logs: |  |
 | `Search-UnifiedAuditLog -Operations 'Add app role assignment grant to user'` | OAuth grant audit trail (2.5 surge detection) |
 
+### Reference data lookup
+
+**Whether an app belongs to Microsoft.** Look up `appId`, then `appOwnerOrganizationId`, in the `entries` of `data/microsoft-first-party-appids.json`. Do not use the display name. [REFERENCE-DATA.md](../REFERENCE-DATA.md) shows how.
+
 ### Edge cases
 
 1. **Per-tenant URL.** MDCA API is `https://<tenant>.portal.cloudappsecurity.com/api/` — not a standard Graph endpoint. Detection logic needs to discover the per-tenant URL (Microsoft 365 admin center → MDCA portal redirect, or DNS lookup pattern). Tooling has to handle the discovery.

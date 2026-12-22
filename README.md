@@ -186,6 +186,7 @@ CheckID/
     ├── architecture.md                Mermaid architecture diagrams
     ├── CheckId-Guide.md               Detailed system documentation
     ├── CHECKID-NAMESPACES.md          Which prefix a new check gets, and deprecated checks
+    ├── REFERENCE-DATA.md              Shared lists for collectors: role tiers, Microsoft apps, mail rule actions, connectors
     └── adr/                           Architecture Decision Records (durable rules)
 ```
 

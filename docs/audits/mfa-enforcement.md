@@ -283,6 +283,10 @@ GET /identity/conditionalAccess/policies                            → CA polic
 GET /policies/identitySecurityDefaultsEnforcementPolicy             → Security Defaults state
 ```
 
+### Reference data lookup
+
+**Which accounts are administrators.** Use the roles with class `tier-0` or `tier-1`. Look up `roleDefinitionId` in the `entries` of `data/role-tiers.json`. [REFERENCE-DATA.md](../REFERENCE-DATA.md) shows how.
+
 ### Edge cases
 
 1. **Per-user MFA endpoint deprecation.** Microsoft is sunsetting the legacy MSOL per-user MFA path. The state is best read from auth methods policy migration state (1.1, 4.5) rather than per-user attribute.

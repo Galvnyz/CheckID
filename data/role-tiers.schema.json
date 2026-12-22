@@ -2,41 +2,205 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Galvnyz/CheckID/data/role-tiers.schema.json",
   "title": "Entra ID Role Tiers",
-  "description": "Schema for role-tiers.json - canonical Entra ID directory-role tier classification (Microsoft Enterprise Access Model). Tier 0 = control plane (can compromise the directory); Tier 1 = management plane (significant blast radius). Referenced by PIM / privileged-access detection logic.",
+  "description": "Microsoft Entra roles by how much damage a stolen account with the role can do. Read by checks on privileged access and PIM.",
   "type": "object",
-  "required": ["$schema", "description", "version", "tiers"],
+  "required": [
+    "$schema",
+    "description",
+    "version",
+    "lastReviewed",
+    "classifications",
+    "sources",
+    "entries",
+    "tiers"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "description": { "type": "string", "minLength": 1 },
+    "$schema": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
     "version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "Semantic version of the tier classification."
+      "description": "Version of the data. Major: an id or class was removed or renamed. Minor: entries or classes changed. Patch: text only."
+    },
+    "lastReviewed": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "classifications": {
+      "type": "object",
+      "required": [
+        "tier-0",
+        "tier-1",
+        "tier-2"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tier-0": {
+          "$ref": "#/$defs/classification"
+        },
+        "tier-1": {
+          "$ref": "#/$defs/classification"
+        },
+        "tier-2": {
+          "$ref": "#/$defs/classification"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
     },
     "tiers": {
       "type": "object",
       "minProperties": 1,
-      "propertyNames": { "pattern": "^[0-9]+$" },
-      "additionalProperties": { "$ref": "#/$defs/tier" },
-      "description": "Tier number (string key) to tier definition."
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/tier"
+      },
+      "description": "Older layout, kept for existing consumers until v4.0.0. scripts/Build-ReferenceData.py writes it from entries. Do not edit it. Tier number to roles."
     }
   },
   "$defs": {
-    "tier": {
+    "classification": {
       "type": "object",
-      "required": ["label", "description", "roles"],
+      "required": [
+        "label",
+        "description"
+      ],
       "additionalProperties": false,
       "properties": {
-        "label": { "type": "string", "minLength": 1 },
-        "description": { "type": "string", "minLength": 1 },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "url",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessedDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "displayName",
+        "classification",
+        "source",
+        "lastReviewed",
+        "microsoftPrivileged",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "description": "Identifier that Microsoft uses. Compare it without regard to case."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name to show to people. Do not match on it."
+        },
+        "classification": {
+          "enum": [
+            "tier-0",
+            "tier-1",
+            "tier-2"
+          ],
+          "description": "Class of the entry."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^(https://\\S+|msft-1p)$",
+          "description": "Page that supports the entry, or \"msft-1p\" for a Microsoft identifier that no public page lists."
+        },
+        "lastReviewed": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Date the entry was last compared with its source."
+        },
+        "microsoftPrivileged": {
+          "type": "boolean",
+          "description": "True when Microsoft puts the privileged label on the role."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why the entry has its class, in one or two sentences."
+        }
+      }
+    },
+    "tier": {
+      "type": "object",
+      "required": [
+        "label",
+        "description",
+        "roles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
         "roles": {
           "type": "object",
           "minProperties": 1,
           "propertyNames": {
             "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
           },
-          "additionalProperties": { "type": "string", "minLength": 1 },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "Entra role template GUID to role display name."
         }
       }
