@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import struct
 import sys
 from pathlib import Path
 
@@ -150,3 +151,101 @@ def test_rules_carry_no_audit_text(builder):
     rules, _, _ = builder.build_rules(controls, {"1.1": "SECRET audit text"},
                                       [("Policy", ["1.1"], [leaf(builder, choice(P + "camera_allowcamera", "0"))])], {})
     assert "SECRET" not in json.dumps(rules)
+
+
+# --- Benchmarks that target Group Policy (#424) ---
+
+EDGE = "device_vendor_msft_policy_config_microsoft_edgev1~policy~microsoft_edge_"
+OFFICE = "user_vendor_msft_policy_config_{app}16v2~policy~l_{app}_l_"
+
+
+def registry_pol(entries):
+    """A registry.pol file from (key, value name, data) with integer or text data."""
+    raw = b"PReg\x01\x00\x00\x00"
+    text = lambda s: s.encode("utf-16-le")
+    for key, name, data in entries:
+        kind, body = (4, struct.pack("<I", data)) if isinstance(data, int) else (1, text(data + "\0"))
+        raw += (text("[" + key + "\0;" + name + "\0;") + struct.pack("<I", kind) + text(";")
+                + struct.pack("<I", len(body)) + text(";") + body + text("]"))
+    return raw
+
+
+def audit(path):
+    return f"Confirm the value.\n```\n{path}\n```"
+
+
+def test_reads_registry_pol(builder, tmp_path):
+    folder = tmp_path / "Level-1" / "{GUID}" / "Machine"
+    folder.mkdir(parents=True)
+    (folder / "registry.pol").write_bytes(registry_pol([
+        (r"Software\Policies\Microsoft\Edge", "SomePolicy", 2),
+        (r"Software\Policies\Microsoft\Edge\SomeList", "1", "passwords")]))
+    assert builder.read_gpo(tmp_path) == {
+        (r"software\policies\microsoft\edge", "somepolicy"): 2,
+        (r"software\policies\microsoft\edge\somelist", "1"): "passwords"}
+
+
+def test_rejects_another_file_format(builder, tmp_path):
+    (tmp_path / "registry.pol").write_bytes(b"not a policy file")
+    with pytest.raises(SystemExit, match="not a registry.pol"):
+        builder.read_registry_pol(tmp_path / "registry.pol")
+
+
+def test_registry_values_ignore_hive_user_and_case(builder):
+    expected = [(r"software\policies\microsoft\office\16.0\word\security", "allowdde")]
+    for hive in (r"HKEY_USERS\[USER SID]", "HKCU", r"HKU\[USER SID]"):
+        assert builder.cited_registry_values(
+            audit(hive + r"\SOFTWARE\Policies\Microsoft\Office\16.0\word\security:AllowDDE")) == expected
+
+
+def test_edge_setting_comes_from_the_kit_and_value_from_the_gpo(builder):
+    controls = {"1.1": control("Ensure 'Mode' is set to 'Enabled: Strict'"),
+                "1.2": control("Ensure 'New policy' is set to 'Disabled'")}
+    audits = {"1.1": audit(r"HKLM\SOFTWARE\Policies\Microsoft\Edge:Mode"),
+              "1.2": audit(r"HKLM\SOFTWARE\Policies\Microsoft\Edge:NewPolicy")}
+    gpo = {(r"software\policies\microsoft\edge", "mode"): 3, (r"software\policies\microsoft\edge", "newpolicy"): 0}
+    kit = builder.flatten_setting(choice(EDGE + "mode", "1", [choice(EDGE + "mode_mode", "2")]))
+    _, problems, _ = builder.build_gpo_rules(controls, audits, gpo, [("Kit", [], kit)], {})
+    assert len(problems) == 1 and problems[0].startswith("1.2:")
+    rules, problems, _ = builder.build_gpo_rules(controls, audits, gpo, [("Kit", [], kit)],
+                                                 {"setting": {"1.2": EDGE + "newpolicy"}})
+    assert problems == []
+    assert [(r["settingDefinitionId"], r["test"]["values"]) for r in rules] == [
+        (EDGE + "mode_mode", ["3"]), (EDGE + "newpolicy", ["0"])]
+
+
+def office_case(builder, new_title):
+    """The same policy in Word and Excel; the older benchmark covers both."""
+    path = r"HKEY_USERS\[USER SID]\SOFTWARE\Policies\Microsoft\office\16.0\{}\security:vbawarnings"
+    old = {"2.1": control("Ensure 'Macro Settings' is set to 'Enabled: Block'"),
+           "2.2": control("Ensure 'Macro Settings' is set to 'Enabled: Block'")}
+    old_audits = {"2.1": audit(path.format("excel")), "2.2": audit(path.format("word"))}
+    kit = [s for app in ("word", "excel") for s in builder.flatten_setting(
+        choice(OFFICE.format(app=app) + "macrosettings", "1",
+               [choice(OFFICE.format(app=app) + "macrosettings_l_empty", "3")]))]
+    return builder.build_gpo_rules({"9.9": control(new_title)}, {"9.9": audit(path.format("word"))}, {},
+                                   [("Office User L1", [], kit)], {}, (old, old_audits))
+
+
+def test_office_setting_is_found_through_the_older_benchmark(builder):
+    rules, problems, _ = office_case(builder, "Ensure 'Macro Settings' is set to 'Enabled: Block'")
+    assert problems == []
+    assert rules[0]["settingDefinitionId"] == OFFICE.format(app="word") + "macrosettings_l_empty"
+    assert rules[0]["test"]["values"] == ["3"]
+
+
+def test_a_changed_recommendation_stops_the_build(builder):
+    _, problems, _ = office_case(builder, "Ensure 'Macro Settings' is set to 'Enabled: Warn'")
+    assert len(problems) == 1 and "asks for something else" in problems[0]
+
+
+def test_one_switch_per_application_adds_a_child_test(builder):
+    apps = [choice(P + f"area_lockdown_{app}", "1") for app in ("excel", "word", "visio")]
+    settings = builder.flatten_setting(choice(P + "area_lockdown", "1", apps))
+    controls = {"1.1": control("Ensure 'Lockdown' is set to 'Enabled'")}
+    paired = {"1.1": settings[0]}
+    rules, _ = builder.make_rules(controls, paired, {}, settings)
+    assert dict(rules[0]["childTest"]) == {"op": "in", "values": ["1"]}
+    settings[-1].value = "0"
+    rules, _ = builder.make_rules(controls, paired, {}, settings)
+    assert "childTest" not in rules[0]

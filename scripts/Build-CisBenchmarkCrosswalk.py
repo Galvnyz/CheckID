@@ -101,11 +101,15 @@ def build_controls(xlsx_path: Path, sg_nist: dict[str, list[str]], v6) -> dict:
             raise SystemExit(f"ERROR: {xlsx_path.name} has no '{required}' column")
 
     controls: dict = OrderedDict()
+    # A recommendation can follow the subsections of its own section, so the heading above
+    # it is not always its section: look the section up by number.
     section = ""
+    headings: dict[str, str] = {}
     for row in rows:
         rec = str(row[col["Recommendation #"]] or "").strip()
         if not re.match(r"^\d+(\.\d+)+$", rec):
             section = re.sub(r"\s+", " ", str(row[col["Title"]] or "").strip()) or section
+            headings[str(row[col["Section #"]] or "").strip()] = section
             continue
 
         profile = parse_profile(row[col["Profile"]])
@@ -131,7 +135,7 @@ def build_controls(xlsx_path: Path, sg_nist: dict[str, list[str]], v6) -> dict:
 
         entry = OrderedDict([
             ("title", clean_title(row[col["Title"]])),
-            ("section", section),
+            ("section", headings.get(rec.rsplit(".", 1)[0], section)),
             ("sectionNumber", int(rec.split(".")[0])),
             ("profiles", [profile] if profile else []),
             ("assessmentStatus", str(row[col["Assessment Status"]] or "").strip()),

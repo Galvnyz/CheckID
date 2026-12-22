@@ -20,6 +20,10 @@
       "enum": ["windows10"],
       "description": "Graph deviceManagementConfigurationPlatforms value the policies must target."
     },
+    "userScope": {
+      "type": "boolean",
+      "description": "True when the user_ version of a device_ setting satisfies the same rule."
+    },
     "licensingNote": { "type": "string", "minLength": 1 },
     "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } }
   },
@@ -52,6 +56,10 @@
         },
         "valueType": { "type": "string", "enum": ["choice", "integer", "string", "collection", "group", "boolean"] },
         "test": { "$ref": "#/$defs/test" },
+        "childTest": {
+          "$ref": "#/$defs/test",
+          "description": "For a policy with one switch per application: every child setting the policy configures must pass this too."
+        },
         "manualReason": { "type": "string", "minLength": 1, "description": "Why Intune policy data cannot answer this one." },
         "safeguards": { "type": "array", "items": { "type": "string", "pattern": "^\\d+\\.\\d+$" }, "description": "CIS Controls v8 safeguards." },
         "nist800_53": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}-\\d+(\\(\\d+\\))?$" } }
@@ -135,6 +143,16 @@
             "valueSettingDefinitionId": { "$ref": "#/$defs/settingId" },
             "keys": { "type": "array", "minItems": 1, "items": { "type": "string" } },
             "include": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "path", "values"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "jsonProperty" },
+            "path": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "values": { "type": "array", "minItems": 1, "items": { "type": "string" } }
           }
         }
       ]

@@ -113,6 +113,8 @@ All framework mappings are derived from the SCF database, supplemented by manual
 | CIS Power Platform v1.0.1 | `cis-power-platform-v1` | 19 checks | Manual | L1, L2 |
 | CIS Intune for Windows 11 v5.0.1 | `cis-intune-win11-v5` | 419 rules | [Rule catalog](docs/BASELINE-CATALOGS.md) | L1, L2, BL |
 | CIS Intune for Defender Antivirus v1.0.1 | `cis-intune-defender-av-v1` | 55 rules | [Rule catalog](docs/BASELINE-CATALOGS.md) | L1, L2 |
+| CIS Microsoft Edge v5.0.1 | `cis-edge-v5` | 147 rules | [Rule catalog](docs/BASELINE-CATALOGS.md) | L1, L2 |
+| CIS Microsoft Office Enterprise v2.0.0 | `cis-office-enterprise-v2` | 240 rules | [Rule catalog](docs/BASELINE-CATALOGS.md) | L1, L2 |
 | CISA SCuBA | `cisa-scuba` | 54 checks | Manual | |
 | DISA STIG | `stig` | 13 checks | Manual | |
 | EU GDPR | `gdpr` | 11 checks | SCF | |

@@ -12812,6 +12812,196 @@
       }
     },
     {
+      "checkId": "INTUNE-BASELINE-006",
+      "name": "Ensure Intune policies meet the CIS Microsoft Edge Level 1 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-02",
+      "scfAdditional": [
+        "END-02"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "The browser handles most untrusted content and most sign-ins, and its defaults favor convenience over isolation, phishing protection and extension control.",
+      "baseline": {
+        "frameworkId": "cis-edge-v5",
+        "profile": "L1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Create or update Settings Catalog policies for the Microsoft Edge recommendations listed as failing, assign them to a pilot group first, then widen the assignment. Settings that Group Policy already delivers show as not configured in Intune."
+      },
+      "rationale": "Browser hardening only holds when every setting is deployed and assigned. Scoring each recommendation shows which ones no policy covers and which ones a policy sets to a weaker value.",
+      "impact": "A malicious site or extension can read session cookies, saved passwords and page content, which gives an attacker access to Microsoft 365 without a password.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/deployedge/configure-edge-with-intune",
+          "title": "Microsoft Learn — Configure Microsoft Edge policy settings with Microsoft Intune"
+        }
+      ],
+      "effortOverride": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "rationale": "More than a hundred browser settings that users notice: pilot, fix sites that break, then assign broadly."
+      }
+    },
+    {
+      "checkId": "INTUNE-BASELINE-007",
+      "name": "Ensure Intune policies meet the CIS Microsoft Edge Level 2 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-02.5",
+      "scfAdditional": [
+        "CFG-02",
+        "END-02"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Level 2 turns off browser features such as device access and script compilation. They matter most on devices that handle sensitive data.",
+      "baseline": {
+        "frameworkId": "cis-edge-v5",
+        "profile": "L2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Decide which device groups need Level 2, then add its Microsoft Edge settings in separate Settings Catalog policies so that they can be assigned independently of Level 1."
+      },
+      "rationale": "Level 2 adds defense in depth for high-risk users and devices. It is an addition to Level 1, not a replacement for it.",
+      "impact": "Browser features that few people need, such as Bluetooth and USB access for sites, stay available for a malicious page to use.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/deployedge/configure-edge-with-intune",
+          "title": "Microsoft Learn — Configure Microsoft Edge policy settings with Microsoft Intune"
+        }
+      ],
+      "effortOverride": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "rationale": "Level 2 turns browser features off, so it needs a pilot and a decision about which device groups get it."
+      }
+    },
+    {
+      "checkId": "INTUNE-BASELINE-008",
+      "name": "Ensure Intune policies meet the CIS Microsoft Office Level 1 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-02",
+      "scfAdditional": [
+        "END-02"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Office files are a common way to deliver malware. Defaults still allow signed-in users to enable active content, open legacy formats and trust documents from many locations.",
+      "baseline": {
+        "frameworkId": "cis-office-enterprise-v2",
+        "profile": "L1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Create or update Settings Catalog policies for the Office recommendations listed as failing, assign them to a pilot group of users first, then widen the assignment. Settings that Group Policy or Cloud Policy already delivers show as not configured in Intune."
+      },
+      "rationale": "Macro, file block and Protected View settings work together, so one gap weakens the others. Scoring each recommendation shows which ones no policy covers and which ones a policy sets to a weaker value.",
+      "impact": "A user who opens an attachment can run a macro, an embedded object or an old file format parser, which gives an attacker code execution on the device.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ],
+      "effortOverride": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "rationale": "More than two hundred settings across the Office apps, including macro and file blocking rules that can stop business documents: pilot by department."
+      }
+    },
+    {
+      "checkId": "INTUNE-BASELINE-009",
+      "name": "Ensure Intune policies meet the CIS Microsoft Office Level 2 baseline",
+      "category": "BASELINE",
+      "collector": "Intune",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CFG-02.5",
+      "scfAdditional": [
+        "CFG-02",
+        "END-02"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "Level 2 turns off trusted locations and Office features that send content to online services. They matter most for users who handle sensitive data.",
+      "baseline": {
+        "frameworkId": "cis-office-enterprise-v2",
+        "profile": "L2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Intune admin center > Devices > Configuration",
+          "steps": [
+            "Intune admin center",
+            "Devices",
+            "Configuration"
+          ]
+        },
+        "notes": "Decide which user groups need Level 2, then add its Office settings in separate Settings Catalog policies so that they can be assigned independently of Level 1."
+      },
+      "rationale": "Level 2 adds defense in depth for high-risk users and devices. It is an addition to Level 1, not a replacement for it.",
+      "impact": "Files in a trusted location skip macro and Protected View checks, and connected features can send document content to online services.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/intune/intune-service/configuration/settings-catalog",
+          "title": "Microsoft Learn — Use the settings catalog to configure settings"
+        }
+      ],
+      "effortOverride": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 3,
+        "disruptionRisk": true,
+        "disruptionScope": "user-facing",
+        "rationale": "Level 2 turns off trusted locations and connected features, so it needs a pilot and a decision about which user groups get it."
+      }
+    },
+    {
       "checkId": "ENTRA-DISABLED-001",
       "name": "Disabled Member Account Count",
       "category": "DIRECTORY",

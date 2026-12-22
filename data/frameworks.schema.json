@@ -127,7 +127,7 @@
     },
     "sections": {
       "$ref": "#/definitions/groupMap",
-      "description": "Variant of 'groups' used by CIS section-numbered frameworks (e.g. cis-m365-v6). Same shape and coverage contract."
+      "description": "Variant of 'groups' used by CIS section-numbered frameworks (e.g. cis-m365-v6). Same shape and coverage contract. In a framework with 'baselineCatalog', a key can have several parts ('2.11') and covers every recommendation below that number."
     },
     "controls": {
       "$ref": "#/definitions/groupMap",
