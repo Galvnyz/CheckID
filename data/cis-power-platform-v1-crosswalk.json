@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "CIS_Microsoft_Dynamics_365_Power_Platform_v1.0.1.xlsx + CIS_Controls_v8.1_Mapping_to_NIST_SP_800-53_Rev5.csv",
+  "derivation": "NIST 800-53 R5 controls cited by the recommendation, then CIS Controls v8 safeguard -> NIST 800-53 R5",
+  "licensingNote": "Factual fields only (recommendation #, title, section, profile, assessment status, safeguards, cited controls, reference URLs). CIS-authored prose is not redistributed; see LICENSES/CIS-CONSUMER-SIDE.md.",
+  "controls": {
+    "1.1": {
+      "title": "Ensure 'User access to environments is controlled with Security Groups'",
+      "section": "Accounts and Authentication",
+      "sectionNumber": 1,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "3.3"
+      ],
+      "nist800_53": [
+        "AC-3",
+        "AC-5",
+        "AC-6",
+        "MP-2"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/control-user-access"
+        }
+      ]
+    },
+    "1.2": {
+      "title": "Ensure 'User sessions are terminated upon time limit exceeded and user logoff'",
+      "section": "Accounts and Authentication",
+      "sectionNumber": 1,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "AC-12"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/user-session-management"
+        }
+      ]
+    },
+    "1.3": {
+      "title": "Ensure 'Administrative accounts are separate, unassigned, and cloud-only'",
+      "section": "Accounts and Authentication",
+      "sectionNumber": 1,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "5.4"
+      ],
+      "nist800_53": [
+        "AC-6(2)",
+        "AC-6(5)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/create-users#create-a-user-account"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/prevent-elevation-security-role-privilege"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/microsoft-365/admin/add-users/add-users?view=o365-worldwide"
+        }
+      ]
+    },
+    "1.4": {
+      "title": "Ensure 'Multifactor authentication for all users' is 'Enabled'",
+      "section": "Accounts and Authentication",
+      "sectionNumber": 1,
+      "profiles": [
+        "L2"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "6.3"
+      ],
+      "nist800_53": [
+        "IA-2(2)",
+        "IA-2(1)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication?view=o365-worldwide"
+        }
+      ]
+    },
+    "2.1": {
+      "title": "Ensure 'Creation of new trial, production, and sandbox environments' is restricted to 'Administrators'",
+      "section": "Permissions",
+      "sectionNumber": 2,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "AC-6(10)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/control-environment-creation#control-environment-creation-through-powershell"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/create-environment"
+        }
+      ]
+    },
+    "2.2": {
+      "title": "Ensure 'Security roles provide access to the minimum amount of business data required'",
+      "section": "Permissions",
+      "sectionNumber": 2,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "3.3"
+      ],
+      "nist800_53": [
+        "AC-6",
+        "AC-3",
+        "AC-5",
+        "MP-2"
+      ],
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dynamics365/customerengagement/on-premises/developer/security-dev/how-role-based-security-control-access-entities?view=op-9-1"
+        }
+      ]
+    },
+    "2.3": {
+      "title": "Ensure 'Set blocked file extensions' is configured to match the enterprise block list",
+      "section": "Permissions",
+      "sectionNumber": 2,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "AC-4"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/settings-privacy-security"
+        }
+      ]
+    },
+    "2.4": {
+      "title": "Ensure 'Access to the environment is restricted by location'",
+      "section": "Permissions",
+      "sectionNumber": 2,
+      "profiles": [
+        "L2"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "AC-2(11)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/azure/active-directory/conditional-access/howto-conditional-access-policy-location#create-a-conditional-access-policy"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/restrict-access-online-trusted-ip-rules"
+        }
+      ]
+    },
+    "2.5": {
+      "title": "Ensure 'Cross-tenant isolation is enabled for Power Platform Apps and Flows'",
+      "section": "Permissions",
+      "sectionNumber": 2,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "AC-4"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/cross-tenant-restrictions"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/tenant-restrictions"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/tenant-restrictions#admin-experience"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges?view=o365-worldwide"
+        }
+      ]
+    },
+    "3.1": {
+      "title": "Ensure 'Environments with Critical Data are Encrypted with Customer Managed Keys'",
+      "section": "Data Management",
+      "sectionNumber": 3,
+      "profiles": [
+        "L2"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "3.11"
+      ],
+      "nist800_53": [
+        "SA-9(6)",
+        "IA-5(1)",
+        "SC-28",
+        "SC-28(1)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/data-encryption"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/manage-encryption-key"
+        }
+      ]
+    },
+    "3.2": {
+      "title": "Ensure 'Extract customer data privileges from Microsoft Dynamics 365 is controlled'",
+      "section": "Data Management",
+      "sectionNumber": 3,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "3.3"
+      ],
+      "nist800_53": [
+        "AC-6",
+        "AC-3",
+        "AC-5",
+        "MP-2"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/create-edit-security-role"
+        }
+      ]
+    },
+    "3.3": {
+      "title": "Ensure 'Dynamics 365 restricts incoming email actions for public queue mailboxes'",
+      "section": "Data Management",
+      "sectionNumber": 3,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "SI-10(5)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/dynamics365/outlook-addin/user-guide/set-option-automatically-track-incoming-outlook-email"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/dynamics365/outlook-addin/user-guide/overview-tracking-records"
+        }
+      ]
+    },
+    "3.4": {
+      "title": "Ensure 'DLP policies are enabled and restrict the connectors usage'",
+      "section": "Data Management",
+      "sectionNumber": 3,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "AC-4"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/create-dlp-policy"
+        }
+      ]
+    },
+    "4.1": {
+      "title": "Ensure 'System Administrator security role changes are reviewed periodically'",
+      "section": "Logging and Auditing",
+      "sectionNumber": 4,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "6.8"
+      ],
+      "nist800_53": [
+        "AC-6(7)",
+        "AC-2",
+        "AC-5",
+        "AC-6",
+        "AC-6(1)",
+        "AU-9(4)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/database-security"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/security-roles-privileges"
+        }
+      ]
+    },
+    "4.2": {
+      "title": "Ensure 'Environment Activity logging is Enabled'",
+      "section": "Logging and Auditing",
+      "sectionNumber": 4,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [
+        "8.2"
+      ],
+      "nist800_53": [
+        "AU-12",
+        "AU-2",
+        "AU-7"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/enable-use-comprehensive-auditing#enable-auditing"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/system-settings-dialog-box-auditing-tab"
+        },
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/admin/logging-powerapps"
+        }
+      ]
+    },
+    "4.3": {
+      "title": "Ensure 'App creation notification is enabled in the environment'",
+      "section": "Logging and Auditing",
+      "sectionNumber": 4,
+      "profiles": [
+        "L1"
+      ],
+      "assessmentStatus": "Manual",
+      "safeguards": [],
+      "nist800_53": [
+        "SI-4(5)"
+      ],
+      "references": [
+        {
+          "url": "https://docs.microsoft.com/en-us/power-platform/guidance/adoption/sharing-alerts"
+        }
+      ]
+    }
+  }
+}

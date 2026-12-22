@@ -26,6 +26,9 @@
         "E5-L1"
       ],
       "cisaScubaControlId": "MS.AAD.7.3v1",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "1.3"
+      },
       "remediation": {
         "portal": {
           "path": "Entra admin center > Users > New user > Create user (cloud identity)",
@@ -292,6 +295,9 @@
         "E3-L1",
         "E5-L1"
       ],
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "1.3"
+      },
       "remediation": {
         "portal": {
           "path": "M365 admin center > Users > Active users > Licenses",
@@ -3498,6 +3504,9 @@
       ],
       "cisaScubaControlId": "MS.AAD.3.2v2",
       "stigControlId": "V-270233",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "1.4"
+      },
       "remediation": {
         "notes": "Security Defaults enforces MFA for all users. For granular control, disable Security Defaults and create Conditional Access policies"
       },
@@ -13100,6 +13109,9 @@
         "E3-L2",
         "E5-L2"
       ],
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "2.4"
+      },
       "remediation": {
         "portal": {
           "path": "Entra admin center > Protection > Conditional Access > New policy > Conditions > Locations (countries) > Grant > Block access",
@@ -13505,6 +13517,893 @@
           "title": "Microsoft Learn — Automated investigation and response in Microsoft Defender XDR"
         }
       ]
+    },
+    {
+      "checkId": "PP-ENVCREATE-001",
+      "name": "Ensure production and sandbox Power Platform environment creation is restricted to administrators",
+      "category": "ENVCREATE",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CHG-04",
+      "scfAdditional": [
+        "IAC-21"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Users who create their own environments can sidestep the DLP policies and security settings that admins apply to governed environments.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.1.1v1",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "2.1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Tenant settings > Environment assignments: Production > Only specific admins",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Tenant settings",
+            "Environment assignments: Production",
+            "Only specific admins"
+          ]
+        },
+        "notes": "The tenant setting is disableEnvironmentCreationByNonAdminUsers."
+      },
+      "rationale": "An environment is a security boundary: it has its own data, connections and role assignments. When only administrators can create one, every environment starts with the policies the organization expects.",
+      "impact": "Ungoverned environments appear with no DLP policy, no owner of record and no monitoring, and business data moves into them without anyone noticing.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/control-environment-creation",
+          "title": "Microsoft Learn — Control environment creation and management"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/tenant-settings",
+          "title": "Microsoft Learn — Tenant settings"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ENVCREATE-002",
+      "name": "Ensure Power Platform trial environment creation is restricted to administrators",
+      "category": "ENVCREATE",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CHG-04",
+      "scfAdditional": [
+        "IAC-21"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Trial environments created by users fall outside environment governance and can bypass DLP policies.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.1.2v1",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "2.1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Tenant settings > Environment assignments: Trial > Only specific admins",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Tenant settings",
+            "Environment assignments: Trial",
+            "Only specific admins"
+          ]
+        },
+        "notes": "The tenant setting is disableTrialEnvironmentCreationByNonAdminUsers."
+      },
+      "rationale": "Trial environments are easy to create and easy to forget. They hold the same connectors and can reach the same data as a production environment, so they need the same gate.",
+      "impact": "A user can start a trial, connect it to business data and leave it unmonitored until it expires.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/control-environment-creation",
+          "title": "Microsoft Learn — Control environment creation and management"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/tenant-settings",
+          "title": "Microsoft Learn — Tenant settings"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-DLP-001",
+      "name": "Ensure a DLP policy restricts connector access in the default Power Platform environment",
+      "category": "DLP",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "NET-17",
+      "scfAdditional": [
+        "NET-04"
+      ],
+      "impactSeverity": "High",
+      "impactRationale": "Every user can build in the default environment; without a DLP policy any connector can move business data to consumer services.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.2.1v1",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "3.4"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Security > Data and privacy > Data policy > New policy",
+          "steps": [
+            "Power Platform admin center",
+            "Security",
+            "Data and privacy",
+            "Data policy",
+            "New policy"
+          ]
+        },
+        "notes": "Scope the policy to the default environment or to all environments, and move non-business connectors out of the Business group."
+      },
+      "rationale": "Data policies decide which connectors can be used together in one app or flow. The default environment matters most because every licensed user is a maker there and that cannot be turned off.",
+      "impact": "A single flow can copy SharePoint, Exchange or Dataverse content to a personal storage or social media account.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
+          "title": "Microsoft Learn — Data policies"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy",
+          "title": "Microsoft Learn — Implement a data policy strategy"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/secure-default-environment",
+          "title": "Microsoft Learn — Secure the default environment"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.DS-02"
+        }
+      }
+    },
+    {
+      "checkId": "PP-DLP-002",
+      "name": "Ensure every non-default Power Platform environment has at least one DLP policy",
+      "category": "DLP",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "NET-17",
+      "scfAdditional": [
+        "NET-04"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Environments without a DLP policy let apps and flows combine business and non-business connectors freely, enabling data exfiltration.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.2.2v1",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "3.4"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Security > Data and privacy > Data policy > New policy",
+          "steps": [
+            "Power Platform admin center",
+            "Security",
+            "Data and privacy",
+            "Data policy",
+            "New policy"
+          ]
+        },
+        "notes": "Add a policy scoped to all environments, or add each uncovered environment to an existing policy."
+      },
+      "rationale": "An environment with no data policy allows every connector in every combination. One tenant-wide baseline policy closes that gap for environments created later as well.",
+      "impact": "Makers in an uncovered environment can send business data to any service that has a connector.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention",
+          "title": "Microsoft Learn — Data policies"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy",
+          "title": "Microsoft Learn — Implement a data policy strategy"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.DS-02"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ISOLATION-001",
+      "name": "Ensure Power Platform tenant isolation is enabled",
+      "category": "ISOLATION",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "NET-04.1",
+      "scfAdditional": [
+        "NET-04",
+        "IAC-20"
+      ],
+      "impactSeverity": "High",
+      "impactRationale": "Without tenant isolation, connectors can authenticate to other tenants, allowing accidental or malicious cross-tenant data movement.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.3.1v1",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "2.5"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Security > Identity and access > Tenant isolation > Restrict cross-tenant connections",
+          "steps": [
+            "Power Platform admin center",
+            "Security",
+            "Identity and access",
+            "Tenant isolation",
+            "Restrict cross-tenant connections"
+          ]
+        },
+        "notes": "Add exceptions for trusted partner tenants before turning isolation on, or existing cross-tenant connections stop working."
+      },
+      "rationale": "Tenant isolation blocks connections that use Microsoft Entra credentials from another tenant, in both directions. It is off by default.",
+      "impact": "A user can sign a connector in to a tenant they control and move business data there, or an outside maker can reach in with credentials from this tenant.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/cross-tenant-restrictions",
+          "title": "Microsoft Learn — Restrict cross-tenant inbound and outbound access"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.IR-01"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ISOLATION-002",
+      "name": "Ensure the Power Platform cross-tenant connection allowlist contains only trusted tenants",
+      "category": "ISOLATION",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "NET-04.1",
+      "scfAdditional": [
+        "NET-04",
+        "IAC-20"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Each allowlisted tenant is an approved path for data to leave or enter through connectors, so the list needs periodic review.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.3.2v1",
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Security > Identity and access > Tenant isolation > Tenant isolation exceptions",
+          "steps": [
+            "Power Platform admin center",
+            "Security",
+            "Identity and access",
+            "Tenant isolation",
+            "Tenant isolation exceptions"
+          ]
+        },
+        "notes": "Confirm that every allowed tenant and direction still belongs to a trusted partner, and remove the rest."
+      },
+      "rationale": "Exceptions outlive the projects that needed them. Each one bypasses tenant isolation for a whole tenant, so the list should be short and owned.",
+      "impact": "A forgotten exception keeps a data path open to a former partner or to a tenant nobody recognizes.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/cross-tenant-restrictions",
+          "title": "Microsoft Learn — Restrict cross-tenant inbound and outbound access"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.IR-01"
+        }
+      }
+    },
+    {
+      "checkId": "PP-CSP-001",
+      "name": "Ensure Content Security Policy is enforced for model-driven and canvas Power Apps",
+      "category": "CSP",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "TDA-18",
+      "scfAdditional": [
+        "CFG-03.3"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Content Security Policy limits the scripts and frames an app can load, reducing exposure to cross-site scripting and clickjacking.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.4.1v1",
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Settings > Product > Privacy + Security > Enforce content security policy",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Settings",
+            "Product",
+            "Privacy + Security",
+            "Enforce content security policy"
+          ]
+        },
+        "notes": "Set it separately for model-driven and canvas apps. Test in a development environment, then use report-only mode in production before enforcing."
+      },
+      "rationale": "A content security policy tells the browser which sites may frame an app and which sources it may load from. Each Dataverse environment has its own setting, so new environments need it turned on too.",
+      "impact": "An attacker can frame an app on a site they control and trick a signed-in user into actions they did not intend.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/content-security-policy",
+          "title": "Microsoft Learn — Content security policy"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.PS-01"
+        },
+        "soc2": {
+          "controlId": "CC6.8"
+        }
+      }
+    },
+    {
+      "checkId": "PP-PORTALS-001",
+      "name": "Ensure Power Pages site creation is restricted to administrators",
+      "category": "PORTALS",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "CHG-04",
+      "scfAdditional": [
+        "IAC-21"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Power Pages sites can be exposed to anonymous internet users; letting any user create one risks publishing internal data.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.5.1v1",
+      "remediation": {
+        "powershell": {
+          "command": "$settings = Get-TenantSettings\n$settings.disablePortalsCreationByNonAdminUsers = $true\nSet-TenantSettings -RequestBody $settings",
+          "module": "Microsoft.PowerApps.Administration.PowerShell",
+          "requiresAdmin": true
+        },
+        "notes": "Sign in with Add-PowerAppsAccount as a Power Platform administrator first."
+      },
+      "rationale": "A Power Pages site puts Dataverse data on a public website. Creating one is a publishing decision, so it belongs with administrators.",
+      "impact": "A user can publish a site whose table permissions expose internal records to anyone on the internet.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/list-tenantsettings",
+          "title": "Microsoft Learn — List tenant settings"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/powerapps-powershell",
+          "title": "Microsoft Learn — PowerShell support for Power Apps and Power Automate"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-SHARE-001",
+      "name": "Ensure 'Share with everyone' is disabled for Power Apps",
+      "category": "SHARE",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": true,
+      "licensing": "E3",
+      "scfPrimary": "IAC-20",
+      "scfAdditional": [
+        "IAC-21"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Sharing an app with everyone exposes it, and any data its connections reach, to every user in the tenant.",
+      "cisaScubaControlId": "MS.POWERPLATFORM.6.1v1",
+      "remediation": {
+        "powershell": {
+          "command": "$settings = Get-TenantSettings\n$settings.powerPlatform.powerApps.disableShareWithEveryone = $true\nSet-TenantSettings -RequestBody $settings",
+          "module": "Microsoft.PowerApps.Administration.PowerShell",
+          "requiresAdmin": true
+        },
+        "notes": "Sign in with Add-PowerAppsAccount as a Power Platform administrator first."
+      },
+      "rationale": "Apps should be shared with the security group that needs them. Sharing with everyone also covers accounts created later, and nobody reviews it again.",
+      "impact": "An app built for one team, with its connections, becomes available to every account in the tenant, including a compromised one.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/list-tenantsettings",
+          "title": "Microsoft Learn — List tenant settings"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/powerapps-powershell",
+          "title": "Microsoft Learn — PowerShell support for Power Apps and Power Automate"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ENVACCESS-001",
+      "name": "Ensure access to Power Platform environments is limited with security groups",
+      "category": "ENVACCESS",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-20",
+      "scfAdditional": [
+        "IAC-21"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Without a security group, every licensed user in the tenant is added to a Dataverse environment and becomes a candidate for its roles.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "1.1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Edit > Security group",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Edit",
+            "Security group"
+          ]
+        },
+        "notes": "The default environment and developer environments cannot have a security group. Protect the default environment with a data policy instead."
+      },
+      "rationale": "A security group on the environment makes membership deliberate: only its members can be enabled as users there, whatever roles are assigned later.",
+      "impact": "One mistaken role assignment, or one compromised account anywhere in the tenant, is enough to reach the data in the environment.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/control-user-access",
+          "title": "Microsoft Learn — Control user access to environments with security groups and licenses"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-SESSION-001",
+      "name": "Ensure Dataverse environments enforce a session timeout and an inactivity timeout",
+      "category": "SESSION",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-25",
+      "scfAdditional": [
+        "IAC-24"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Without an environment timeout, an app session can stay open on an unattended or shared device.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "1.2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Settings > Product > Privacy + Security > Session Expiration",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Settings",
+            "Product",
+            "Privacy + Security",
+            "Session Expiration"
+          ]
+        },
+        "notes": "Set a custom session timeout and turn on the inactivity timeout for each Dataverse environment. Both are off by default. Conditional Access sign-in frequency can cover the same risk for all apps."
+      },
+      "rationale": "Business apps show customer and financial records. Ending idle sessions limits what someone can do with a device left unlocked or a session taken from it.",
+      "impact": "Anyone with access to the device keeps working as the signed-in user until the Microsoft Entra session ends.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/user-session-management",
+          "title": "Microsoft Learn — Security enhancements: User session and access management"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/settings-privacy-security",
+          "title": "Microsoft Learn — Manage privacy and security settings"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-03"
+        },
+        "soc2": {
+          "controlId": "CC6.1"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ROLES-001",
+      "name": "Ensure Dataverse security roles grant only the access each job needs",
+      "category": "ROLES",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21",
+      "scfAdditional": [
+        "IAC-20"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Broad security roles give users read or write access to business records that their job does not require.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "2.2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Settings > Users + permissions > Security roles",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Settings",
+            "Users + permissions",
+            "Security roles"
+          ]
+        },
+        "notes": "Review custom roles for organization-level access, and prefer business-unit or user-level access. Copy a built-in role instead of widening one."
+      },
+      "rationale": "Dataverse grants the union of all roles a user holds, and each privilege has a depth from user to organization. Roles need review because access only ever accumulates.",
+      "impact": "A compromised or careless account can read, change or delete records across the whole organization.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/security-roles-privileges",
+          "title": "Microsoft Learn — Security roles and privileges"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ROLES-002",
+      "name": "Ensure Dataverse roles that can export customer data are limited",
+      "category": "ROLES",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-21",
+      "scfAdditional": [
+        "DCH-14"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Export, print and offline privileges let a user take customer records out of Dataverse in bulk.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "3.2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Settings > Users + permissions > Security roles > Select the role > Privacy-related privileges",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Settings",
+            "Users + permissions",
+            "Security roles",
+            "Select the role",
+            "Privacy-related privileges"
+          ]
+        },
+        "notes": "Check Export to Excel, Go Offline, Print, Mail Merge and Sync to Outlook. Keep them only on roles that need them."
+      },
+      "rationale": "Being able to view a record and being able to export thousands of them are different risks. Dataverse groups the bulk privileges so that they can be granted separately.",
+      "impact": "A departing employee or an attacker with one account can export the customer base in a single step.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/privacy-related-privileges",
+          "title": "Microsoft Learn — Privacy-related privileges"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/security-roles-privileges",
+          "title": "Microsoft Learn — Security roles and privileges"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ROLES-003",
+      "name": "Ensure System Administrator role assignments in Dataverse are reviewed periodically",
+      "category": "ROLES",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "IAC-17",
+      "scfAdditional": [
+        "IAC-21.3"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "System Administrator has full access to all data and settings in an environment, and assignments are rarely removed.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "4.1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Settings > Users + permissions > Security roles > System Administrator > Members",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Settings",
+            "Users + permissions",
+            "Security roles",
+            "System Administrator",
+            "Members"
+          ]
+        },
+        "notes": "Record the review date and reviewer. Include application users and members that come from teams."
+      },
+      "rationale": "The role overrides every other permission in the environment. A regular review is the only control that catches assignments left over from a project or a former job.",
+      "impact": "An account that no longer needs the role still has it, and compromising that account exposes every table in the environment.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/security-roles-privileges",
+          "title": "Microsoft Learn — Security roles and privileges"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/database-security",
+          "title": "Microsoft Learn — Configure user security in an environment"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.AA-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ATTACHMENT-001",
+      "name": "Ensure Dataverse environments block dangerous attachment file types",
+      "category": "ATTACHMENT",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "END-04",
+      "scfAdditional": [
+        "CFG-05"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "If the blocked extension list is shortened, users can upload executable files and share them through business records.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "2.3"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Settings > Product > Privacy + Security > Block these file extensions",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Settings",
+            "Product",
+            "Privacy + Security",
+            "Block these file extensions"
+          ]
+        },
+        "notes": "Keep the Microsoft default list as a minimum and add the types your organization blocks in email."
+      },
+      "rationale": "Attachments on records and notes bypass the mail gateway. The environment list is what stops scripts and executables from being stored next to business data.",
+      "impact": "An attacker uploads a malicious file through a form or portal and a colleague opens it from a trusted record.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/settings-privacy-security",
+          "title": "Microsoft Learn — Manage privacy and security settings"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.PS-05"
+        }
+      }
+    },
+    {
+      "checkId": "PP-CMK-001",
+      "name": "Ensure environments that hold critical data use a customer-managed encryption key",
+      "category": "CMK",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E5",
+      "scfPrimary": "CRY-09",
+      "scfAdditional": [
+        "CRY-05",
+        "CRY-09.7"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "With Microsoft-managed keys the organization cannot revoke access to its data at rest by revoking the key.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "3.1"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Security > Data and privacy > Customer-managed encryption key",
+          "steps": [
+            "Power Platform admin center",
+            "Security",
+            "Data and privacy",
+            "Customer-managed encryption key"
+          ]
+        },
+        "notes": "Needs an Azure Key Vault key, Managed Environments and a qualifying licence such as Microsoft 365 E5. The environment is unavailable while the key is applied, and losing access to the key locks it, so plan downtime and key recovery first."
+      },
+      "rationale": "Dataverse data is always encrypted at rest. A customer-managed key adds control over rotation and revocation, which some regulators and contracts require.",
+      "impact": "The organization cannot show that it controls the keys for regulated data, and cannot lock the data by revoking a key.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/customer-managed-key",
+          "title": "Microsoft Learn — Manage your customer-managed encryption key"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.DS-01"
+        }
+      },
+      "effortOverride": {
+        "complexity": 4,
+        "isPhased": true,
+        "phaseCount": 2,
+        "disruptionRisk": true,
+        "disruptionScope": "service",
+        "rationale": "Needs an Azure Key Vault, an enterprise policy and a managed environment. Applying the key disables the environment while data is encrypted, and losing the key can mean data loss. Test on a copy of the environment before production."
+      }
+    },
+    {
+      "checkId": "PP-EMAIL-001",
+      "name": "Ensure Dynamics 365 queues do not turn every incoming email into a record",
+      "category": "EMAIL",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "TDA-18",
+      "scfAdditional": [
+        "END-08"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "A public queue mailbox that converts all email lets anyone on the internet write records into the system.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "3.3"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Copilot Service admin center > Customer support > Queues > Basic queues > Select the queue > Convert Incoming Email To Activities",
+          "steps": [
+            "Copilot Service admin center",
+            "Customer support",
+            "Queues",
+            "Basic queues",
+            "Select the queue",
+            "Convert Incoming Email To Activities"
+          ]
+        },
+        "notes": "Pick a value that limits conversion to replies or known senders instead of all messages. Applies only where Dynamics 365 or email queues are in use."
+      },
+      "rationale": "Email to a queue address becomes an activity record that staff open and act on. Limiting which messages are converted keeps spam and phishing out of the case workflow.",
+      "impact": "Phishing and junk mail arrive as normal looking records inside a business app, where mail warnings are not shown.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/set-up-queues-manage-activities-cases",
+          "title": "Microsoft Learn — Create and manage basic queues"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.PS-01"
+        },
+        "soc2": {
+          "controlId": "CC6.8"
+        }
+      }
+    },
+    {
+      "checkId": "PP-AUDIT-001",
+      "name": "Ensure Dataverse auditing is turned on for each environment",
+      "category": "AUDIT",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "MON-02",
+      "scfAdditional": [
+        "MON-03"
+      ],
+      "impactSeverity": "Medium",
+      "impactRationale": "Until auditing is started for an environment, changes to business records and user access leave no history.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "4.2"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Power Platform admin center > Manage > Environments > Select the environment > Settings > Audit and logs > Audit settings > Start Auditing",
+          "steps": [
+            "Power Platform admin center",
+            "Manage",
+            "Environments",
+            "Select the environment",
+            "Settings",
+            "Audit and logs",
+            "Audit settings",
+            "Start Auditing"
+          ]
+        },
+        "notes": "Turn on Start Auditing, Log access and Read logs, and set a retention period. Then turn auditing on for the tables that hold sensitive data. Read logs reach Microsoft Purview only from production environments and need a qualifying licence."
+      },
+      "rationale": "An investigation needs to know who read, changed or exported a record. That history only exists from the moment auditing is started.",
+      "impact": "After an incident the organization cannot say which records were viewed or changed, and may have to report the worst case.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/manage-dataverse-auditing",
+          "title": "Microsoft Learn — Manage Dataverse auditing"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "PR.PS-04"
+        }
+      }
+    },
+    {
+      "checkId": "PP-ALERT-001",
+      "name": "Ensure administrators are notified when a new app is created",
+      "category": "ALERT",
+      "collector": "PowerPlatform",
+      "hasAutomatedCheck": false,
+      "licensing": "E3",
+      "scfPrimary": "MON-01.4",
+      "scfAdditional": [
+        "MON-16.4"
+      ],
+      "impactSeverity": "Low",
+      "impactRationale": "New apps can connect to business data on the day they are made, and nobody reviews them unless someone is told.",
+      "cisBenchmarkControlIds": {
+        "cis-power-platform-v1": "4.3"
+      },
+      "remediation": {
+        "portal": {
+          "path": "Microsoft Purview portal > Solutions > Audit > Search > Activities: Created app",
+          "steps": [
+            "Microsoft Purview portal",
+            "Solutions",
+            "Audit",
+            "Search",
+            "Activities: Created app"
+          ]
+        },
+        "notes": "Schedule the search or build a flow on the Power Platform for Admins connector, for example with the CoE Starter Kit, that notifies an administrator."
+      },
+      "rationale": "Makers do not ask before creating an app. A notification gives administrators the chance to check its owner, sharing and connectors while it is still small.",
+      "impact": "An app with risky connectors or sharing spreads through the organization before anyone looks at it.",
+      "references": [
+        {
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/activity-logging-auditing/activity-logs-power-apps",
+          "title": "Microsoft Learn — View Power Apps activity logs"
+        }
+      ],
+      "frameworkOverrides": {
+        "nist-csf": {
+          "controlId": "DE.AE-06"
+        }
+      }
     }
   ]
 }

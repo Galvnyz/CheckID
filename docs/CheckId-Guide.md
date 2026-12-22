@@ -100,6 +100,7 @@ All CheckIds live in `data/registry.json` (schema v2.0.0). Each entry contains:
 | `Intune` | `Intune/Get-IntuneSecurityConfig.ps1` | Intune |
 | `SharePoint` | `Collaboration/Get-SharePointSecurityConfig.ps1` | Collaboration |
 | `Teams` | `Collaboration/Get-TeamsSecurityConfig.ps1` | Collaboration |
+| `PowerPlatform` | `PowerPlatform/Get-PowerPlatformSecurityConfig.ps1` | Power Platform |
 
 ## Supported Frameworks
 
