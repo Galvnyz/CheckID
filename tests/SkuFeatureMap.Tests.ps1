@@ -105,12 +105,15 @@ Describe 'SKU Feature Map Integrity' {
             }
         }
 
-        It 'Every feature group has non-empty servicePlans and detectionChecks arrays' {
+        It 'Every feature group has a service plan, and detection checks or a note on what to look at' {
             foreach ($key in $groupKeys) {
-                $featureGroups.$key.servicePlans.Count | Should -BeGreaterOrEqual 1 `
+                $group = $featureGroups.$key
+                $group.servicePlans.Count | Should -BeGreaterOrEqual 1 `
                     -Because "'$key' must have at least one service plan"
-                $featureGroups.$key.detectionChecks.Count | Should -BeGreaterOrEqual 1 `
-                    -Because "'$key' must have at least one detection check"
+                if (-not $group.detectionChecks.Count) {
+                    $group.kind | Should -Be 'feature' -Because "'$key' is a setting, so checks measure it"
+                    $group.presenceNote | Should -Not -BeNullOrEmpty -Because "no check covers '$key'"
+                }
             }
         }
     }
@@ -135,6 +138,15 @@ Describe 'SKU Feature Map Integrity' {
     # --- Licensing ---
 
     Context 'Service plans' {
+        BeforeDiscovery {
+            # Copilot is an add-on. The published list predates the summer 2026 change that added
+            # Remote Help to E3 and E5, and Endpoint Privilege Management to E5.
+            $soldApart = 'remote-help', 'endpoint-privilege-management', 'microsoft-365-copilot'
+            $e5Only = 'defender-identity', 'attack-simulation-training', 'safe-documents', 'privileged-access-management',
+                'endpoint-dlp', 'insider-risk-management', 'communication-compliance', 'ediscovery-premium',
+                'audit-premium', 'records-management', 'customer-key'
+        }
+
         It 'Every servicePlans and includedPlans name is one that Microsoft publishes' {
             $used = @($groupKeys | ForEach-Object { $featureGroups.$_.servicePlans }) + $skuTiers.E3.includedPlans + $skuTiers.E5.includedPlans
             $used | Sort-Object -Unique | Where-Object { $_ -cnotin $published.servicePlans } | Should -BeNullOrEmpty `
@@ -143,15 +155,15 @@ Describe 'SKU Feature Map Integrity' {
 
         # Without: the features a product does not include. Everything else must match.
         It '<Product> includes the expected features' -ForEach @(
-            @{ Product = 'Microsoft 365 E5'; Sku = 'SPE_E5'; Without = @() }
-            @{ Product = 'Microsoft 365 GCC G5'; Sku = 'M365_G5_GCC'; Without = @() }
-            @{ Product = 'Microsoft 365 E5 GCC High'; Sku = 'SPE_E5_USGOV_GCCHIGH'; Without = @() }
+            @{ Product = 'Microsoft 365 E5'; Sku = 'SPE_E5'; Without = @($soldApart) }
+            @{ Product = 'Microsoft 365 GCC G5'; Sku = 'M365_G5_GCC'; Without = @($soldApart) + 'windows-autopatch', 'privileged-access-management' }
+            @{ Product = 'Microsoft 365 E5 GCC High'; Sku = 'SPE_E5_USGOV_GCCHIGH'; Without = @($soldApart) + 'windows-autopatch', 'privileged-access-management' }
             # The published list predates the summer 2026 change that added Defender for Office 365 Plan 1 to E3
-            @{ Product = 'Microsoft 365 E3'; Sku = 'SPE_E3'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security' }
-            @{ Product = 'Microsoft 365 A3'; Sku = 'M365EDU_A3_FACULTY'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security' }
-            @{ Product = 'Microsoft 365 G3 GCC'; Sku = 'M365_G3_GOV'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security' }
-            @{ Product = 'Microsoft 365 Business Premium'; Sku = 'SPB'; Without = 'privileged-identity-management', 'identity-protection', 'defender-priority-accounts', 'defender-cloud-apps', 'customer-lockbox', 'power-bi-security' }
-            @{ Product = 'Microsoft 365 F3'; Sku = 'SPE_F1'; Without = 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'dlp-policies', 'customer-lockbox', 'power-bi-security' }
+            @{ Product = 'Microsoft 365 E3'; Sku = 'SPE_E3'; Without = @($soldApart) + $e5Only + 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security' }
+            @{ Product = 'Microsoft 365 A3'; Sku = 'M365EDU_A3_FACULTY'; Without = @($soldApart) + $e5Only + 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security', 'windows-autopatch' }
+            @{ Product = 'Microsoft 365 G3 GCC'; Sku = 'M365_G3_GOV'; Without = @($soldApart) + $e5Only + 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'customer-lockbox', 'power-bi-security', 'windows-autopatch' }
+            @{ Product = 'Microsoft 365 Business Premium'; Sku = 'SPB'; Without = @($soldApart) + $e5Only + 'privileged-identity-management', 'identity-protection', 'defender-priority-accounts', 'defender-cloud-apps', 'customer-lockbox', 'power-bi-security', 'windows-autopatch' }
+            @{ Product = 'Microsoft 365 F3'; Sku = 'SPE_F1'; Without = @($soldApart) + $e5Only + 'privileged-identity-management', 'identity-protection', 'defender-safe-attachments', 'defender-safe-links', 'defender-antiphishing', 'defender-priority-accounts', 'defender-cloud-apps', 'defender-endpoint', 'dlp-policies', 'customer-lockbox', 'power-bi-security' }
         ) {
             $plans = $published.products.$Sku
             $plans | Should -Not -BeNullOrEmpty

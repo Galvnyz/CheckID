@@ -5,6 +5,20 @@ All notable changes to the CheckID module will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Fifteen more features in the license map** ([Galvnyz/M365-Assess#1399](https://github.com/Galvnyz/M365-Assess/issues/1399)). `data/sku-feature-map.json` is now v2.3.0. A tenant that pays for Microsoft 365 E5 and ignores these saw no gap before.
+  - Security: Defender for Identity, Attack Simulation Training, Safe Documents, Privileged Access Management, Windows Autopatch, Remote Help and Endpoint Privilege Management.
+  - Compliance: Endpoint DLP, Insider Risk Management, Communication Compliance, eDiscovery (Premium), Audit (Premium), Records Management and Customer Key.
+  - Productivity: Microsoft 365 Copilot.
+  - `presenceNote` names the API and permission, the cmdlet, or the place in the portal that shows each one.
+
+### Changed
+
+- `detectionChecks` in the license map can be empty for a feature that no check covers yet. A setting still needs at least one.
+
 ## [3.9.0] - 2026-12-22
 
 ### Added
