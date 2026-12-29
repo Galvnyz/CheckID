@@ -14,6 +14,7 @@ is more useful than a red build.
 """
 import argparse
 import json
+import random
 import sys
 import time
 import urllib.error
@@ -23,7 +24,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 MARKER = "<!-- broken-links -->"
-WORKERS = 12
+WORKERS = 6
+TRIES = 3
+# A site that gets many requests answers 429. That says nothing about the page.
+SLOW_DOWN = 429
+SLOW_DOWN_TRIES = 6
 # These sites answer a script with 403 even when the page exists.
 REFUSES_SCRIPTS = ("https://github.com/", "https://www.cisecurity.org/")
 
@@ -39,11 +44,30 @@ def links(registry: dict) -> dict[str, list[str]]:
     return found
 
 
+class Pause:
+    """All workers wait when a site asks to slow down."""
+
+    def __init__(self):
+        self.until = 0.0
+
+    def ask(self, seconds: str | None) -> None:
+        wait = int(seconds) if (seconds or "").isdigit() else 15
+        self.until = max(self.until, time.monotonic() + min(max(wait, 1), 60))
+
+    def wait(self) -> None:
+        while (left := self.until - time.monotonic()) > 0:
+            time.sleep(left + random.random())
+
+
+pause = Pause()
+
+
 def status(url: str) -> int:
     """HTTP status after redirects, or 0 when there was no answer."""
-    code = 0
-    for attempt in range(3):
+    code = tries = slowed = 0
+    while tries < TRIES and slowed < SLOW_DOWN_TRIES:
         for method in ("HEAD", "GET"):
+            pause.wait()
             request = urllib.request.Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 (link check)"})
             try:
                 with urllib.request.urlopen(request, timeout=30) as response:
@@ -52,25 +76,35 @@ def status(url: str) -> int:
                 code = error.code
                 if code in (404, 410):
                     return code
+                if code == SLOW_DOWN:
+                    pause.ask(error.headers.get("Retry-After"))
+                    break
             except (urllib.error.URLError, TimeoutError, ConnectionError):
                 code = 0
-        time.sleep(2 * (attempt + 1))
+        if code == SLOW_DOWN:
+            slowed += 1
+        else:
+            tries += 1
+            time.sleep(2 * tries)
     return code
 
 
-def check(found: dict[str, list[str]], ask=status) -> dict[str, int]:
-    """{url: status} for each link that does not work."""
+def check(found: dict[str, list[str]], ask=status) -> tuple[dict[str, int], list[str]]:
+    """{url: status} for each link that does not work, and the links that could not be tested."""
     with ThreadPoolExecutor(WORKERS) as pool:
         answers = dict(zip(found, pool.map(ask, found)))
-    return {url: code for url, code in answers.items()
-            if code != 200 and not (code == 403 and url.startswith(REFUSES_SCRIPTS))}
+    broken = {url: code for url, code in answers.items()
+              if code not in (200, SLOW_DOWN) and not (code == 403 and url.startswith(REFUSES_SCRIPTS))}
+    return broken, [url for url, code in answers.items() if code == SLOW_DOWN]
 
 
-def markdown(found: dict, broken: dict[str, int]) -> str:
+def markdown(found: dict, broken: dict[str, int], untested=()) -> str:
     lines = [MARKER, "### Reference links", ""]
+    note = [f"{len(untested)} not tested, because the site limits how many requests it answers.", ""] if untested else []
     if not broken:
-        return "\n".join([*lines, f"All {len(found)} links work."]) + "\n"
-    lines += [f"{len(broken)} of {len(found)} links do not work.", "", "| Status | Link | Checks |", "|---:|---|---|"]
+        tested = len(found) - len(untested)
+        return "\n".join([*lines, *note, f"All {tested} {'tested ' if untested else ''}links work."]) + "\n"
+    lines += [*note, f"{len(broken)} of {len(found)} links do not work.", "", "| Status | Link | Checks |", "|---:|---|---|"]
     lines += [f"| {code or 'no answer'} | {url} | {', '.join(found[url][:5])}{' and more' if len(found[url]) > 5 else ''} |"
               for url, code in sorted(broken.items())]
     return "\n".join(lines) + "\n"
@@ -88,12 +122,12 @@ def main(argv=None) -> int:
     if args.base:
         known = links(json.loads(args.base.read_text(encoding="utf-8")))
         found = {url: ids for url, ids in found.items() if url not in known}
-    broken = check(found)
-    print(f"{len(found)} links checked, {len(broken)} do not work")
+    broken, untested = check(found)
+    print(f"{len(found)} links checked, {len(broken)} do not work, {len(untested)} not tested")
     for url, code in sorted(broken.items()):
         print(f"  {code or 'no answer'}  {url}  ({', '.join(found[url][:5])})")
     if args.markdown and (found or not args.base):
-        args.markdown.write_text(markdown(found, broken), encoding="utf-8")
+        args.markdown.write_text(markdown(found, broken, untested), encoding="utf-8")
     return 1 if broken and args.strict else 0
 
 

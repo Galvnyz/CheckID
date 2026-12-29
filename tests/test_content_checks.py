@@ -4,6 +4,8 @@ import json
 import re
 import subprocess
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -82,11 +84,42 @@ def test_weekly_report_compares_with_the_report_before():
 def test_link_check_reports_only_broken_links():
     found = references.links(registry(count=2))
     assert found == {"https://a.example/": ["X-TEST-000", "X-TEST-001"], "https://b.example/": ["X-TEST-000", "X-TEST-001"]}
-    broken = references.check({**found, "https://github.com/x": ["Y"]},
-                              ask=lambda url: {"https://a.example/": 404, "https://github.com/x": 403}.get(url, 200))
-    assert broken == {"https://a.example/": 404}
+    codes = {"https://a.example/": 404, "https://github.com/x": 403, "https://c.example/": 429}
+    broken, untested = references.check({**found, "https://github.com/x": ["Y"], "https://c.example/": ["Y"]},
+                                        ask=lambda url: codes.get(url, 200))
+    assert broken == {"https://a.example/": 404} and untested == ["https://c.example/"]
     assert "| 404 | https://a.example/ | X-TEST-000, X-TEST-001 |" in references.markdown(found, broken)
     assert "All 2 links work." in references.markdown(found, {})
+    report = references.markdown(found, {}, ["https://c.example/"])
+    assert "1 not tested" in report and "do not work" not in report
+
+
+def test_link_check_waits_when_a_site_asks_to_slow_down(monkeypatch):
+    """A 429 says nothing about the page. The first run on a pull request called 132 good links broken."""
+    asked = []
+
+    class Site(BaseHTTPRequestHandler):
+        def do_HEAD(self):
+            asked.append(self.path)
+            busy = self.path == "/busy" or asked.count(self.path) == 1
+            self.send_response(429 if busy else 200)
+            self.send_header("Retry-After", "1")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    monkeypatch.setattr(references, "SLOW_DOWN_TRIES", 2)
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{server.server_port}"
+        assert references.status(url + "/page") == 200
+        assert references.status(url + "/busy") == 429
+    finally:
+        server.shutdown()
+    assert asked == ["/page", "/page", "/busy", "/busy"]
 
 
 def test_every_critical_and_high_check_has_content():
