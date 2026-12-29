@@ -1,0 +1,17 @@
+# Repositories that read data/registry.json.
+#
+# dispatch-contract-bump.yml sends each one with "dispatch: true" an event when the
+# major part of contractVersion goes up. The GitHub App must be installed on it
+# (see "Secrets" in REFERENCES.md), and the repository needs a workflow
+# that calls receive-contract-bump.yml.
+consumers:
+  - repo: Galvnyz/M365-Assess
+    dispatch: true
+  - repo: Galvnyz/M365-Remediate
+    dispatch: true
+  - repo: Galvnyz/StrykerScan
+    dispatch: true
+  - repo: Galvnyz/EZ-CMMC
+    dispatch: true
+  - repo: Galvnyz/Az-Assess
+    dispatch: false   # the GitHub App is not installed there yet

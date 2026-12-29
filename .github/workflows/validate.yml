@@ -302,18 +302,7 @@ jobs:
           python-version: '3.11'
 
       - name: Syntax-check Python scripts
-        run: |
-          python -m py_compile scripts/Build-Registry.py
-          python -m py_compile scripts/Build-ScfMigration.py
-          python -m py_compile scripts/Build-FrameworkTitles.py
-          python -m py_compile scripts/Generate-ImpactRationale.py
-          python -m py_compile scripts/Validate-NoDuplicateKeys.py
-          python -m py_compile scripts/Validate-NoCisProse.py
-          python -m py_compile scripts/cis_derived_description.py
-          python -m py_compile scripts/Build-CisBenchmarkCrosswalk.py
-          python -m py_compile scripts/Build-CisIntuneCatalog.py
-          python -m py_compile tools/import-cis-prose.py
-          echo "All Python scripts compile clean"
+        run: python -m py_compile scripts/*.py tools/*.py
 
       - name: Validate no duplicate JSON keys
         run: python scripts/Validate-NoDuplicateKeys.py
@@ -322,10 +311,13 @@ jobs:
         run: python scripts/Validate-NoCisProse.py
 
       - name: Install Python test dependencies
-        run: pip install pytest openpyxl
+        run: pip install pytest openpyxl pyyaml
 
       - name: Run Python tests
         run: python -m pytest tests -v
+
+      - name: Compare the numbers and tables in the docs with the registry
+        run: python scripts/Build-DocFacts.py --check
 
       - name: Validate all data/ JSON files are valid UTF-8
         run: |
@@ -433,12 +425,14 @@ jobs:
       - name: Extract main registry
         run: git show origin/main:data/registry.json > /tmp/registry-main.json
 
-      - name: Compute enrichment metrics (informational, non-blocking)
+      - name: Compute enrichment metrics and refuse a loss of Critical/High content
+        env:
+          ALLOW: ${{ contains(github.event.pull_request.labels.*.name, 'ALLOW_ENRICHMENT_DROP') && '--allow-drop' || '' }}
         run: |
           python scripts/Compute-EnrichmentMetrics.py \
             /tmp/registry-main.json \
             data/registry.json \
-            --markdown enrichment-metrics.md
+            --markdown enrichment-metrics.md --gate $ALLOW
 
       - name: Post or update sticky comment with enrichment metrics
         if: always()
@@ -462,4 +456,42 @@ jobs:
           else
             echo "$body_json" | gh api "repos/$REPO/issues/$PR_NUMBER/comments" --input -
             echo "Posted new sticky comment"
+          fi
+
+  reference-links:
+    # Advisory: a site can be down for a minute, so a broken link gives a comment and not a red build.
+    # The weekly content report checks every link again.
+    name: Reference Links
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.source == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check the links that this pull request adds
+        run: |
+          git fetch origin main --depth=1
+          git show origin/main:data/registry.json > /tmp/registry-main.json
+          python scripts/Test-References.py data/registry.json --base /tmp/registry-main.json --markdown broken-links.md
+
+      - name: Post or update the comment when a link is broken
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          existing_id=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" \
+            --jq '.[] | select(.body | contains("<!-- broken-links -->")) | .id' | head -n 1)
+          if [ -n "$existing_id" ]; then
+            jq -Rs '{body: .}' < broken-links.md | gh api "repos/$REPO/issues/comments/$existing_id" -X PATCH --input -
+          elif grep -q 'do not work' broken-links.md; then
+            jq -Rs '{body: .}' < broken-links.md | gh api "repos/$REPO/issues/$PR_NUMBER/comments" --input -
           fi

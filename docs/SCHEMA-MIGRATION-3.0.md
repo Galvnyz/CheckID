@@ -137,7 +137,7 @@ If your existing renderer expects a v2.x string and you can't update it immediat
 
 ```pwsh
 $legacyString = ConvertTo-LegacyRemediationString $check.remediation
-# WARNING: ConvertTo-LegacyRemediationString is deprecated; will be removed in v3.3.0...
+# WARNING: ConvertTo-LegacyRemediationString is deprecated; will be removed in v4.0.0...
 # → "Run: Set-SPOTenant -SharingCapability ExistingExternalUserSharingOnly. SharePoint admin center > Policies > Sharing."
 ```
 
@@ -188,7 +188,7 @@ The new `frameworks.<id>.source` field tells you where a mapping came from. Most
 
 4. **Update internal docs and release notes** to reflect the breaking change for *your* consumers.
 
-5. **Drop the bridge** before v3.3.0. The `ConvertTo-LegacyRemediationString` cmdlet will be removed (#295). After that release, code paths still using it will fail at runtime.
+5. **Drop the bridge** before v4.0.0. The `ConvertTo-LegacyRemediationString` cmdlet will be removed (#295). After that release, code paths still using it will fail at runtime.
 
 ---
 
@@ -199,7 +199,7 @@ The new `frameworks.<id>.source` field tells you where a mapping came from. Most
 | **v3.0.0** (this release) | Schema flip. Backward-compat cmdlet ships, marked deprecated. |
 | **v3.1.0** | CIS M365 v6 enrichment pilot. No remediation-shape changes. |
 | **v3.2.0** | Critical/High content backfill. No remediation-shape changes. |
-| **v3.3.0** | `ConvertTo-LegacyRemediationString` and `tools/migrate-checkid-3.0.ps1` are **removed** (#295). Plan to be off them by this release. |
+| **v4.0.0** | `ConvertTo-LegacyRemediationString` and `tools/migrate-checkid-3.0.ps1` are **removed** (#295). Plan to be off them by this release. |
 
 You have approximately three minor versions (v3.0 → v3.1 → v3.2) to migrate before the bridge disappears.
 

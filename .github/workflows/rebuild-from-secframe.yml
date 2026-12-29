@@ -88,7 +88,10 @@ jobs:
 
       - name: Rebuild registry
         run: |
+          git show HEAD:data/registry.json > /tmp/base.json
           python scripts/Build-Registry.py --scf-db /tmp/scf.db
+          python scripts/check_contract_bump.py /tmp/base.json data/registry.json --write
+          python scripts/Build-DocFacts.py
 
       - name: Run validation
         shell: pwsh
@@ -120,7 +123,7 @@ jobs:
         run: |
           BRANCH="chore/secframe-sync-$(date +%Y%m%d)"
           git checkout -b "$BRANCH"
-          git add data/
+          git add --update
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: sync registry from SecFrame SCF update"

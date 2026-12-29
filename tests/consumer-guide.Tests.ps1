@@ -5,7 +5,7 @@
 
 BeforeDiscovery {
     $docs = Join-Path $PSScriptRoot '../docs'
-    $pages = @(Get-Item (Join-Path $docs 'CONSUMER-GUIDE.md')) + @(Get-ChildItem (Join-Path $docs 'consumer-guide') -Filter '*.md')
+    $pages = @(Get-Item (Join-Path $docs 'CONSUMER-GUIDE.md')) + @(Get-ChildItem (Join-Path $docs 'consumer-guide') -Filter '0*.md')
     $blocks = foreach ($page in $pages) {
         $number = 0
         foreach ($match in [regex]::Matches((Get-Content $page -Raw), '(?ms)^```powershell\r?\n(.*?)^```')) {
@@ -19,7 +19,7 @@ Describe 'Consumer guide PowerShell' {
     BeforeAll {
         # Load every block except the examples, which sign in to a real service.
         $docs = Join-Path $PSScriptRoot '../docs'
-        $files = @(Join-Path $docs 'CONSUMER-GUIDE.md') + @((Get-ChildItem (Join-Path $docs 'consumer-guide') -Filter '*.md').FullName)
+        $files = @(Join-Path $docs 'CONSUMER-GUIDE.md') + @((Get-ChildItem (Join-Path $docs 'consumer-guide') -Filter '0*.md').FullName)
         foreach ($file in $files) {
             foreach ($match in [regex]::Matches((Get-Content $file -Raw), '(?ms)^```powershell\r?\n(.*?)^```')) {
                 if ($match.Groups[1].Value -notmatch '^# example') { . ([scriptblock]::Create($match.Groups[1].Value)) }

@@ -15,9 +15,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   - Productivity: Microsoft 365 Copilot.
   - `presenceNote` names the API and permission, the cmdlet, or the place in the portal that shows each one.
 
+- **A contract version for the registry** ([#390](https://github.com/Galvnyz/CheckID/issues/390)). `contractVersion` in `registry.json` says whether a consumer can still read it. Major means that something was removed, minor that something was added, patch that a value or text changed. Releases 3.0.0 to 3.9.0 count as 1.0.0. This release is 1.1.0, because it adds fields.
+  - CI compares each pull request with `main`, lists every change and fails when the version has not moved far enough ([#391](https://github.com/Galvnyz/CheckID/issues/391)). `scripts/check_contract_bump.py --write` sets it.
+  - A consumer pins the major version in `.github/checkid-contract.yml` and calls `consumer-contract-gate.yml`, which stops a registry it was not written for ([#392](https://github.com/Galvnyz/CheckID/issues/392)).
+  - A major bump sends an event to the consumers in `.github/cross-repo-consumers.yml` ([#393](https://github.com/Galvnyz/CheckID/issues/393)). `receive-contract-bump.yml` turns it into one migration issue there, with every change by check ([#394](https://github.com/Galvnyz/CheckID/issues/394)).
+  - `docs/CROSS-REPO-CONTRACTS.md` has the rules ([#395](https://github.com/Galvnyz/CheckID/issues/395)), and `docs/consumer-guide/contract-gate.md` the setup for a consumer.
+- **Every Critical and High check explains itself** ([#277](https://github.com/Galvnyz/CheckID/issues/277), [#279](https://github.com/Galvnyz/CheckID/issues/279)). 586 checks for Azure and Windows gained a `rationale`, an `impact` and two links that were tested. All 342 Microsoft 365 checks now have at least two links too ([#274](https://github.com/Galvnyz/CheckID/issues/274)).
+- **`contentSource` says who wrote those texts** ([#270](https://github.com/Galvnyz/CheckID/issues/270)). A language model drafted them, and no person has reviewed them yet, so all are marked `llm-drafted`. `placeholder` marks a check without texts, and the build tags it `needs-authoring` ([#282](https://github.com/Galvnyz/CheckID/issues/282)).
+- **`blastRadius` joins severity and disruption** ([#280](https://github.com/Galvnyz/CheckID/issues/280)), such as `high-impact, user-facing`.
+- **CI guards the content.** A pull request fails when Critical and High checks lose explanations ([#281](https://github.com/Galvnyz/CheckID/issues/281)), gets a comment when it adds a broken link ([#275](https://github.com/Galvnyz/CheckID/issues/275)), and one issue gets a content report every week ([#294](https://github.com/Galvnyz/CheckID/issues/294)).
+- `docs/authoring-guide.md` says how to write a rationale and an impact ([#269](https://github.com/Galvnyz/CheckID/issues/269)).
+- A `LICENSE` file. The README and the module manifest already named the MIT license and linked to it.
+
 ### Changed
 
+- **The docs match the registry again.** README, SCHEMA, VERSIONING, REFERENCES, the CheckID guide, the architecture page and the quality page were rewritten ([#400](https://github.com/Galvnyz/CheckID/issues/400) to [#403](https://github.com/Galvnyz/CheckID/issues/403), [#405](https://github.com/Galvnyz/CheckID/issues/405), [#406](https://github.com/Galvnyz/CheckID/issues/406)). `scripts/Build-DocFacts.py` fills in their numbers, tables and the example check, and CI fails when they are out of date or a link between pages is broken.
+- `ConvertTo-LegacyRemediationString` now says that it goes away in v4.0.0. It said v3.3.0, which came out without that change.
+- `rebuild-from-secframe.yml` sets the contract version and updates the docs.
 - `detectionChecks` in the license map can be empty for a feature that no check covers yet. A setting still needs at least one.
+
+### Fixed
+
+- The ATT&CK version in `data/frameworks/mitre-attack.json` is v16, the one that SCF 2026.1 maps. It said v10.
 
 ## [3.9.0] - 2026-12-22
 

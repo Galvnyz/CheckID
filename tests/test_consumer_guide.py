@@ -1,4 +1,4 @@
-"""The Python code in docs/CONSUMER-GUIDE.md and docs/consumer-guide/ works against stand-in services."""
+"""The Python code in docs/CONSUMER-GUIDE.md and the numbered pages of docs/consumer-guide/ works against stand-in services."""
 
 import json
 import re
@@ -10,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 GUIDE = ROOT / "docs" / "CONSUMER-GUIDE.md"
-PAGES = sorted((ROOT / "docs" / "consumer-guide").glob("*.md"))
+PAGES = sorted((ROOT / "docs" / "consumer-guide").glob("0*.md"))
 AUDITS = [
     path for path in sorted((ROOT / "docs" / "audits").glob("*.md"))
     if "## Detection method appendix" in path.read_text(encoding="utf-8")

@@ -1,0 +1,51 @@
+name: Consumer contract gate
+
+# For repositories that use the CheckID registry. Call it from a workflow there:
+#
+#   jobs:
+#     contract-gate:
+#       uses: Galvnyz/CheckID/.github/workflows/consumer-contract-gate.yml@main
+#
+# docs/consumer-guide/contract-gate.md has the pin file and a full example.
+
+on:
+  workflow_call:
+    inputs:
+      config:
+        description: Path of the pin file in the calling repository
+        type: string
+        default: .github/checkid-contract.yml
+      submodules:
+        description: Set to true when registryPath points into a submodule
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: CheckID contract fits the pin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: consumer
+          submodules: ${{ inputs.submodules }}
+
+      - name: Get the gate script
+        uses: actions/checkout@v4
+        with:
+          repository: Galvnyz/CheckID
+          ref: main
+          path: checkid
+          sparse-checkout: scripts
+
+      - name: Compare the registry with the pin
+        env:
+          CONFIG: ${{ inputs.config }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyyaml
+          cd consumer
+          "$RUNNER_TEMP/venv/bin/python" ../checkid/scripts/check_consumer_pin.py --config "$CONFIG"

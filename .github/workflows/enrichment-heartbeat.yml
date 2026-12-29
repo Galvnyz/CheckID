@@ -1,0 +1,57 @@
+# Keeps one open issue up to date with how complete the check content is and which links are broken.
+# It edits the text of the issue, so nobody gets a mail each week. Last week's numbers are in a
+# hidden comment in that text.
+name: Weekly content report
+
+on:
+  schedule:
+    - cron: '0 14 * * 1' # Mondays, 7 or 8 AM in Denver
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: content-report
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      TITLE: Weekly content report
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Find the report issue
+        id: issue
+        run: |
+          number=$(gh api "repos/$REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "[.[] | select(.title == \"$TITLE\" and (.pull_request | not)) | .number] | first // empty")
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          touch previous.md
+          if [ -n "$number" ]; then gh api "repos/$REPO/issues/$number" --jq '.body // ""' > previous.md; fi
+
+      - name: Write the report
+        run: |
+          python scripts/Compute-EnrichmentMetrics.py data/registry.json --weekly report.md --previous previous.md
+          python scripts/Test-References.py data/registry.json --markdown links.md
+          echo >> report.md
+          cat links.md >> report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the issue, or open it the first time
+        env:
+          NUMBER: ${{ steps.issue.outputs.number }}
+        run: |
+          if [ -n "$NUMBER" ]; then
+            jq -Rs '{body: .}' < report.md | gh api "repos/$REPO/issues/$NUMBER" -X PATCH --input - --jq .html_url
+          else
+            jq -Rs --arg title "$TITLE" '{title: $title, body: .}' < report.md | gh api "repos/$REPO/issues" --input - --jq .html_url
+          fi

@@ -1,265 +1,178 @@
-# CheckId System Guide
+# CheckID guide
 
-The CheckId system is the backbone of M365-Assess's multi-framework compliance reporting. Each security check gets a framework-agnostic identifier anchored to an SCF (Secure Controls Framework) control and mapped across 15 compliance frameworks simultaneously.
+CheckID is a registry of security checks. Each check has a permanent ID, is tied to one control in the Secure Controls Framework (SCF), and through it to many compliance frameworks. CheckID does not read tenants itself. Tools do that, and they use the ID to look up everything else.
 
-## What Is a CheckId?
+<!-- facts:coverage -->
+- 1,156 checks: 342 for Microsoft 365, 360 for Azure and 454 for Windows Server
+- 1,133 can be checked by a tool, 23 need a person
+- 22 compliance frameworks mapped, plus 4 CIS benchmarks as rule catalogs
+- 62 older checks are deprecated and name the check that replaces them
+<!-- /facts -->
 
-A CheckId is a stable, human-readable identifier assigned to every security check in the assessment. Instead of referencing checks by CIS control numbers (which are framework-specific), CheckIds provide a universal key that works across all frameworks.
+<!-- facts:version -->
+Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+<!-- /facts -->
 
-**Format**: `{COLLECTOR}-{AREA}-{NNN}`
+## What an ID looks like
 
-| Part | Description | Examples |
-|------|-------------|---------|
-| Collector | Which M365 service | `ENTRA`, `EXO`, `DEFENDER`, `SPO`, `TEAMS`, `CA`, `DNS`, `INTUNE`, `COMPLIANCE` |
-| Area | Security domain | `ADMIN`, `MFA`, `PASSWORD`, `SHARING`, `MEETING`, `HYBRID`, `SCRIPT`, `B2B` |
-| NNN | Sequential number | `001`, `002`, `003` |
+`{SERVICE}-{AREA}-{NNN}`
 
-**Examples:**
-- `ENTRA-ADMIN-001` -- Global administrator count check
-- `ENTRA-HYBRID-001` -- Password hash sync for hybrid deployments
-- `CA-BLOCK-001` -- Conditional Access policy evaluation
-- `EXO-FORWARD-001` -- Auto-forwarding to external domains
-- `DNS-SPF-001` -- SPF record validation
-- `DEFENDER-ANTIPHISH-001` -- Anti-phishing policy settings
-- `SPO-SHARING-004` -- Default sharing link type
-- `SPO-SCRIPT-001` -- Custom script execution restriction
-- `TEAMS-MEETING-003` -- Lobby bypass configuration
-- `INTUNE-ENROLL-001` -- Device enrollment restrictions
+| Part | Meaning | Examples |
+|---|---|---|
+| Service | The product | `ENTRA`, `CA`, `EXO`, `DEFENDER`, `SPO`, `TEAMS`, `INTUNE`, `PURVIEW`, `AZ`, `WIN` |
+| Area | The subject | `ADMIN`, `MFA`, `SHARING`, `NETWORK` |
+| Number | Three digits | `001` |
 
-[CHECKID-NAMESPACES.md](CHECKID-NAMESPACES.md) says which prefix a new check gets. It also lists the deprecated checks and their replacements.
+An ID never changes meaning and is never used again. [CHECKID-NAMESPACES.md](CHECKID-NAMESPACES.md) says which prefix a new check gets, and lists the deprecated checks with their replacements.
 
-[REFERENCE-DATA.md](REFERENCE-DATA.md) covers the shared lists that collectors look things up in, such as admin role tiers and Microsoft app IDs.
+A tool can add a sub-number when one check covers several settings. M365-Assess reports `DEFENDER-ANTIPHISH-001.1`, `.2` and so on. The registry only knows the ID without the sub-number.
 
-### Sub-Numbering
+## What a check holds
 
-When a single CheckId evaluates multiple settings (e.g., an anti-phishing policy has several configurable thresholds), collectors auto-append a sub-number:
+| Question | Field |
+|---|---|
+| What is checked? | `name`, `category`, `licensing` |
+| Why does it matter? | `rationale` |
+| What happens when it fails? | `impact`, `impactRating.severity`, `blastRadius` |
+| How do I fix it, and how much work is that? | `remediation`, `effort` |
+| Where can I read more? | `references`, `remediation.portal.learnUrl` |
+| Which frameworks ask for it? | `frameworks`, `scf` |
+| Who wrote the texts? | `contentSource` |
 
-- `DEFENDER-ANTIPHISH-001.1` -- Phishing email threshold
-- `DEFENDER-ANTIPHISH-001.2` -- Spoof action
-- `DEFENDER-ANTIPHISH-001.3` -- Mailbox intelligence action
+[SCHEMA.md](../SCHEMA.md) describes every field and has a full example.
 
-This is handled automatically by the `Add-Setting` function's `$checkIdCounter` hash in each collector. The registry entry uses the base CheckId (`DEFENDER-ANTIPHISH-001`); the sub-numbers appear only in CSV output and the report.
+## Collectors
 
-## How Many CheckIds Exist?
+The `collector` field groups checks by the way a tool gets the data. The names come from M365-Assess, where most of them are one script.
 
-| Type | Count | Description |
-|------|-------|-------------|
-| Automated | 221 | Checked by collectors, appear in CSV output and reports |
-| Manual | 1 | Requires human assessment, tracked for coverage |
-| **Total** | **222** | Full registry across 15 frameworks |
+<!-- facts:collectors -->
+| Collector | Checks | ID prefixes |
+|---|---:|---|
+| `AzAssess` | 814 | `WIN`, `AZ` |
+| `Entra` | 92 | `ENTRA` |
+| `CAEvaluator` | 28 | `CA`, `ENTRA` |
+| `SharePoint` | 27 | `SPO` |
+| `PowerBI` | 26 | `PBI`, `POWERBI` |
+| `Intune` | 26 | `INTUNE` |
+| `ExchangeOnline` | 25 | `EXO`, `ENTRA` |
+| `EntApp` | 24 | `ENTRA` |
+| `Defender` | 20 | `DEFENDER` |
+| `Teams` | 20 | `TEAMS` |
+| `PowerPlatform` | 19 | `PP` |
+| `Compliance` | 10 | `COMPLIANCE`, `PURVIEW` |
+| `CriticalExposure` | 9 | `ENTRA`, `INTUNE`, `CA` |
+| `Forms` | 6 | `FORMS` |
+| `DNS` | 5 | `DNS` |
+| `PurviewRetention` | 4 | `PURVIEW` |
+| `Backup` | 1 | `BACKUP` |
+<!-- /facts -->
 
-## The Control Registry
+`AzAssess` covers Azure subscriptions and Windows Server, the checks that Az-Assess uses. [CONSUMER-GUIDE.md](CONSUMER-GUIDE.md) says how to sign in and read each service, and the [audits](audits) say what to read per product area.
 
-All CheckIds live in `data/registry.json` (schema v2.0.0). Each entry contains:
+## Supported frameworks
 
-```json
-{
-  "checkId": "ENTRA-ADMIN-001",
-  "name": "Ensure that between two and four global admins are designated",
-  "category": "ADMIN",
-  "collector": "Entra",
-  "hasAutomatedCheck": true,
-  "licensing": { "minimum": "E3" },
-  "scf": {
-    "primaryControlId": "IAC-21.3",
-    "domain": "Identification & Authentication",
-    "controlName": "Privileged Account Management...",
-    "controlDescription": "...",
-    "relativeWeighting": 10,
-    "csfFunction": "Protect",
-    "maturityLevels": { "cmm0_notPerformed": true, "...": "..." },
-    "assessmentObjectives": [{ "aoId": "IAC-21.3_A01", "text": "..." }],
-    "risks": ["R-AC-1", "R-AC-2"],
-    "threats": ["NT-7", "MT-1"]
-  },
-  "frameworks": {
-    "nist-800-53": { "controlId": "AC-6(5)", "profiles": ["Moderate", "High"] },
-    "cis-m365-v6": { "controlId": "1.1.3", "profiles": ["E3-L1", "E5-L1"] },
-    "iso-27001": { "controlId": "5.18;8.2" },
-    "stig": { "controlId": "V-260335" },
-    "soc2": { "controlId": "CC6.1;CC6.3" }
-  },
-  "impactRating": { "severity": "Medium", "scfWeighting": 10 }
-}
-```
+<!-- facts:frameworks -->
+| Framework | Key | Coverage | Mapped by |
+|---|---|---|---|
+| CIS Microsoft 365 Foundations Benchmark v7.0.0 | `cis-m365-v7` | 187 checks | CheckID |
+| NIST SP 800-53 Rev 5 | `nist-800-53` | 1,123 checks | SCF (framework 46) |
+| NIST Cybersecurity Framework 2.0 | `nist-csf` | 875 checks | SCF (framework 70) |
+| ISO/IEC 27001:2022 Annex A (reference controls) | `iso-27001` | 1,067 checks | SCF (framework 28, 29) |
+| DISA STIG: Microsoft Entra ID | `stig` | 10 checks | CheckID |
+| PCI DSS v4.0.1 | `pci-dss` | 1,104 checks | SCF (framework 73) |
+| CMMC 2.0 | `cmmc` | 1,129 checks | SCF (framework 99, 100, 101, 102) |
+| HIPAA | `hipaa` | 539 checks | SCF (framework 124, 125) |
+| CISA Secure Cloud Business Applications (SCuBA) | `cisa-scuba` | 94 checks | CheckID |
+| SOC 2 Trust Services Criteria | `soc2` | 1,154 checks | SCF (framework 2) |
+| ASD Essential Eight | `essential-eight` | 661 checks | SCF (framework 210) |
+| CIS Controls v8.1 | `cis-controls-v8` | 1,072 checks | SCF (framework 5) |
+| FedRAMP Rev 5 | `fedramp` | 1,123 checks | SCF (framework 114, 115, 116, 117) |
+| MITRE ATT&CK | `mitre-attack` | 942 checks | SCF (framework 37) |
+| EU GDPR | `gdpr` | 14 checks | SCF (framework 164) |
+| ISO/IEC 27017:2015 | `iso-27017` | 1,059 checks | SCF (framework 30) |
+| NIST SP 800-171 Rev. 2 | `nist-800-171` | 1,130 checks | SCF (framework 63) |
+| EU NIS2 | `nis2` | 326 checks | SCF (framework 165) |
+| EIDSCA | `eidsca` | 21 checks | CheckID |
+| ISO/IEC 27002:2022 | `iso-27002` | 1,067 checks | SCF (framework 28, 29) |
+| CIS Microsoft 365 Foundations Benchmark v6.0.1 | `cis-m365-v6` | 167 checks | CheckID |
+| CIS Microsoft Dynamics 365 Power Platform Benchmark v1.0.1 | `cis-power-platform-v1` | 19 checks | CheckID |
+| CIS Microsoft Intune for Windows 11 Benchmark v5.0.1 | `cis-intune-win11-v5` | 419 rules | [Rule catalog](BASELINE-CATALOGS.md) |
+| CIS Microsoft Intune for Microsoft Defender Antivirus Benchmark v1.0.1 | `cis-intune-defender-av-v1` | 55 rules | [Rule catalog](BASELINE-CATALOGS.md) |
+| CIS Microsoft Edge Benchmark v5.0.1 | `cis-edge-v5` | 147 rules | [Rule catalog](BASELINE-CATALOGS.md) |
+| CIS Microsoft Office Enterprise Benchmark v2.0.0 | `cis-office-enterprise-v2` | 240 rules | [Rule catalog](BASELINE-CATALOGS.md) |
+<!-- /facts -->
 
-**Key fields:**
-- `scf` -- SCF control metadata: domain, maturity levels, assessment objectives, risks, threats
-- `hasAutomatedCheck` -- Whether a collector evaluates this check automatically
-- `collector` -- Which collector script produces the result (see Collectors table below)
-- `licensing.minimum` -- E3 or E5 license required
-- `frameworks` -- Maps to every applicable compliance framework (derived from SCF + manual overlays)
-- `impactRating` -- Severity and SCF relative weighting for prioritization
+**Mapped by SCF** means that the mapping follows from the SCF control. When SCF maps only the parent of a control, the build uses the parent. **Mapped by CheckID** means that someone linked the check to the recommendation directly.
 
-### Collectors
+A mapping says that the check gives evidence for a control. It does not say that the control is met. Many controls also need processes, papers and people that no tool can read.
 
-| Registry Name | Script | Section |
-|--------------|--------|---------|
-| `Entra` | `Entra/Get-EntraSecurityConfig.ps1` | Identity |
-| `CAEvaluator` | `Entra/Get-CASecurityConfig.ps1` | Identity |
-| `ExchangeOnline` | `Exchange-Online/Get-ExoSecurityConfig.ps1` | Email |
-| `DNS` | `Exchange-Online/Get-DnsSecurityConfig.ps1` | Email |
-| `Defender` | `Security/Get-DefenderSecurityConfig.ps1` | Security |
-| `Compliance` | `Security/Get-ComplianceSecurityConfig.ps1` | Security |
-| `Intune` | `Intune/Get-IntuneSecurityConfig.ps1` | Intune |
-| `SharePoint` | `Collaboration/Get-SharePointSecurityConfig.ps1` | Collaboration |
-| `Teams` | `Collaboration/Get-TeamsSecurityConfig.ps1` | Collaboration |
-| `PowerPlatform` | `PowerPlatform/Get-PowerPlatformSecurityConfig.ps1` | Power Platform |
+### NIST SP 800-53 baselines
 
-## Supported Frameworks
+`frameworks.nist-800-53.profiles` lists the baselines that contain the mapped controls: `Low`, `Moderate`, `High` and `Privacy`. Low is part of Moderate, and Moderate is part of High.
 
-All framework mappings are derived from the SCF database, with parent control fallback and manual overrides for coverage gaps. CIS M365, CISA ScuBA, and STIG are manually mapped (not in SCF).
+Report against a baseline and not against the whole catalog. "31 of 149 controls in the Low baseline have a check" is useful. "31 of 1,189 controls" is not, because most of the catalog is about buildings, staff and procedures.
 
-| Framework | Registry Key | Coverage | Source | Notes |
-|-----------|-------------|----------|--------|-------|
-| NIST 800-53 Rev 5 | `nist-800-53` | 222 | SCF | 4 baselines: Low, Moderate, High, Privacy |
-| FedRAMP Rev 5 | `fedramp` | 222 | SCF | |
-| SOC 2 TSC | `soc2` | 222 | SCF + override | AICPA Trust Services Criteria |
-| CMMC 2.0 | `cmmc` | 215 | SCF | Levels 1-3 |
-| MITRE ATT&CK v10 | `mitre-attack` | 213 | SCF | Technique IDs |
-| PCI DSS v4.0.1 | `pci-dss` | 213 | SCF | |
-| ISO 27001:2022 | `iso-27001` | 210 | SCF | ISO 27001 + 27002 (Annex A) |
-| NIST CSF 2.0 | `nist-csf` | 207 | SCF + override | Functions/categories (PR.AA, DE.CM, etc.) |
-| HIPAA | `hipaa` | 203 | SCF | Admin Simplification + Security Rule + HICP |
-| CIS Controls v8.1 | `cis-controls-v8` | 199 | SCF | Implementation Groups |
-| CIS M365 v6.0.1 | `cis-m365-v6` | 175 | Manual | 4 profiles: E3-L1, E3-L2, E5-L1, E5-L2 |
-| Essential Eight (ASD) | `essential-eight` | 103 | SCF | ML1-ML3 maturity, P1-P8 strategies |
-| CISA SCuBA | `cisa-scuba` | 54 | Manual | MS.AAD/EXO/DEFENDER/SPO/TEAMS baselines |
-| DISA STIG | `stig` | 13 | Manual | Vulnerability IDs (V-xxxxxx) |
-| EU GDPR | `gdpr` | 8 | SCF | |
+### Essential Eight
 
-### NIST 800-53 Coverage Scope
+The [Essential Eight](https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight) of the Australian Signals Directorate has eight strategies at three maturity levels. A control ID has the form `ML{level}-P{strategy}`, for example `ML1-P4`.
 
-NIST 800-53 Rev 5 catalogs 1,189 controls spanning physical security, personnel processes, contingency planning, and technical configuration. CheckID maps the **59 controls that are verifiable through M365 configuration export**, concentrated in 7 control families:
+| Key | Strategy |
+|---|---|
+| P1 | Application control |
+| P2 | Patch applications |
+| P3 | Configure Microsoft Office macro settings |
+| P4 | User application hardening |
+| P5 | Restrict administrative privileges |
+| P6 | Patch operating systems |
+| P7 | Multi-factor authentication |
+| P8 | Regular backups |
 
-| Family | Controls Mapped | Examples |
-|--------|----------------|---------|
-| AC (Access Control) | 25 | Account management, least privilege, remote access |
-| IA (Identification/Auth) | 12 | MFA, authenticator management, credential policies |
-| CM (Configuration Mgmt) | 8 | Baseline config, least functionality |
-| SC (System/Comms Protection) | 5 | Boundary protection, DLP, encryption |
-| SI (System/Info Integrity) | 5 | Malware protection, security alerts |
-| AU (Audit/Accountability) | 2 | Audit record generation |
-| AT (Awareness/Training) | 2 | Security awareness |
+### CIS profiles
 
-**Families with zero coverage** (by design -- not assessable via M365 config export):
+The Microsoft 365 benchmarks combine a license with a level: `E3-L1`, `E3-L2`, `E5-L1` and `E5-L2`. Level 1 is part of level 2, and E3 is part of E5. The Intune, Edge and Office benchmarks have hundreds of rules each, so they are [rule catalogs](BASELINE-CATALOGS.md) and not single checks.
 
-PE (Physical), CP (Contingency Planning), PS (Personnel), MA (Maintenance), MP (Media Protection), IR (Incident Response), SA (System Acquisition), SR (Supply Chain), PL (Planning), PM (Program Management), PT (Privacy), RA (Risk Assessment), CA (Security Assessment)
+## Result values
 
-### Baseline Profiles
+CheckID holds no results. M365-Assess uses these, and other tools can do the same:
 
-Both CIS and NIST use cumulative profile hierarchies. Each registry entry includes a `profiles` array indicating which baselines apply:
+| Status | Meaning |
+|---|---|
+| `Pass` | The setting is right |
+| `Fail` | The setting is wrong |
+| `Warning` | Not wrong, but weaker than advised |
+| `Review` | A person has to decide |
+| `Info` | A fact without right or wrong. Not part of a score |
+| `Skipped` | Not evaluated, for example because a license or permission is missing |
 
-- **CIS:** `["E3-L1", "E5-L1"]` -- L1 is a subset of L2; E3 is a subset of E5
-- **NIST:** `["Low", "Moderate", "High"]` -- Low is a subset of Moderate, which is a subset of High; Privacy is independent
+Never count data that could not be read as an empty tenant. [CONSUMER-GUIDE.md](CONSUMER-GUIDE.md) explains the difference.
 
-Consumers can use profiles to scope coverage reporting accurately. For example, instead of reporting *"25 of 1,189 NIST controls"*, a consumer can report *"Of the 149 Low baseline controls, 25 are M365-assessable and we check all 25."*
+## Adding a check
 
-### Essential Eight (ASD)
+1. Look for an existing check of the same setting. One setting has one current check.
+2. Choose the prefix from [CHECKID-NAMESPACES.md](CHECKID-NAMESPACES.md) and the next free number.
+3. Add the check to the source file:
+   - Microsoft 365: `data/scf-check-mapping.json`, with `scfPrimary`, `licensing`, `impactSeverity`, `remediation` and the benchmark IDs.
+   - Azure and Windows: `data/az-assess-source-checks.json`.
+4. Write `rationale`, `impact` and at least two `references`, and set `contentSource`. [authoring-guide.md](authoring-guide.md) says how.
+5. For a portal path, follow [ADR 0002](adr/0002-portal-path-vocabulary.md) and the steps in [SCHEMA-MIGRATION-3.x.md](SCHEMA-MIGRATION-3.x.md#when-you-add-or-change-a-portal-path).
+6. Build and test:
 
-The [Essential Eight](https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight) is published by the Australian Signals Directorate (ASD). It defines eight mitigation strategies at three maturity levels:
+   ```powershell
+   python scripts/Build-Registry.py
+   python scripts/check_contract_bump.py base.json data/registry.json --write   # base.json is the registry on main
+   python scripts/Build-DocFacts.py
+   ./scripts/Test-RegistryData.ps1
+   Invoke-Pester ./tests/
+   python -m pytest tests
+   ```
 
-| Strategy | Key | Description |
-|----------|-----|-------------|
-| Application Control | P1 | Prevent execution of unapproved programs |
-| Patch Applications | P2 | Patch security vulnerabilities in applications |
-| Configure Microsoft Office Macro Settings | P3 | Disable macros for users without a business requirement |
-| User Application Hardening | P4 | Harden web browsers and applications |
-| Restrict Administrative Privileges | P5 | Validate and monitor privileged access |
-| Patch Operating Systems | P6 | Patch security vulnerabilities in operating systems |
-| Multi-Factor Authentication | P7 | Require stronger authentication for sensitive systems |
-| Regular Backups | P8 | Back up data, applications, and settings |
+7. Look at the mappings that the build derived. If SCF misses one or adds a wrong one, put it in `frameworkOverrides` on the check, with a `reason`.
 
-Control IDs use the format `ML{level}-P{strategy}` (e.g., `ML1-P4;ML2-P4;ML3-P4`). Higher maturity levels are cumulative — ML3 includes all ML2 requirements, which include all ML1 requirements.
+## Correcting a mapping or an effort value
 
-Seven of the eight strategies (P1–P7) are mapped to M365 checks. P8 (Regular Backups) is not assessable through M365 configuration export. Essential Eight mappings are derived directly from SCF control mappings (framework_id=219), supplemented by parent control fallback.
+Corrections are part of the check in `data/scf-check-mapping.json`:
 
-The framework definition is in `data/frameworks/essential-eight.json`.
+- `frameworkOverrides` adds to or replaces the controls that SCF gives. The registry then shows `source: "manual-override"`.
+- `effortOverride` replaces calculated effort values. Its `rationale` becomes `effort.overrideReason`.
 
-## How It Works End-to-End
-
-```
-Collector runs          CSV output              Report generator
----------------        ----------              ----------------
-Entra collector   ->  CheckId column in CSV  ->  Looks up CheckId
-checks settings      (e.g., ENTRA-ADMIN-001)   in registry.json
-                                                    |
-                                                    v
-                                              Extracts SCF metadata
-                                              + ALL framework mappings
-                                                    |
-                                                    v
-                                              Populates 15 framework
-                                              columns in compliance
-                                              matrix (HTML + XLSX)
-```
-
-1. **Collectors** evaluate security settings and tag each finding with a CheckId
-2. **CSV output** contains the CheckId as a column alongside Status, Setting, Remediation
-3. **Report generator** loads the control registry, looks up each CheckId, and extracts all framework mappings
-4. **Compliance matrix** shows one row per check with columns for every framework's control IDs
-
-## Status Values
-
-Each check produces one of five statuses:
-
-| Status | Meaning | Scoring |
-|--------|---------|---------|
-| Pass | Meets benchmark requirement | Counted in pass rate |
-| Fail | Violates benchmark -- CIS says "Ensure" and the setting is wrong | Counted in pass rate |
-| Warning | Degraded security -- suboptimal but not a hard violation | Counted in pass rate |
-| Review | Cannot determine automatically -- requires manual assessment | Counted in pass rate |
-| Info | Informational data point -- no right/wrong answer | **Excluded** from scoring |
-
-## Building the Registry
-
-The registry is built from `scf-check-mapping.json` + the SCF SQLite database:
-
-```
-data/scf-check-mapping.json         ->  Check → SCF control assignments (source of truth)
-data/scf-framework-map.json         ->  Which SCF frameworks to include
-data/framework-overrides.json       ->  Manual mappings for SCF coverage gaps
-SecFrame/SCF/scf.db                 ->  SCF SQLite database (upstream)
-                                         |
-                                         v
-                               scripts/Build-Registry.py
-                                         |
-                                         v
-                               data/registry.json (222 entries, schema v2.0.0)
-```
-
-To rebuild (requires `scf.db` accessible locally):
-
-```powershell
-python scripts/Build-Registry.py
-# Or via PowerShell wrapper:
-.\scripts\Build-Registry.ps1
-```
-
-## Adding a New CheckId
-
-1. **Assign the CheckId** following the `{COLLECTOR}-{AREA}-{NNN}` convention
-2. **Add the entry** to `data/scf-check-mapping.json` with SCF primary control and metadata
-3. **Rebuild the registry**: `python scripts/Build-Registry.py`
-4. **Add the check** to the appropriate collector script using `Add-Setting -CheckId 'YOUR-CHECK-001'`
-5. **Run tests** to validate: `Invoke-Pester -Path './tests'`
-
-### Checklist for New Checks
-
-- [ ] CheckId follows `{COLLECTOR}-{AREA}-{NNN}` format
-- [ ] Registry entry has `hasAutomatedCheck: true`, `collector`, `category`, and `licensing`
-- [ ] SCF primary control assigned in `data/scf-check-mapping.json`
-- [ ] All applicable framework mappings derived from SCF (verify after rebuild)
-- [ ] Collector uses `Add-Setting` with `-CheckId` parameter
-- [ ] Status logic: Pass/Fail for deterministic checks, Review for API gaps, Info for data points
-- [ ] Remediation text includes specific portal path or PowerShell command
-- [ ] Registry integrity tests pass (`Invoke-Pester ./tests/`)
-
-## Using CheckIds in Reports
-
-The compliance matrix appears in both the HTML report and the XLSX export:
-
-- **HTML report** -- Interactive table with framework column toggles and status filters
-- **XLSX export** -- `_Compliance-Matrix_{tenant}.xlsx` with two sheets: full matrix + per-framework summary with pass rates
-
-Both are driven by the same CheckId -> registry lookup. If a check has a CheckId and the registry has an entry, it appears in the compliance matrix automatically.
+The separate files `framework-overrides.json` and `effort-overrides.json` are gone since v3.0.0.

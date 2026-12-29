@@ -1,32 +1,51 @@
 #!/usr/bin/env python3
-"""Compute rationale / impact / references population metrics for the registry.
-
-Informational tool. **Always exits 0** — this is a metric, not a gate.
-The hard release-gate for Critical/High enrichment lives in v3.2 (issue
-#281); this script's job is to surface trends on every PR so progress
-is visible without blocking routine work.
+"""Measure how many checks have a rationale, an impact, references and a content source.
 
 Usage:
-    Snapshot:    python scripts/Compute-EnrichmentMetrics.py <registry>
-    Comparison:  python scripts/Compute-EnrichmentMetrics.py <main> <head>
+    python scripts/Compute-EnrichmentMetrics.py <registry>                 # numbers for one registry
+    python scripts/Compute-EnrichmentMetrics.py <main> <head>              # numbers for head, with the change since main
+    python scripts/Compute-EnrichmentMetrics.py <main> <head> --gate       # fail when Critical/High content was lost
 
 Options:
-    --markdown PATH   Also write a sticky-comment-friendly markdown table.
+    --markdown PATH    also write the pull request comment
+    --gate             exit 1 when the share of Critical/High checks with a rationale or an
+                       impact falls by more than 0.5 percentage points (#281)
+    --allow-drop       with --gate: warn, but do not fail (label ALLOW_ENRICHMENT_DROP)
+    --missing PATH     write the Critical/High checks without a rationale or impact, by collector (#276)
+    --weekly PATH      write the weekly report (#294); --previous PATH is last week's report, for the change
 
-The markdown output uses a stable HTML marker (`<!-- enrichment-metrics -->`)
-so a CI step can update one comment in place rather than spam new ones.
+Without --gate the exit code is always 0. The comments carry a hidden marker, so CI can
+update one comment and does not have to post a new one each time.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 STICKY_MARKER = "<!-- enrichment-metrics -->"
+WEEKLY_MARKER = "<!-- enrichment-heartbeat -->"
 ENRICHMENT_FIELDS = ("rationale", "impact", "references")
+GATE_LIMIT_PP = 0.5
+UNAUTHORED = "placeholder"
+
+COHORTS = {
+    "All checks": lambda check: True,
+    "Critical and High": lambda check: check.get("impactRating", {}).get("severity") in ("Critical", "High"),
+    "CIS M365 v6": lambda check: "cis-m365-v6" in check.get("frameworks", {}),
+    "CIS M365 v7": lambda check: "cis-m365-v7" in check.get("frameworks", {}),
+}
+COHORT_FIELDS = {
+    "rationale": lambda check: _populated(check, "rationale"),
+    "impact": lambda check: _populated(check, "impact"),
+    "2+ references": lambda check: len(check.get("references") or []) >= 2,
+    "source stated": lambda check: bool(check.get("contentSource")),
+    "reviewed by a person": lambda check: check.get("contentSource") in ("human-authored", "llm-drafted-reviewed"),
+}
 
 
 def load(path: Path) -> dict:
@@ -64,6 +83,75 @@ def per_framework(registry: dict) -> dict[str, dict[str, int]]:
                 if flags[f]:
                     row[f] += 1
     return dict(by_fw)
+
+
+def cohorts(registry: dict) -> dict[str, dict[str, int]]:
+    """{cohort: {total, <field>: count}} for the groups that have content targets."""
+    out = {}
+    for name, belongs in COHORTS.items():
+        checks = [check for check in registry.get("checks", []) if belongs(check)]
+        if checks:
+            out[name] = {"total": len(checks),
+                         **{field: sum(map(has, checks)) for field, has in COHORT_FIELDS.items()}}
+    return out
+
+
+def cohort_table(head: dict, before: dict | None) -> list[str]:
+    lines = [f"| Group | Checks | {' | '.join(COHORT_FIELDS)} |", "|---|---:|" + "---:|" * len(COHORT_FIELDS)]
+    for name, row in head.items():
+        old = (before or {}).get(name)
+        cells = [fmt_cell(row[field], row["total"], _delta_pp(row, old, field) if old else None) for field in COHORT_FIELDS]
+        lines.append(f"| {name} | {row['total']} | {' | '.join(cells)} |")
+    return lines
+
+
+def missing(registry: dict) -> dict[str, list[str]]:
+    """Critical/High checks without a rationale or impact, by collector. Placeholders are known gaps."""
+    out: dict[str, list[str]] = defaultdict(list)
+    for check in registry.get("checks", []):
+        if COHORTS["Critical and High"](check) and check.get("contentSource") != UNAUTHORED:
+            if not (_populated(check, "rationale") and _populated(check, "impact")):
+                out[check.get("collector", "none")].append(check["checkId"])
+    return dict(out)
+
+
+def lost(main_reg: dict, head_reg: dict) -> list[str]:
+    """Gate findings: what fell by more than the limit, and in which checks."""
+    before, after = cohorts(main_reg).get("Critical and High"), cohorts(head_reg).get("Critical and High")
+    if not before or not after:
+        return []
+    old = {check["checkId"]: check for check in main_reg["checks"]}
+    findings = []
+    for field in ("rationale", "impact"):
+        drop = -_delta_pp(after, before, field)
+        if drop > GATE_LIMIT_PP:
+            ids = [check["checkId"] for check in head_reg["checks"] if COHORTS["Critical and High"](check)
+                   and not _populated(check, field)
+                   and (check["checkId"] not in old or _populated(old[check["checkId"]], field))]
+            findings.append(f"Critical/High checks with {field}: {pct(before[field], before['total']):.1f}% -> "
+                            f"{pct(after[field], after['total']):.1f}% ({drop:.1f} points lost). "
+                            f"No {field}: {', '.join(ids[:20])}{' and more' if len(ids) > 20 else ''}")
+    return findings
+
+
+def render_weekly(head_reg: dict, previous: str) -> str:
+    """The weekly report. Last week's numbers travel in a hidden comment in the report itself."""
+    now = cohorts(head_reg)
+    found = re.search(r"<!-- snapshot (\{.*?\}) -->", previous)
+    before = json.loads(found[1]) if found else None
+    lines = [WEEKLY_MARKER, f"Numbers for `data/registry.json` {head_reg.get('schemaVersion', '')} "
+             f"({head_reg.get('dataVersion', '')}). "
+             + ("Changes are since the last report." if before else "This is the first report."), "", *cohort_table(now, before)]
+    fallen = [f"{name}: {field}" for name, row in now.items() for field in COHORT_FIELDS
+              if before and name in before and _delta_pp(row, before[name], field) <= -0.05]
+    if fallen:
+        lines += ["", "⚠️ Lower than last time: " + ", ".join(fallen)]
+    gaps = missing(head_reg)
+    if gaps:
+        lines += ["", "Critical and High checks without a rationale or impact: "
+                  + ", ".join(f"{collector} {len(ids)}" for collector, ids in sorted(gaps.items()))]
+    lines += ["", f"<!-- snapshot {json.dumps(now)} -->"]
+    return "\n".join(lines) + "\n"
 
 
 def pct(numer: int, denom: int) -> float:
@@ -126,6 +214,8 @@ def render_markdown(
     head_per_fw: dict,
     main_overall: dict | None = None,
     main_per_fw: dict | None = None,
+    head_cohorts: dict | None = None,
+    main_cohorts: dict | None = None,
 ) -> str:
     has_main = main_overall is not None
     lines: list[str] = [STICKY_MARKER, "", "## Content enrichment population", ""]
@@ -150,6 +240,9 @@ def render_markdown(
         )
     lines.append("")
 
+    if head_cohorts:
+        lines += [*cohort_table(head_cohorts, main_cohorts), ""]
+
     lines.append("| Framework | n | rationale | impact | references |")
     lines.append("|---|---:|---:|---:|---:|")
     for fw in sorted(head_per_fw):
@@ -165,8 +258,8 @@ def render_markdown(
             f"{fmt_cell(head_row['references'], head_row['total'], d_f)} |"
         )
     lines.append("")
-    lines.append("_Informational only — does not gate the build. The hard release-gate for "
-                 "Critical/High enrichment lives in #281 (v3.2.0)._")
+    lines.append(f"_The build fails when the share of Critical/High checks with a rationale or impact falls by more "
+                 f"than {GATE_LIMIT_PP} points, unless the pull request has the label `ALLOW_ENRICHMENT_DROP`._")
     return "\n".join(lines) + "\n"
 
 
@@ -174,6 +267,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("paths", nargs="+", type=Path, help="<head> for snapshot, or <main> <head> for comparison")
     p.add_argument("--markdown", type=Path, default=None)
+    p.add_argument("--gate", action="store_true")
+    p.add_argument("--allow-drop", action="store_true")
+    p.add_argument("--missing", type=Path)
+    p.add_argument("--weekly", type=Path)
+    p.add_argument("--previous", type=Path)
     return p.parse_args(argv)
 
 
@@ -201,12 +299,26 @@ def main(argv: list[str]) -> int:
     if args.markdown is not None:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
         args.markdown.write_text(
-            render_markdown(head_overall, head_per_fw, main_overall, main_per_fw),
+            render_markdown(head_overall, head_per_fw, main_overall, main_per_fw,
+                            cohorts(head), cohorts(main_reg) if main_reg is not None else None),
             encoding="utf-8",
         )
         print(f"\nMarkdown written to {args.markdown}", file=sys.stderr)
 
-    return 0  # Always 0 — informational only.
+    if args.missing is not None:
+        gaps = missing(head)
+        args.missing.write_text(json.dumps({"total": sum(map(len, gaps.values())), "byCollector": gaps}, indent=2) + "\n",
+                                encoding="utf-8")
+    if args.weekly is not None:
+        previous = args.previous.read_text(encoding="utf-8") if args.previous and args.previous.exists() else ""
+        args.weekly.write_text(render_weekly(head, previous), encoding="utf-8")
+
+    if args.gate and main_reg is not None:
+        findings = lost(main_reg, head)
+        for finding in findings:
+            print(f"::{'warning' if args.allow_drop else 'error'}::{finding}")
+        return 1 if findings and not args.allow_drop else 0
+    return 0
 
 
 if __name__ == "__main__":
