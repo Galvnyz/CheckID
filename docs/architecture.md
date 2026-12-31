@@ -3,7 +3,7 @@
 How the registry is built, what is in it, and how it reaches the tools that use it.
 
 <!-- facts:version -->
-Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+Registry schema **3.10.0**, contract **1.1.0**, built from SCF 2026.1.
 <!-- /facts -->
 
 ## Overview

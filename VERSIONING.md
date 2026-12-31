@@ -3,7 +3,7 @@
 Other projects depend on CheckID. This page says what each version means and how to pin one.
 
 <!-- facts:version -->
-Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+Registry schema **3.10.0**, contract **1.1.0**, built from SCF 2026.1.
 <!-- /facts -->
 
 ## The versions
@@ -42,7 +42,7 @@ The release version covers the whole package, with the cmdlets. The contract ver
 
 <!-- facts:pin -->
 ```powershell
-RequiredModules = @(@{ ModuleName = 'CheckID'; ModuleVersion = '3.9.0'; MaximumVersion = '3.999.999' })
+RequiredModules = @(@{ ModuleName = 'CheckID'; ModuleVersion = '3.10.0'; MaximumVersion = '3.999.999' })
 ```
 <!-- /facts -->
 

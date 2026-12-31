@@ -10,7 +10,7 @@ CheckID is a registry of security checks. Each check has a permanent ID, is tied
 <!-- /facts -->
 
 <!-- facts:version -->
-Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+Registry schema **3.10.0**, contract **1.1.0**, built from SCF 2026.1.
 <!-- /facts -->
 
 ## What an ID looks like

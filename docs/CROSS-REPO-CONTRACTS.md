@@ -3,7 +3,7 @@
 Several tools read `data/registry.json`. This page says what they can rely on, what counts as a breaking change, and what happens in each repository when one comes.
 
 <!-- facts:version -->
-Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+Registry schema **3.10.0**, contract **1.1.0**, built from SCF 2026.1.
 <!-- /facts -->
 
 ## What the contract is

@@ -11,7 +11,7 @@
 `registry.json` has a new top-level field:
 
 ```jsonc
-{ "schemaVersion": "3.9.0", "contractVersion": "1.1.0", "dataVersion": "2026-12-29" }
+{ "schemaVersion": "3.10.0", "contractVersion": "1.1.0", "dataVersion": "2026-12-29" }
 ```
 
 `contractVersion` moves only when the shape or content of the registry changes in a way that a consumer can notice. Pin its major part. [CROSS-REPO-CONTRACTS.md](CROSS-REPO-CONTRACTS.md) has the rules, and [contract-gate.md](consumer-guide/contract-gate.md) shows how to test the pin in your CI. If the field is absent, you have a release from 3.0.0 to 3.9.0, which counts as `1.0.0`.
