@@ -28,7 +28,7 @@ CheckID is the upstream registry. Tools such as [M365-Assess](https://github.com
 <!-- /facts -->
 
 <!-- facts:version -->
-Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+Registry schema **3.10.0**, contract **1.1.0**, built from SCF 2026.1.
 <!-- /facts -->
 
 The Azure and Windows checks come from five CIS benchmarks: Azure Foundations v5.0.0, Azure Compute Services v2.0.0, Azure Database Services v2.0.0, Azure Kubernetes Service v1.8.0 and Windows Server 2025 v2.0.0.

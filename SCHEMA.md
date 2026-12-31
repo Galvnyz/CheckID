@@ -3,7 +3,7 @@
 This page describes `data/registry.json`. The formal definition is [`data/registry.schema.json`](data/registry.schema.json), and CI validates every build against it.
 
 <!-- facts:version -->
-Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+Registry schema **3.10.0**, contract **1.1.0**, built from SCF 2026.1.
 <!-- /facts -->
 
 If you come from an older version, read [SCHEMA-MIGRATION-3.0.md](docs/SCHEMA-MIGRATION-3.0.md) (2.x to 3.0, breaking) and [SCHEMA-MIGRATION-3.x.md](docs/SCHEMA-MIGRATION-3.x.md) (fields added since).

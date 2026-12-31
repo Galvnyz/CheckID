@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-31
+
 ### Added
 
 - **Fifteen more features in the license map** ([Galvnyz/M365-Assess#1399](https://github.com/Galvnyz/M365-Assess/issues/1399)). `data/sku-feature-map.json` is now v2.3.0. A tenant that pays for Microsoft 365 E5 and ignores these saw no gap before.
@@ -14,7 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   - Compliance: Endpoint DLP, Insider Risk Management, Communication Compliance, eDiscovery (Premium), Audit (Premium), Records Management and Customer Key.
   - Productivity: Microsoft 365 Copilot.
   - `presenceNote` names the API and permission, the cmdlet, or the place in the portal that shows each one.
-
 - **A contract version for the registry** ([#390](https://github.com/Galvnyz/CheckID/issues/390)). `contractVersion` in `registry.json` says whether a consumer can still read it. Major means that something was removed, minor that something was added, patch that a value or text changed. Releases 3.0.0 to 3.9.0 count as 1.0.0. This release is 1.1.0, because it adds fields.
   - CI compares each pull request with `main`, lists every change and fails when the version has not moved far enough ([#391](https://github.com/Galvnyz/CheckID/issues/391)). `scripts/check_contract_bump.py --write` sets it.
   - A consumer pins the major version in `.github/checkid-contract.yml` and calls `consumer-contract-gate.yml`, which stops a registry it was not written for ([#392](https://github.com/Galvnyz/CheckID/issues/392)).

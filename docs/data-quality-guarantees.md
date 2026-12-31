@@ -3,7 +3,7 @@
 What CI enforces about `data/registry.json`, what it only measures, and what you can rely on.
 
 <!-- facts:version -->
-Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+Registry schema **3.10.0**, contract **1.1.0**, built from SCF 2026.1.
 <!-- /facts -->
 
 ## What CI enforces
