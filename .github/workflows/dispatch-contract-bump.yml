@@ -1,0 +1,65 @@
+name: Dispatch contract bump
+
+# When a merge raises the major part of contractVersion, tells every repository in
+# .github/cross-repo-consumers.yml. receive-contract-bump.yml opens the issue there.
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/registry.json']
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  detect:
+    name: Detect a major bump
+    runs-on: ubuntu-latest
+    outputs:
+      consumers: ${{ steps.compare.outputs.consumers }}
+      payload: ${{ steps.compare.outputs.payload }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare with the version before the push
+        id: compare
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git show "$BEFORE:data/registry.json" > "$RUNNER_TEMP/base.json"
+          pr_url=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].html_url // empty' || true)
+          export PR_URL="${pr_url:-$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA}"
+          python3 -m pip install --quiet --break-system-packages pyyaml
+          python3 scripts/plan_contract_dispatch.py "$RUNNER_TEMP/base.json" data/registry.json >> "$GITHUB_OUTPUT"
+
+  notify:
+    name: Notify ${{ matrix.consumer }}
+    needs: detect
+    if: needs.detect.outputs.consumers != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        consumer: ${{ fromJson(needs.detect.outputs.consumers) }}
+    steps:
+      - name: Mint GitHub App token for the consumer
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DISPATCH_APP_ID }}
+          private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ matrix.consumer }}
+          permission-contents: write
+
+      - name: Dispatch
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          repository: ${{ github.repository_owner }}/${{ matrix.consumer }}
+          event-type: checkid-contract-bump
+          client-payload: ${{ needs.detect.outputs.payload }}

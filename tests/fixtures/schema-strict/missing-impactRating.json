@@ -1,5 +1,6 @@
 {
   "schemaVersion": "2.22.1",
+  "contractVersion": "1.0.0",
   "dataVersion": "2026-04-24",
   "generatedFrom": "fixture",
   "checks": [

@@ -4,6 +4,36 @@
 >
 > Everything on this page is additive: new fields are optional and no field was removed. A consumer that ignores them keeps working. For the breaking change from 2.x, see [SCHEMA-MIGRATION-3.0.md](SCHEMA-MIGRATION-3.0.md).
 
+## Next release
+
+### Contract version ([#390](https://github.com/Galvnyz/CheckID/issues/390))
+
+`registry.json` has a new top-level field:
+
+```jsonc
+{ "schemaVersion": "3.9.0", "contractVersion": "1.1.0", "dataVersion": "2026-12-29" }
+```
+
+`contractVersion` moves only when the shape or content of the registry changes in a way that a consumer can notice. Pin its major part. [CROSS-REPO-CONTRACTS.md](CROSS-REPO-CONTRACTS.md) has the rules, and [contract-gate.md](consumer-guide/contract-gate.md) shows how to test the pin in your CI. If the field is absent, you have a release from 3.0.0 to 3.9.0, which counts as `1.0.0`.
+
+### Who wrote the texts ([#270](https://github.com/Galvnyz/CheckID/issues/270))
+
+`contentSource` says who wrote `rationale` and `impact`. [SCHEMA.md](../SCHEMA.md#contentsource) lists the values. Show a note for `llm-drafted` if your readers need to know, and show the references for `placeholder`.
+
+### Severity and disruption in one value ([#280](https://github.com/Galvnyz/CheckID/issues/280))
+
+`blastRadius` joins the severity with `effort.disruptionScope`, for a column or a filter:
+
+```jsonc
+"blastRadius": "high-impact, user-facing"
+```
+
+The first part is `high`, `medium`, `low` or `minimal`, from Critical, High, Medium and the rest. The field is absent when the change disturbs nobody.
+
+### Texts and links for every Critical and High check ([#277](https://github.com/Galvnyz/CheckID/issues/277))
+
+These checks now all have `rationale`, `impact` and at least two `references`, also the ones for Azure and Windows. Medium and Low checks for Azure and Windows often still have none.
+
 ## v3.8.0
 
 ### Portal remediation: Microsoft Learn links and path age ([#362](https://github.com/Galvnyz/CheckID/issues/362))

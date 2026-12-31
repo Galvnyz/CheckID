@@ -1,0 +1,98 @@
+name: Receive contract bump
+
+# For repositories that use the CheckID registry. Opens one migration issue for a breaking
+# contract change and lists every change in a comment. Call it from a workflow there:
+#
+#   on:
+#     repository_dispatch:
+#       types: [checkid-contract-bump]
+#   permissions:
+#     contents: read
+#     issues: write
+#   jobs:
+#     migrate:
+#       uses: Galvnyz/CheckID/.github/workflows/receive-contract-bump.yml@main
+#       with:
+#         prev-ref: ${{ github.event.client_payload.prevSha }}
+#         new-ref: ${{ github.event.client_payload.newSha }}
+#         pr-url: ${{ github.event.client_payload.pullRequest }}
+
+on:
+  workflow_call:
+    inputs:
+      prev-ref:
+        description: CheckID commit or tag before the change
+        type: string
+        required: true
+      new-ref:
+        description: CheckID commit or tag with the change
+        type: string
+        required: true
+      pr-url:
+        description: The CheckID pull request that made the change
+        type: string
+        default: ''
+      dry-run:
+        description: Write the issue to the run summary and open nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  issue:
+    name: Open the migration issue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Galvnyz/CheckID
+          ref: main
+          fetch-depth: 0
+
+      - name: Compare both versions
+        env:
+          PREV: ${{ inputs.prev-ref }}
+          NEW: ${{ inputs.new-ref }}
+          PR_URL: ${{ inputs.pr-url }}
+        run: |
+          for ref in "$PREV" "$NEW"; do
+            git rev-parse --verify --quiet "$ref^{commit}" > /dev/null || { echo "::error::CheckID has no commit '$ref'"; exit 1; }
+          done
+          cd "$RUNNER_TEMP"
+          repo="$GITHUB_WORKSPACE"
+          git -C "$repo" show "$PREV:data/registry.json" > prev.json
+          git -C "$repo" show "$NEW:data/registry.json" > new.json
+          git -C "$repo" show "$PREV:data/registry.schema.json" > prev.schema.json
+          git -C "$repo" show "$NEW:data/registry.schema.json" > new.schema.json
+          # Exit code 1 only says that contractVersion is too low. CheckID's own CI handles that.
+          python3 "$repo/scripts/check_contract_bump.py" prev.json new.json --json report.json \
+            --base-schema prev.schema.json --head-schema new.schema.json || true
+          python3 "$repo/scripts/contract_migration.py" report.json --pr-url "$PR_URL" \
+            --title title.txt --issue issue.md --comment comment.md
+          { cat title.txt; echo; cat issue.md; echo; cat comment.md; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open the issue, or update it
+        if: ${{ !inputs.dry-run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd "$RUNNER_TEMP"
+          issue_marker=$(head -n 1 issue.md)
+          comment_marker=$(head -n 1 comment.md)
+          number=$(gh api "repos/$REPO/issues?state=all&per_page=100" \
+            | jq -r --arg m "$issue_marker" '[.[] | select((.body // "") | contains($m)) | .number][0] // empty')
+          if [ -z "$number" ]; then
+            number=$(gh api "repos/$REPO/issues" -F title=@title.txt -F body=@issue.md --jq .number)
+          fi
+          comment=$(gh api "repos/$REPO/issues/$number/comments?per_page=100" \
+            | jq -r --arg m "$comment_marker" '[.[] | select(.body | contains($m)) | .id][0] // empty')
+          if [ -n "$comment" ]; then
+            gh api "repos/$REPO/issues/comments/$comment" -X PATCH -F body=@comment.md --silent
+          else
+            gh api "repos/$REPO/issues/$number/comments" -F body=@comment.md --silent
+          fi
+          echo "Issue: $GITHUB_SERVER_URL/$REPO/issues/$number"

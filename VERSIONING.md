@@ -1,72 +1,75 @@
 # Versioning
 
-CheckID is a shared library consumed by multiple downstream projects. This document defines the versioning contract so consumers can pin safely.
+Other projects depend on CheckID. This page says what each version means and how to pin one.
 
-## Version Types
+<!-- facts:version -->
+Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+<!-- /facts -->
 
-| Version | Location | Format | Bumps when |
-|---------|----------|--------|------------|
-| **App / Module** | `CheckID.psd1` `ModuleVersion` | semver | PowerShell module API changes **or** registry shape/semantic changes |
-| **Schema** | `registry.json` `schemaVersion` | semver | **Always equals ModuleVersion** (enforced by CI) |
-| **Data** | `registry.json` `dataVersion` | YYYY-MM-DD | Every `Build-Registry.py` run (informational only) |
+## The versions
 
-### Coupling policy
+| Version | Where | Moves when |
+|---|---|---|
+| **Release** | `ModuleVersion` in `CheckID.psd1`, `schemaVersion` in `registry.json`, and the git tag. All three are always equal, and CI checks it | The module or the registry changes in a release |
+| **Contract** | `contractVersion` in `registry.json` | The shape or content that consumers rely on changes. CI works out how far it has to move |
+| **Data** | `dataVersion` in `registry.json` (a date) | Every build. For information only, never pin to it |
 
-`schemaVersion` is **pinned** to `ModuleVersion`: both are treated as one release
-version for the CheckID package. Either file's version SHOULD NOT drift; CI fails
-if they diverge (`tests/registry-integrity.Tests.ps1`). Bump both in the same PR.
+The release version covers the whole package, with the cmdlets. The contract version covers only the registry, and answers one question: can my tool still read this? A tool can move from release 3.8 to 3.9 without looking when the contract version keeps its major part.
 
-Why a single version: consumers pin CheckID as a whole (module API + registry
-data shape). Splitting the two added cognitive overhead with no real benefit —
-any schema change forces a module-version review, and vice versa.
-
-**Historical note:** Prior to v2.22.0, git tags and GitHub releases ran ahead of
-`ModuleVersion` and `schemaVersion` (tags reached v2.21.0 while the psd1 still
-said `2.6.0` and the registry said `2.2.0`). As of v2.22.0, **all three
-track the release tag** — bumping the release tag means bumping `ModuleVersion`
-and `schemaVersion` to the same value in the same PR.
-
-### Package Version (`ModuleVersion` == `schemaVersion`)
-
-Governs both the PowerShell module API **and** the `registry.json` shape/semantics.
-Bump the highest category that applies — any major-level trigger forces a major bump
-for both.
+## Release version
 
 | Bump | When |
-|------|------|
-| **Major** | Removed/renamed exported functions; changed parameter signatures; removed/renamed registry fields; changed check-object shape or framework key names; breaking change to the meaning of an existing field (e.g. issue #248: CMMC `profiles` semantics flip) |
-| **Minor** | New exported functions; new optional parameters on existing functions; new registry fields or framework mappings; new metadata properties |
-| **Patch** | Bug fixes in existing functions; performance improvements; data-only corrections (encoding fixes, title updates, non-semantic profile corrections) |
+|---|---|
+| **Major** | A cmdlet or a registry field is removed or renamed, a parameter changes, or an existing field gets another meaning |
+| **Minor** | New cmdlets, optional parameters, fields, checks or mappings |
+| **Patch** | Fixes that change no shape: corrected titles, texts or bugs |
 
-### Data Version (`registry.json` `dataVersion`)
+## Contract version
 
-YYYY-MM-DD date that bumps on every `Build-Registry.py` run. Purely informational —
-never pin to it.
+| Bump | When |
+|---|---|
+| **Major** | Something a consumer relies on is gone: a check, a framework mapping, a required field, a schema field or an allowed value |
+| **Minor** | Something was added |
+| **Patch** | A value or a text changed |
 
-## Breaking Change Examples
+[CROSS-REPO-CONTRACTS.md](docs/CROSS-REPO-CONTRACTS.md) has the full rules, and says what happens in the consumer repositories after a major bump. Releases 3.0.0 to 3.9.0 have no `contractVersion` and count as contract 1.0.0.
 
-| Change | Bump | Breaking? |
-|--------|------|-----------|
-| Rename `checkId` to `id` | Major | Yes |
-| Remove `Search-Check` cmdlet | Major | Yes |
-| Flip CMMC `profiles` from cumulative to identity semantics (#248) | Major | Yes |
-| Add `gdpr` framework to checks | Minor | No |
-| Add `Get-FrameworkCoverage` cmdlet | Minor | No |
-| Add `-Profile` param to `Search-Check` | Minor | No |
-| Fix HIPAA encoding | Patch | No |
+## How to pin
 
-## Consumer Guidance
+- **You copy `registry.json` from a release:** use a tag, never `main`, and add the [contract gate](docs/consumer-guide/contract-gate.md) to your CI.
+- **You use a submodule:** point it at a tag, and add the same gate.
+- **You use the PowerShell module:** stay in one major version.
 
-- **Pin to major version**: `RequiredModules = @(@{ModuleName='CheckID'; ModuleVersion='2.22.0'})`
-- **Schema compatibility**: `registry.json` `schemaVersion` always matches the module
-  `ModuleVersion` — comparing either is equivalent.
-- **Data version is informational only** — never pin to it.
+<!-- facts:pin -->
+```powershell
+RequiredModules = @(@{ ModuleName = 'CheckID'; ModuleVersion = '3.9.0'; MaximumVersion = '3.999.999' })
+```
+<!-- /facts -->
 
-## Downstream Consumers
+- **You use the Python or JSON file directly:** compare the major part of `contractVersion` when your tool starts, and stop with a clear message when it is another one.
 
-| Consumer | Integration | Depends on |
-|----------|-------------|------------|
-| M365-Assess | PSGallery module (planned) | registry.json structure, module API |
-| M365-Remediate | Submodule (build-time) | registry.json `checkId` field, `frameworks` object |
-| Stitch-M365 | Submodule | registry.json structure, module API |
-| Darn | Submodule (planned) | registry.json structure (C# deserialization) |
+## Consumers
+
+| Consumer | How it uses CheckID |
+|---|---|
+| [M365-Assess](https://github.com/Galvnyz/M365-Assess) | Copies the registry, the frameworks and the reference data from a release |
+| Az-Assess | Reads the Azure and Windows checks |
+| EZ-CMMC | Reads the CMMC mappings and `data/cmmc-ez-handoff.json` |
+| M365-Remediate | Submodule |
+| StrykerScan | Maps its own check IDs to CheckID |
+
+[`.github/cross-repo-consumers.yml`](.github/cross-repo-consumers.yml) is the list that the workflows use.
+
+## What v4.0.0 will remove
+
+The [v4.0.0 milestone](https://github.com/Galvnyz/CheckID/milestone/45) collects the breaking changes, so that consumers migrate once:
+
+- The `ConvertTo-LegacyRemediationString` cmdlet and `tools/migrate-checkid-3.0.ps1` ([#295](https://github.com/Galvnyz/CheckID/issues/295)). Read the `remediation` object instead.
+- The deprecated checks. Follow `deprecatedFor` to the current check. [CHECKID-NAMESPACES.md](docs/CHECKID-NAMESPACES.md) lists every pair.
+- The older fields in `role-tiers.json` and `microsoft-first-party-appids.json`. Read `entries` instead. See [REFERENCE-DATA.md](docs/REFERENCE-DATA.md).
+
+It comes out when the consumers above have moved off these. No date is set.
+
+## History
+
+Until v2.22.0 the git tags ran ahead of the other versions: tag v2.21.0 had `ModuleVersion` 2.6.0 and `schemaVersion` 2.2.0. Since v2.22.0 all three are equal.

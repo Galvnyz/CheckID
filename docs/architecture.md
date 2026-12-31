@@ -1,294 +1,161 @@
-# CheckID Architecture
+# CheckID architecture
 
-Visual documentation of CheckID's core functionality, data pipeline, and integrations.
+How the registry is built, what is in it, and how it reaches the tools that use it.
 
-## System Context
+<!-- facts:version -->
+Registry schema **3.9.0**, contract **1.1.0**, built from SCF 2026.1.
+<!-- /facts -->
 
-How CheckID fits between its upstream data source (SecFrame/SCF) and downstream consumers.
-
-```mermaid
-flowchart TB
-    subgraph upstream["Upstream: SecFrame"]
-        SCF_XLSX["SCF XLSX<br/>(1,451 controls x 261 frameworks)"]
-        SCF_DB[("scf.db<br/>SQLite — 13 tables<br/>66K+ mappings")]
-        SCF_XLSX -->|Build-ScfDatabase.py| SCF_DB
-    end
-
-    subgraph checkid["CheckID Registry"]
-        MAPPING["scf-check-mapping.json<br/>222 checks → SCF controls"]
-        FW_MAP["scf-framework-map.json<br/>12 SCF frameworks + 3 manual"]
-        OVERRIDES["framework-overrides.json<br/>59 manual gap fills"]
-        TITLES["framework-titles.json<br/>Human-readable titles"]
-        BUILD["Build-Registry.py"]
-        REGISTRY[("registry.json<br/>222 checks · 15 frameworks<br/>Schema v2.0.0")]
-        SCHEMA["registry.schema.json"]
-
-        MAPPING --> BUILD
-        FW_MAP --> BUILD
-        OVERRIDES --> BUILD
-        TITLES --> BUILD
-        BUILD --> REGISTRY
-        SCHEMA -.->|validates| REGISTRY
-    end
-
-    subgraph downstream["Downstream Consumers"]
-        M365A["M365-Assess<br/>CI cache sync"]
-        M365R["M365-Remediate<br/>Git submodule"]
-        STRYKER["StrykerScan<br/>Mapping file"]
-        STITCH["Stitch-M365<br/>Git submodule"]
-    end
-
-    SCF_DB -->|queried by| BUILD
-    REGISTRY --> M365A
-    REGISTRY --> M365R
-    REGISTRY --> STRYKER
-    REGISTRY --> STITCH
-
-    style upstream fill:#1e3a5f,color:#93c5fd
-    style checkid fill:#1a3320,color:#86efac
-    style downstream fill:#3b1a45,color:#d8b4fe
-```
-
-## Registry Build Pipeline
-
-Detailed data flow showing how `registry.json` is assembled from multiple sources.
+## Overview
 
 ```mermaid
 flowchart LR
-    subgraph inputs["Input Files"]
-        SCM["scf-check-mapping.json<br/>─────────────────<br/>checkId, name, category<br/>collector, licensing<br/>scfPrimary, scfAdditional<br/>cisM365ControlId<br/>cisaScubaControlId<br/>stigControlId"]
-        SFM["scf-framework-map.json<br/>─────────────────<br/>12 SCF framework IDs<br/>NIST baseline IDs<br/>3 manual-only keys"]
-        OVR["framework-overrides.json<br/>─────────────────<br/>59 NIST CSF overrides<br/>13 SOC 2 overrides"]
-        TTL["framework-titles.json"]
+    subgraph secframe["SecFrame (private)"]
+        XLSX["SCF spreadsheet"] --> DB[("scf.db")]
     end
-
-    subgraph scfdb["SCF Database (scf.db)"]
-        CTL["controls<br/>1,451 rows"]
-        AOS["assessment_objectives<br/>5,736 rows"]
-        RSK["control_risks<br/>42,004 rows"]
-        THR["control_threats<br/>30,993 rows"]
-        CMP["control_mappings<br/>66,957 rows"]
+    subgraph checkid["CheckID"]
+        SRC["Source files in data/"] --> BUILD["Build-Registry.py"]
+        BUILD --> REG[("registry.json")]
+        REF["Reference data<br/>and rule catalogs"]
     end
-
-    subgraph build["Build-Registry.py"]
-        direction TB
-        S1["1. Load check definitions"]
-        S2["2. Query SCF metadata<br/>(domain, name, weighting,<br/>CMM levels, CSF function)"]
-        S3["3. Query AOs, risks, threats"]
-        S4["4. Derive framework mappings<br/>(with parent control fallback)"]
-        S5["5. Resolve NIST baselines<br/>(Low/Moderate/High/Privacy)"]
-        S6["6. Overlay manual frameworks<br/>(CIS M365, CISA ScuBA, STIG)"]
-        S7["7. Apply coverage overrides<br/>(NIST CSF, SOC 2 gaps)"]
-        S8["8. Resolve titles"]
-        S9["9. Sort by SCF domain → ID"]
-        S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8 --> S9
+    subgraph consumers["Consumers"]
+        A["M365-Assess"]
+        Z["Az-Assess"]
+        E["EZ-CMMC"]
+        R["M365-Remediate"]
+        S["StrykerScan"]
     end
-
-    subgraph output["Output"]
-        REG[("registry.json<br/>v2.0.0")]
-    end
-
-    SCM --> S1
-    SFM --> S4
-    OVR --> S7
-    TTL --> S8
-    CTL --> S2
-    AOS --> S3
-    RSK --> S3
-    THR --> S3
-    CMP --> S4
-    S9 --> REG
+    DB --> BUILD
+    REG -->|release tag| consumers
+    REF -->|release tag| consumers
 ```
 
-## Check Object Structure
+SecFrame holds framework documents that may not be published. CheckID takes control IDs and titles from it, never benchmark text.
 
-Anatomy of a single check in `registry.json`.
+## Build
 
 ```mermaid
 flowchart TB
-    CHECK["<b>Check Object</b><br/>checkId · name · category<br/>collector · hasAutomatedCheck · licensing"]
-
-    CHECK --> SCF_OBJ
-    CHECK --> FW_OBJ
-    CHECK --> IMPACT
-
-    subgraph SCF_OBJ["scf { }"]
-        direction TB
-        PRI["primaryControlId<br/><i>e.g., IAC-21.3</i>"]
-        ADD["additionalControlIds[]"]
-        DOM["domain<br/><i>e.g., Identification & Authentication</i>"]
-        META["controlName · controlDescription<br/>relativeWeighting · csfFunction"]
-        CMM["maturityLevels {}<br/>cmm0..cmm5 booleans"]
-        AO["assessmentObjectives[]<br/>aoId + text"]
-        RISK["risks[]<br/><i>R-AC-1, R-AM-2, ...</i>"]
-        THREAT["threats[]<br/><i>NT-7, MT-1, ...</i>"]
-    end
-
-    subgraph FW_OBJ["frameworks { }"]
-        direction TB
-        FW1["nist-800-53<br/>controlId · title · profiles[]"]
-        FW2["cis-m365-v6<br/>controlId · title · profiles[]"]
-        FW3["iso-27001<br/>controlId · title"]
-        FW4["... 12 more frameworks"]
-    end
-
-    subgraph IMPACT["impactRating { }"]
-        SEV["severity<br/><i>Critical/High/Medium/Low</i>"]
-        RAT["rationale"]
-        WGT["scfWeighting<br/><i>1-10</i>"]
-    end
-
-    style SCF_OBJ fill:#1e3a5f,color:#93c5fd
-    style FW_OBJ fill:#1a3320,color:#86efac
-    style IMPACT fill:#3b1a45,color:#d8b4fe
+    M["scf-check-mapping.json<br/>Microsoft 365 checks"] --> B
+    Z["az-assess-source-checks.json<br/>Azure and Windows checks"] --> B
+    F["scf-framework-map.json<br/>which SCF frameworks"] --> B
+    T["framework-titles.json"] --> B
+    X["cis-*-crosswalk.json, eidsca-crosswalk.json<br/>details for direct mappings"] --> B
+    D[("scf.db")] --> B
+    B["Build-Registry.py"] --> R[("registry.json")]
+    L["cis-*-authored.local.json<br/>only on a CIS member's computer"] -.-> B
+    B -.-> P[("registry.local.json<br/>with CIS text, never committed")]
+    R --> V["Schema, quality checks, tests"]
+    R --> C["check_contract_bump.py"]
+    R --> G["Build-DocFacts.py<br/>numbers in the docs"]
 ```
 
-## CI Cascade
+For each check the build does this:
 
-Automated pipeline from upstream data changes through to downstream consumer sync.
+1. Reads the check from its source file. Duplicate keys in the JSON stop the build.
+2. Adds the SCF control: domain, text, weight, maturity levels, assessment objectives, risks and threats.
+3. Derives the framework mappings from the SCF control, or from its parent when SCF maps only that.
+4. Adds the direct mappings: CIS, SCuBA, STIG and EIDSCA.
+5. Applies `frameworkOverrides` from the check and marks those mappings with `source` and `reason`.
+6. Calculates `effort`, applies `effortOverride`, and derives `blastRadius` and `tags`.
+7. Keeps `contractVersion` from the registry that is there. A person or `check_contract_bump.py --write` moves it.
+8. Validates the result against the schema and writes it, sorted by SCF domain.
+
+CIS text goes into `registry.local.json` and never into `registry.json`. [LICENSES/CIS-CONSUMER-SIDE.md](../LICENSES/CIS-CONSUMER-SIDE.md) explains why, and a test fails if the public file ever holds it.
+
+## A check
+
+```mermaid
+flowchart LR
+    K["checkId, name, category,<br/>collector, licensing"] --> W["Why: rationale, impact,<br/>references, contentSource"]
+    K --> S["scf: control, domain,<br/>objectives, risks, threats"]
+    K --> F["frameworks: controlId, title,<br/>profiles, source, reason"]
+    K --> I["impactRating, blastRadius"]
+    K --> H["How: remediation by channel,<br/>effort"]
+```
+
+[SCHEMA.md](../SCHEMA.md) describes every field.
+
+<!-- facts:domains -->
+```mermaid
+pie title Checks by SCF domain
+    "Identity and Access Management (IAC)" : 358
+    "Configuration Management (CFG)" : 256
+    "Network Security (NET)" : 138
+    "Monitoring (MON)" : 137
+    "Cryptography (CRY)" : 129
+    "Endpoint Security (END)" : 73
+    "Business Continuity and Disaster Recovery (BCD)" : 19
+    "Data Classification and Handling (DCH)" : 14
+    "Other (14 domains)" : 32
+```
+<!-- /facts -->
+
+## From one control to many frameworks
+
+```mermaid
+flowchart LR
+    C["ENTRA-ADMIN-001"] --> P["SCF IAC-21.3"]
+    C --> A["Additional SCF controls"]
+    P --> N["NIST 800-53, FedRAMP,<br/>CMMC, ISO 27001, ..."]
+    P -.->|no mapping| Q["Parent IAC-21"] --> N
+    A --> N
+    C --> D["CIS Microsoft 365, SCuBA,<br/>STIG, EIDSCA"]
+    O["frameworkOverrides"] -.->|corrects| N
+```
+
+## Contract with the consumers
+
+`contractVersion` says whether a consumer can still read the registry. CI compares each pull request with `main` and fails when the version has not moved far enough. Consumers pin the major part and run a gate in their own CI.
 
 ```mermaid
 sequenceDiagram
-    participant SF as SecFrame
-    participant GH as GitHub Actions
-    participant CID as CheckID
-    participant M365A as M365-Assess
-    participant M365R as M365-Remediate
-    participant STK as StrykerScan
-
-    Note over SF: SCF data updated<br/>(new framework version, mapping fixes)
-    SF->>GH: push to main (SCF/ path)
-    GH->>GH: notify-checkid.yml
-    GH->>CID: repository_dispatch<br/>(secframe-updated)
-
-    Note over CID: Automated rebuild
-    CID->>CID: Fetch scf.db from SecFrame
-    CID->>CID: python Build-Registry.py
-    CID->>CID: Test-RegistryData.ps1
-    CID->>CID: git diff → create PR
-
-    Note over CID: Human reviews & merges PR
-    CID->>CID: Tag release (vX.Y.Z)
-    CID->>GH: notify-downstream.yml
-    GH->>M365A: repository_dispatch (checkid-released)
-    GH->>M365R: repository_dispatch (checkid-released)
-    GH->>STK: repository_dispatch (checkid-released)
-
-    Note over M365A: CI cache sync
-    M365A->>M365A: Fetch registry.json + frameworks/
-    M365A->>M365A: Auto-create sync PR
-
-    Note over M365R: Submodule update
-    M365R->>M365R: Update lib/CheckID submodule ref
-    M365R->>M365R: Auto-create sync PR
-
-    Note over STK: Validation only
-    STK->>STK: Validate mapping compatibility
+    participant PR as Pull request
+    participant CI as CheckID CI
+    participant M as main
+    participant C as Consumer
+    PR->>CI: registry.json changes
+    CI->>CI: major, minor or patch?
+    CI-->>PR: fails if contractVersion is too low
+    PR->>M: merge
+    M->>C: checkid-contract-bump (major only)
+    C->>C: opens a migration issue
+    Note over C: The contract gate keeps the old<br/>registry until the pin moves
 ```
 
-## Framework Derivation
+[CROSS-REPO-CONTRACTS.md](CROSS-REPO-CONTRACTS.md) has the rules.
 
-How framework mappings flow from a single SCF control to 15+ compliance frameworks.
+## Release
 
 ```mermaid
-flowchart LR
-    subgraph check["CheckID Check"]
-        CK["ENTRA-ADMIN-001"]
-    end
-
-    subgraph scf["SCF Control"]
-        PRIMARY["IAC-21.3<br/><i>(primary)</i>"]
-        PARENT["IAC-21<br/><i>(parent fallback)</i>"]
-        ADDITIONAL["IAC-15, IAC-07.2<br/><i>(additional)</i>"]
-        PRIMARY -.->|fallback| PARENT
-    end
-
-    subgraph derived["SCF-Derived Frameworks"]
-        NIST["nist-800-53<br/>AC-6(5)"]
-        FED["fedramp<br/>AC-6(5)"]
-        ISO["iso-27001<br/>5.18; 8.2"]
-        PCI["pci-dss<br/>7.2.3"]
-        CMMC2["cmmc<br/>AC.L2-3.1.5"]
-        HIPAA["hipaa<br/>164.312(a)(2)(ii)"]
-        SOC2["soc2<br/>CC6.1; CC6.3"]
-        CSF["nist-csf<br/>PR.AA-05"]
-        ATT["mitre-attack<br/>T1078"]
-        MORE["+ 3 more..."]
-    end
-
-    subgraph manual["Manual Overlays"]
-        CIS["cis-m365-v6<br/>1.1.3"]
-        SCUBA["cisa-scuba<br/>MS.AAD.7.1v1"]
-        STIG["stig<br/>V-260335"]
-    end
-
-    subgraph overrides["Gap Overrides"]
-        OVR_CSF["nist-csf override<br/><i>(when SCF lacks mapping)</i>"]
-        OVR_SOC["soc2 override<br/><i>(when SCF lacks mapping)</i>"]
-    end
-
-    CK --> PRIMARY
-    CK --> ADDITIONAL
-    PRIMARY --> NIST & FED & ISO & PCI & CMMC2 & HIPAA
-    PARENT --> SOC2 & CSF & ATT
-    ADDITIONAL --> MORE
-    CK --> CIS & SCUBA & STIG
-    OVR_CSF -.->|fills gap| CSF
-    OVR_SOC -.->|fills gap| SOC2
-
-    style derived fill:#1a3320,color:#86efac
-    style manual fill:#3b1a45,color:#d8b4fe
-    style overrides fill:#3b2a1a,color:#fcd34d
+sequenceDiagram
+    participant S as SecFrame
+    participant K as CheckID
+    participant C as Consumers
+    S->>K: secframe-updated
+    K->>K: rebuild, validate, open a pull request
+    Note over K: A person reviews, merges and tags
+    K->>C: checkid-released
+    C->>C: fetch the tag, open a pull request
 ```
 
-## SCF Domain Distribution
+The events need a GitHub App. [REFERENCES.md](../REFERENCES.md#secrets) says how to set it up. Without it, a person starts the sync workflow in the consumer.
 
-How CheckID's 222 checks map across SCF domains.
+## Reading a tenant
 
-```mermaid
-pie title CheckID Checks by SCF Domain
-    "Identification & Auth (IAC)" : 79
-    "Configuration Mgmt (CFG)" : 34
-    "Network Security (NET)" : 33
-    "Endpoint Security (END)" : 30
-    "Continuous Monitoring (MON)" : 17
-    "Asset Management (AST)" : 7
-    "Data Classification (DCH)" : 4
-    "Other (9 domains)" : 18
-```
+This is the job of the consumers. The registry does not say which API call answers a check. [CONSUMER-GUIDE.md](CONSUMER-GUIDE.md) covers the five services that a tool has to read (Microsoft Graph, Exchange Online PowerShell, Security & Compliance PowerShell, the Defender for Cloud Apps API, and the Power Platform and Fabric admin APIs). The [audits](audits) say per product area which data answers which question.
 
-## PowerShell Module API
+## PowerShell module
 
-Public cmdlets exposed by `CheckID.psm1` (v2.0.0).
-
-```mermaid
-flowchart TB
-    subgraph core["Core Registry"]
-        GCR["Get-CheckRegistry<br/><i>Load all checks (cached)</i>"]
-        GCB["Get-CheckById<br/><i>O(1) lookup by checkId</i>"]
-        SC["Search-Check<br/><i>-Framework -ControlId -Keyword<br/>-ScfId -ScfDomain</i>"]
-    end
-
-    subgraph scfcmds["SCF Queries"]
-        GSC["Get-ScfControl<br/><i>SCF metadata for a check</i>"]
-        SCBS["Search-CheckByScf<br/><i>-ScfId or -Domain</i>"]
-    end
-
-    subgraph analytics["Analytics"]
-        GFC["Get-FrameworkCoverage<br/><i>Coverage stats per framework</i>"]
-        GAG["Get-CheckAutomationGaps<br/><i>Non-automated checks</i>"]
-    end
-
-    subgraph output["Output"]
-        ECM["Export-ComplianceMatrix<br/><i>XLSX multi-framework report</i>"]
-        TCR["Test-CheckRegistryData<br/><i>Data quality validation</i>"]
-    end
-
-    REG[("registry.json")] --> GCR
-    GCR --> GCB & SC & GSC & SCBS & GFC & GAG
-
-    style core fill:#1e3a5f,color:#93c5fd
-    style scfcmds fill:#1a3320,color:#86efac
-    style analytics fill:#3b1a45,color:#d8b4fe
-    style output fill:#3b2a1a,color:#fcd34d
-```
+| Cmdlet | What it does |
+|---|---|
+| `Get-CheckRegistry` | All checks. `-ExcludeDeprecated` leaves out the replaced ones |
+| `Get-CheckById` | One check |
+| `Search-Check` | Checks by framework, control ID, keyword or SCF control |
+| `Get-ScfControl` | The SCF part of a check |
+| `Search-CheckByScf` | Checks by SCF control or domain |
+| `Get-FrameworkCoverage` | Checks per framework |
+| `Get-CheckAutomationGaps` | Checks that need a person |
+| `Export-ComplianceMatrix` | Spreadsheet with one column per framework |
+| `Test-CheckRegistryData` | Data quality checks |
+| `ConvertTo-LegacyRemediationString` | Turns `remediation` into text, as in 2.x. Will be removed in v4.0.0 |

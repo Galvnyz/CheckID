@@ -6,6 +6,7 @@
   "type": "object",
   "required": [
     "schemaVersion",
+    "contractVersion",
     "dataVersion",
     "generatedFrom",
     "checks"
@@ -16,6 +17,11 @@
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
       "description": "Semantic version of the registry schema format."
+    },
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Version of what consumers may rely on in this file: which checks, mappings, fields and values exist. The major part goes up when one is removed. See docs/CROSS-REPO-CONTRACTS.md."
     },
     "dataVersion": {
       "type": "string",
@@ -53,6 +59,10 @@
         "remediation"
       ],
       "additionalProperties": false,
+      "dependentRequired": {
+        "rationale": ["contentSource"],
+        "impact": ["contentSource"]
+      },
       "properties": {
         "checkId": {
           "type": "string",
@@ -214,6 +224,23 @@
         "rationale": {
           "type": "string",
           "description": "The security principle behind this control \u2014 why it exists, written for a practitioner audience."
+        },
+        "contentSource": {
+          "type": "string",
+          "enum": [
+            "human-authored",
+            "llm-drafted",
+            "llm-drafted-reviewed",
+            "scf-derived",
+            "cis-paraphrased",
+            "placeholder"
+          ],
+          "description": "Who wrote rationale and impact. human-authored: a person. llm-drafted: a language model, and no person has recorded a review. llm-drafted-reviewed: a language model, then a person reviewed it. scf-derived: taken from SCF metadata. cis-paraphrased: written from the structure of a CIS recommendation, without its text. placeholder: not written yet. See docs/authoring-guide.md."
+        },
+        "blastRadius": {
+          "type": "string",
+          "pattern": "^(high|medium|low|minimal)-impact, (user-facing|admin-only|service)$",
+          "description": "Severity and effort.disruptionScope in one value, for a triage column or filter. Derived by Build-Registry.py. Absent when effort.disruptionScope is."
         },
         "references": {
           "type": "array",

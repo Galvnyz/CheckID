@@ -19,6 +19,11 @@ Describe 'Control Registry Integrity' {
             -Because "schemaVersion must be MAJOR.MINOR.PATCH"
     }
 
+    It 'contractVersion is valid semver, and 1.0.0 or later' {
+        $raw.contractVersion | Should -Match '^\d+\.\d+\.\d+$'
+        [version]$raw.contractVersion | Should -BeGreaterOrEqual ([version]'1.0.0')
+    }
+
     It 'Has dataVersion field with valid date format' {
         $raw.dataVersion | Should -Match '^\d{4}-\d{2}-\d{2}$' `
             -Because "dataVersion must be a YYYY-MM-DD date"

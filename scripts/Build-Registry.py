@@ -167,6 +167,18 @@ def load_framework_mappings(
 # CIS M365 crosswalk and SCuBA NIST loaders
 # ---------------------------------------------------------------------------
 
+def current_contract_version(repo_root: Path) -> str:
+    """The contractVersion of the registry being replaced.
+
+    A build never changes it. scripts/check_contract_bump.py says when it has to
+    move, and --write sets it. See docs/CROSS-REPO-CONTRACTS.md.
+    """
+    path = repo_root / "data" / "registry.json"
+    if not path.exists():
+        return "1.0.0"
+    return _strict_load_json(path).get("contractVersion", "1.0.0")
+
+
 def load_cis_m365_crosswalk(repo_root: Path) -> dict:
     """{cisId: {title, nist800_53: [...], ...}} or {} if absent."""
     path = repo_root / "data" / "cis-m365-crosswalk.json"
@@ -477,6 +489,10 @@ def load_az_assess_source_checks(repo_root: Path) -> list[dict]:
         if rationale:
             check_obj["rationale"] = rationale
 
+        for key in ("contentSource", "references"):
+            if entry.get(key):
+                check_obj[key] = entry[key]
+
         # Pass through inline overrides (v3.0+) — applied later by the
         # AZ enrichment loop in main(). Stored on check_obj as transient
         # build-time state; they're stripped before write since the
@@ -660,6 +676,23 @@ _CATEGORY_TAGS: dict[str, list[str]] = {
 }
 
 
+# How much a failing check matters, next to who notices the fix (#280).
+_BLAST_RADIUS_IMPACT = {
+    "Critical": "high-impact",
+    "High": "medium-impact",
+    "Medium": "low-impact",
+    "Low": "minimal-impact",
+    "Informational": "minimal-impact",
+}
+
+
+def derive_blast_radius(check_obj: dict) -> str | None:
+    """'medium-impact, user-facing', or None when nobody is disrupted by the fix."""
+    impact = _BLAST_RADIUS_IMPACT.get(check_obj.get("impactRating", {}).get("severity"))
+    scope = check_obj.get("effort", {}).get("disruptionScope")
+    return f"{impact}, {scope}" if impact and scope else None
+
+
 def derive_tags(check_obj: dict) -> list[str]:
     """Derive functional tags from collector, category, and SCF domain."""
     collector = check_obj.get("collector", "")
@@ -678,6 +711,9 @@ def derive_tags(check_obj: dict) -> list[str]:
     domain_lower = domain.lower().replace(" & ", "-").replace(" ", "-")
     if domain_lower and domain_lower not in tags:
         tags.append(domain_lower)
+
+    if check_obj.get("contentSource") == "placeholder":
+        tags.append("needs-authoring")
 
     return sorted(set(tags))
 
@@ -1174,9 +1210,16 @@ def main():
         if rationale:
             check_obj["rationale"] = rationale
 
+        if cm.get("contentSource"):
+            check_obj["contentSource"] = cm["contentSource"]
+
         references = cm.get("references", [])
         if references:
             check_obj["references"] = references
+
+        blast_radius = derive_blast_radius(check_obj)
+        if blast_radius:
+            check_obj["blastRadius"] = blast_radius
 
         tags = derive_tags(check_obj)
         if tags:
@@ -1216,6 +1259,9 @@ def main():
         # fields would only duplicate state and break schema validation.
         az.pop("frameworkOverrides", None)
         az.pop("effortOverride", None)
+        blast_radius = derive_blast_radius(az)
+        if blast_radius:
+            az["blastRadius"] = blast_radius
         az_tags = derive_tags(az)
         if az_tags:
             az["tags"] = az_tags
@@ -1239,6 +1285,7 @@ def main():
     # Build registry
     registry = OrderedDict()
     registry["schemaVersion"] = SCHEMA_VERSION
+    registry["contractVersion"] = current_contract_version(REPO_ROOT)
     registry["dataVersion"] = date.today().isoformat()
     sources = "data/scf-check-mapping.json + SecFrame/SCF/scf.db + data/scf-framework-map.json"
     if az_checks:

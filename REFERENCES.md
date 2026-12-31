@@ -1,94 +1,95 @@
-# CheckID References
+# References
 
-## Upstream: SecFrame
+Where the data comes from, who uses it, and how it moves between the repositories.
 
-[SecFrame](https://github.com/Galvnyz/SecFrame) is the authoritative source
-for security framework reference data. Since v2.0.0, CheckID uses the SCF
-(Secure Controls Framework) database as its primary source of truth:
+## Sources
 
-| SecFrame File | What It Provides |
-|---------------|-----------------|
-| `SCF/scf.db` | **Primary source** — Normalized SQLite database (13 tables, 261 frameworks, 66K+ mappings) |
-| `SCF/secure-controls-framework-scf-2025-4.csv` | Master cross-framework mapping (SCF 2025.4) |
-| `NIST/NIST_SP-800-53_rev5_catalog.json` | NIST 800-53 OSCAL catalog (for title resolution) |
-| `NIST/NIST_CSF_v2.0_catalog.json` | NIST CSF 2.0 OSCAL catalog (for title resolution) |
+### SecFrame
 
-### Update Workflow (Automated)
+[SecFrame](https://github.com/Galvnyz/SecFrame) is a private library of framework documents. The build reads one file from it:
 
-When SecFrame merges changes to framework data directories, the CI cascade triggers:
+| File | What it gives |
+|---|---|
+| `SCF/scf.db` | The Secure Controls Framework 2026.1 as a SQLite database: controls, assessment objectives, risks, threats and the mappings to other frameworks |
 
-1. **SecFrame** `notify-checkid.yml` dispatches `secframe-updated` to CheckID
-2. **CheckID** `rebuild-from-secframe.yml` fetches latest data, rebuilds registry, opens PR
-3. After PR merge and tag, `notify-downstream.yml` dispatches `checkid-released` to consumers
-4. Consumers receive dispatch and auto-create sync PRs
+`SCF/Build-ScfDatabase.py` in SecFrame builds it from the spreadsheet that [SCF](https://securecontrolsframework.com/) publishes. The file is not committed there, so a build needs it locally.
 
-Manual workflow: edit `data/scf-check-mapping.json` → `python scripts/Build-Registry.py` → `Test-RegistryData.ps1` → commit → tag
+### Files in this repository
 
-**Build pipeline inputs:**
-- `data/scf-check-mapping.json` — check → SCF control assignments (human-curated)
-- `data/scf-framework-map.json` — which SCF frameworks to include
-- `data/framework-overrides.json` — manual mappings for SCF coverage gaps
-- `SecFrame/SCF/scf.db` — SCF SQLite database (upstream)
+| File | What it gives |
+|---|---|
+| `data/scf-check-mapping.json` | The Microsoft 365 checks: SCF controls, texts, remediation, benchmark IDs and corrections |
+| `data/az-assess-source-checks.json` | The Azure and Windows checks |
+| `data/scf-framework-map.json` | Which SCF frameworks are included, and under which key |
+| `data/framework-titles.json` | Titles of the framework controls |
+| `data/cis-*-crosswalk.json` | Number, title and profile of the CIS recommendations |
+| `data/eidsca-crosswalk.json`, `data/scuba-nist-mapping.json` | EIDSCA tests and CISA SCuBA policies |
 
-## Downstream Consumers
+### CIS benchmarks
 
-| Project | Repository | Integration | Sync Method |
-|---------|-----------|-------------|-------------|
-| **M365-Assess** | [Galvnyz/M365-Assess](https://github.com/Galvnyz/M365-Assess) | CI cache (`controls/registry.json`) | `sync-checkid.yml` auto-PR on dispatch |
-| **M365-Remediate** | [Galvnyz/M365-Remediate](https://github.com/Galvnyz/M365-Remediate) | Submodule (`lib/CheckID/`) | `sync-checkid.yml` auto-PR on dispatch |
-| **StrykerScan** | [Galvnyz/StrykerScan](https://github.com/Galvnyz/StrykerScan) | Mapping file (`checks/checkid-mapping.json`) | Metadata only, not runtime |
-| **Stitch-M365** | Private | Submodule (`Engine/lib/CheckID/`) | Manual submodule update |
-| **Darn** | [Galvnyz/Darn](https://github.com/Galvnyz/Darn) | Planned | — |
+CheckID uses the numbers, titles and profiles of CIS recommendations. The text that CIS wrote is licensed and stays out of this repository. [LICENSES/CIS-CONSUMER-SIDE.md](LICENSES/CIS-CONSUMER-SIDE.md) says how a CIS member adds it to a local copy.
 
-### Canonical Reference Data
+### Audits
 
-Beyond `registry.json` and `frameworks/*.json`, CheckID is the single source of truth for cross-consumer reference data. Consumers fetch these from the tagged release instead of maintaining per-repo copies (which drift):
+The pages in [docs/audits](docs/audits) are research per product area: what an attacker does, which settings matter, how to read them and what a result means. They are the source for new checks and for collectors.
 
-| File | Purpose | Consumed by |
-|------|---------|-------------|
-| `data/microsoft-first-party-appids.json` | Microsoft first-party AppId + owner-tenant allowlist | `ENTRA-ENTAPP-020` (exclude legitimate Microsoft SPs from foreign-app impersonation checks) |
-| `data/mitre-technique-map.json` | ATT&CK technique-to-tactic lookup (technique IDs do not encode the tactic) | `mitre-attack` framework grouping by tactic |
-| `data/role-tiers.json` | Entra ID directory-role tier classification (Enterprise Access Model) | PIM / privileged-access detection (`ENTRA-PIM-*`) |
-| `data/tier0-permissions.json` | Graph application permissions with documented attack paths to Global Admin | app / service-principal privilege detection |
+## Consumers
 
-Each canonical data file has a sibling `*.schema.json` and Pester coverage under `tests/`.
+| Project | How it gets CheckID | How it is updated |
+|---|---|---|
+| [M365-Assess](https://github.com/Galvnyz/M365-Assess) | Copies the registry, frameworks, rule catalogs and reference data into `controls/` | `sync-checkid.yml` opens a pull request for each release |
+| Az-Assess | Reads the Azure and Windows checks | By hand |
+| EZ-CMMC | Reads the CMMC mappings and `data/cmmc-ez-handoff.json` | `checkid-released` event |
+| M365-Remediate | Submodule `lib/CheckID` | `sync-checkid.yml` opens a pull request for each release |
+| StrykerScan | `checks/checkid-mapping.json` maps its own IDs to CheckID | By hand. It does not read the registry when it runs |
 
-### CI Cascade Flow
+### How a consumer gets the registry
 
-```
-SecFrame merge → notify-checkid.yml → repository_dispatch
-    ↓
-CheckID rebuild-from-secframe.yml → PR → merge → tag
-    ↓
-CheckID notify-downstream.yml → repository_dispatch to:
-    ├── M365-Assess sync-checkid.yml → fetch registry + frameworks → PR
-    ├── M365-Remediate sync-checkid.yml → update submodule → PR
-    └── StrykerScan (receives dispatch, validates mapping)
-```
+| Way | Good for | What to do |
+|---|---|---|
+| Copy from a release | Tools that ship the registry, such as M365-Assess | A workflow downloads `data/` from a release tag and opens a pull request |
+| Submodule | Applications that need the module or several files | `git submodule add https://github.com/Galvnyz/CheckID.git lib/CheckID`, then check out a tag |
+| Map | Scanners with their own IDs | A file that maps each local ID to a CheckID |
 
-### Consumer Integration Guide
+Take a release tag and not `main`, and add the [contract gate](docs/consumer-guide/contract-gate.md).
 
-**CI cache sync** (recommended for PowerShell tools like M365-Assess):
-- Add `sync-checkid.yml` workflow that receives `checkid-released` dispatch
-- Fetch `data/registry.json`, `data/frameworks/*.json`, and the canonical reference data files (see [Canonical Reference Data](#canonical-reference-data)) from the tagged version
-- Store in a local `controls/` directory
+## Reference data
 
-**Git submodule** (recommended for .NET apps like M365-Remediate):
-```bash
-git submodule add https://github.com/Galvnyz/CheckID.git lib/CheckID
-```
+Some lists are needed by several tools. They live here once, so the copies cannot drift apart. [REFERENCE-DATA.md](docs/REFERENCE-DATA.md) describes each file.
 
-**Mapping file** (recommended for standalone scanners like StrykerScan):
-- Create `checkid-mapping.json` mapping local check IDs to CheckID universal IDs
-- Metadata only — no runtime dependency on CheckID
+| File | Content |
+|---|---|
+| `data/role-tiers.json` | Microsoft Entra roles by tier |
+| `data/tier0-permissions.json` | Graph application permissions that can lead to Global Administrator |
+| `data/microsoft-first-party-appids.json` | IDs of Microsoft's own apps |
+| `data/mitre-technique-map.json` | Tactic of each ATT&CK technique |
+| `data/transport-rule-actions.json` | How serious each mail flow rule action is |
+| `data/power-platform-connectors.json` | Power Platform connectors that can move data out |
+| `data/sku-feature-map.json` | Paid Microsoft 365 features and the plans that include them |
+| `data/baselines/` | Rule catalogs for the CIS Intune, Edge and Office benchmarks. See [BASELINE-CATALOGS.md](docs/BASELINE-CATALOGS.md) |
 
-### Secrets Required
+Each file has a JSON Schema next to it and tests in `tests/`.
 
-CheckID's cross-repo workflows (`notify-downstream*.yml`, `rebuild-*.yml`) mint short-lived tokens from a GitHub App with `actions/create-github-app-token`. Configure in CheckID:
+## How changes travel
 
-- Actions **variable** `DISPATCH_APP_ID`: the App's Client ID (or its numeric App ID)
-- Actions **secret** `DISPATCH_APP_PRIVATE_KEY`: the full contents of the App's `.pem` private key
+| Event | From | To | Workflow |
+|---|---|---|---|
+| `secframe-updated` | SecFrame, on a merge to `main` | CheckID | `rebuild-from-secframe.yml` rebuilds and opens a pull request |
+| `checkid-released` | CheckID, on a release tag | Consumers | `notify-downstream.yml`, then the sync workflow of the consumer |
+| `checkid-preview` | CheckID, on a merge to `main` | Consumers that want it. M365-Assess does not | `notify-downstream-preview.yml` |
+| `checkid-contract-bump` | CheckID, on a breaking change | Consumers | `dispatch-contract-bump.yml`, then `receive-contract-bump.yml` |
 
-The App needs repository permissions **Contents: Read and write** and **Pull requests: Read and write** (Metadata: Read is automatic), and must be installed on CheckID, SecFrame, and every downstream repo the workflows dispatch to (M365-Assess, M365-Remediate, StrykerScan, EZ-CMMC). If any listed repo is missing from the installation, token creation fails for the whole job.
+[architecture.md](docs/architecture.md#release) has a diagram, and [CROSS-REPO-CONTRACTS.md](docs/CROSS-REPO-CONTRACTS.md) describes the last event.
 
-SecFrame's `notify-checkid*.yml` still uses a `CROSS_REPO_TOKEN` PAT until it is moved to the same App.
+## Secrets
+
+The workflows that send events to other repositories get a short-lived token from a GitHub App, with `actions/create-github-app-token`. Set this up in CheckID under **Settings > Secrets and variables > Actions**:
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `DISPATCH_APP_ID` | The Client ID of the app, or its numeric App ID |
+| Secret | `DISPATCH_APP_PRIVATE_KEY` | The full content of the `.pem` file |
+
+The app needs the repository permissions **Contents: Read and write** and **Pull requests: Read and write**. Install it on CheckID, SecFrame, M365-Assess, M365-Remediate, StrykerScan and EZ-CMMC. For most events, one missing repository stops the job for all of them.
+
+SecFrame still uses a personal access token, `CROSS_REPO_TOKEN`, in `notify-checkid*.yml` until it moves to the same app.

@@ -203,6 +203,10 @@ function Invoke-RestRead {
 }
 ```
 
+## Notice when CheckID changes
+
+The registry can lose or rename a check that your tool uses. The [contract gate](consumer-guide/contract-gate.md) finds that in your own CI, before you merge the new registry.
+
 ## Rules for all five
 
 **Access.** Use an app registration with a certificate, and give it read permissions only. A person's sign-in needs a browser, ends when their session does, and can read more than the report needs. Global Reader covers most of the role-based reads.

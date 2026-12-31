@@ -407,7 +407,7 @@ function ConvertTo-LegacyRemediationString {
     .SYNOPSIS
         Reconstruct a v2.x-style remediation string from a v3.0+ structured object.
     .DESCRIPTION
-        DEPRECATED ON ARRIVAL — slated for removal in v3.3.0 (issue #295).
+        DEPRECATED ON ARRIVAL — slated for removal in v4.0.0 (issue #295).
 
         Provided as a backward-compat bridge for downstream consumers
         (M365-Assess, M365-Remediate, StrykerScan) to keep their v2.x string-
@@ -441,7 +441,7 @@ function ConvertTo-LegacyRemediationString {
         # Suppress the deprecation warning when called many times; surface it
         # once per session via a script-scoped flag.
         if (-not $script:_LegacyRemediationDeprecationWarned) {
-            Write-Warning "ConvertTo-LegacyRemediationString is deprecated; will be removed in v3.3.0 (issue #295). Update your renderer to consume the structured remediation shape directly."
+            Write-Warning "ConvertTo-LegacyRemediationString is deprecated; will be removed in v4.0.0 (issue #295). Update your renderer to consume the structured remediation shape directly."
             $script:_LegacyRemediationDeprecationWarned = $true
         }
 

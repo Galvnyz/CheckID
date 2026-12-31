@@ -65,7 +65,7 @@
         "then": { "required": ["presenceNote"] }
       },
       "else": {
-        "properties": { "licenseName": false, "presenceChecks": false, "presenceNote": false }
+        "properties": { "licenseName": false, "presenceChecks": false, "presenceNote": false, "detectionChecks": { "minItems": 1 } }
       },
       "properties": {
         "displayName": {
@@ -109,9 +109,8 @@
             "type": "string",
             "pattern": "^[A-Z]+-[A-Z0-9-]+-\\d{3}$"
           },
-          "minItems": 1,
           "uniqueItems": true,
-          "description": "CheckID identifiers that detect whether this feature group is properly configured."
+          "description": "CheckID identifiers that detect whether this feature group is properly configured. Empty for a feature that no check covers yet; never empty for a setting."
         },
         "presenceChecks": {
           "type": "array",
